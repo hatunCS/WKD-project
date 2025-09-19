@@ -1,22 +1,28 @@
-# [Project Name]
+# [Kanban Planner]
 
 ## Team Information
-- **Team Name:** [Your Team Name]
-- **Team Members:** 
-  - [Name] - [GitHub Username]
-  - [Name] - [GitHub Username] 
-  - [Name] - [GitHub Username]
+
+- **Team Name:** [WKD Inc]
+- **Team Members:** 6
+  - [Hatun Mullins] - [HatunCS]
+  - [Logan Caraballo] - [JunyiiBlvd]
+  - [Devon Gay] - [DevonG8]
+  - [Finian McEnerney] - [mcenerney]
+  - [Jack Mulcunry] - [JackMulcunry]
+  - [Anas Albezreh] - [GitHub Username]
 
 ## Project Overview
+
 [Provide a brief description of your proposed web application - what it does, who it's for, and what problem it solves]
 
 ## Repository Structure
+
 ```
 project-root/
 ├── docs/                   # Design & documentation files
 │   ├── design-brief.md
 │   ├── srs.md
-│   ├── user-interviews/    # Add notes for each individual interview here.  
+│   ├── user-interviews/    # Add notes for each individual interview here.
 │   ├── wireframes/
 │   └── diagrams/
 ├── src/                    # Source code (development phase)
@@ -28,23 +34,29 @@ project-root/
 ## Design Phase Documentation
 
 ### 📋 Design Brief -- We are here --
-*Location: `/docs/design-brief.md`*
-* First Draft with user interviews is due Sept 16th
-* Final Draft is due Sept 23rd
+
+_Location: `/docs/design-brief.md`_
+
+- First Draft with user interviews is due Sept 16th
+- Final Draft is due Sept 23rd
 
 ### 👥 User Research
-*Location: `/docs/user-interviews/`*
 
+_Location: `/docs/user-interviews/`_
 
 ### 📝 Software Requirements Specification (SRS)
-*Location: `/docs/srs.md`*
-* Naming convention: ldap-user1-[anything you want to add].md - e.g: ncainn3-user1-student.md
-* Every person on the team should have at least 2 interviews w/notes in this folder
+
+_Location: `/docs/srs.md`_
+
+- Naming convention: ldap-user1-[anything you want to add].md - e.g: ncainn3-user1-student.md
+- Every person on the team should have at least 2 interviews w/notes in this folder
 
 ### 🎨 Design Assets
-*Location: `/docs/wireframes/` and `/docs/diagrams/`*
+
+_Location: `/docs/wireframes/` and `/docs/diagrams/`_
 
 ## Technology Stack
+
 - **Backend:** Node.js with Express.js
 - **Frontend:** EJS Templates, HTML5, CSS3, JavaScript
 - **Database:** MongoDB
@@ -52,6 +64,7 @@ project-root/
 - **Deployment:** Google Cloud Platform
 
 ## Key Features (Planned)
+
 - [ ] [Feature 1]
 - [ ] [Feature 2]
 - [ ] [Feature 3]
@@ -60,15 +73,18 @@ project-root/
 - [ ] Responsive Design
 
 ## Getting Started
+
 _This section will continue to be updated as you make progress on your project_
 
 ### 1. Clone Repository
+
 ```bash
-git clone [your-team-repo-url]
+git clone [https://github.com/SCSU-CS/csc330-team-WKDinc]
 cd [project-directory]
 ```
 
 ### 2. Create Documentation Structure
+
 ```bash
 mkdir docs
 mkdir docs/user-interviews
