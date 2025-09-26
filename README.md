@@ -9,7 +9,7 @@
   - [Devon Gay] - [DevonG8]
   - [Finian McEnerney] - [mcenerney]
   - [Jack Mulcunry] - [JackMulcunry]
-  - [Anas Albezreh] - [GitHub Username]
+  - [Anas Albezreh] - [anos203]
 
 ## Project Overview
 
