@@ -1,6 +1,6 @@
 # Design Brief Template
 
-**Team Name:** WKD Inc /// WKD Solutions
+**Team Name:** WKD Inc
 **Date:** 9/16/25
 **Team Members:** Devon Gay, Hatun Mullins, Finian McEnnerney, Jack Mulcunry, Logan Caraballo, Anas Albezreh
 
@@ -94,15 +94,13 @@ Quote:
 
 ### Solution Name
 
-???-TBD
+YouKanDoIt
 
 ### Key Features (3-5 main things it would do)
 
 - **Feature 1:** Visual Task Board - Drag-and-drop interface with color-coded priorities and status columns (To Do, Doing, Done)
 - **Feature 2:** Resource Status Tracking - Real-time visibility into appliance availability with exact completion timers
-- **Feature 3:** Multi-format Smart Notifications - Customizable alerts via SMS, app notifications, and visual cues with repeat options
-- **Feature 4:** One-tick Completion System - Ultra-simple task checking that requires minimal effort to update status
-- **Feature 5:** Family Calendar Integration - Minimalist scheduling that shows tasks and events without complexity
+- **Feature 3:** One-tick Completion System - Ultra-simple task checking that requires minimal effort to update status
 
 ### User Value
 
@@ -110,7 +108,9 @@ Reduces household coordination stress by providing clear visibility into respons
 
 ### Technical Approach
 
-Web-based progressive web app with responsive design for all devices. React.js frontend with drag-and-drop functionality, Node.js backend with real-time updates via WebSockets, Twilio integration for SMS notifications, and local storage options for privacy-conscious users.
+The application will be built as a progressive web app (PWA) with a responsive interface, ensuring smooth access across desktop, tablet, and mobile devices. The design emphasizes simplicity, speed, and privacy-conscious functionality, with technology choices supporting the three core features. In accordance with user research showing those as the most important pain points
+
+The Visual Task Board will use a drag-and-drop frontend interface built with lightweight JavaScript frameworks. Tasks will appear in color-coded status columns (To Do, Doing, Done), with priority indicators integrated directly into the board for clarity. To support Resource Status Tracking, the system will incorporate real-time updates that show appliance availability and exact completion timers. This will be powered by efficient client–server communication, with flexibility to expand into WebSockets or similar technologies as the system scales. Finally, the One-Tick Completion System will introduce a minimal interaction design that allows users to mark tasks complete with a single action. Data will be stored locally by default, with optional syncing for users who choose to enable it, ensuring privacy and control.
 
 ### Core User Workflow
 
