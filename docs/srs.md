@@ -84,7 +84,109 @@ User profiles, household profiles, tasks, login credentials, backlog of all task
 
 ###System Architecture (how pieces connect)
 
-Placeholder
+1.  Client Tier (Frontend)
+
+    Purpose: The user-facing application running in the web browser. It is responsible for the UI, user interactions, and presenting data.
+
+    Key Responsibilities:
+
+        Render the Visual Task Board with columns (To Do, Doing, etc.) and draggable task cards.
+
+        Handle user input for creating/editing tasks and managing households.
+
+        Manage client-side state (e.g., which task is being dragged, form data).
+
+        Make HTTP requests to the Server API to fetch or modify data.
+
+        Receive real-time updates via WebSockets (for features like live task updates in a shared household).
+
+    Interaction:
+
+        Communicates exclusively with the Server Tier via a defined REST API over HTTPS. It never talks directly to the database.
+
+2.  Server Tier (Backend API - Node.js/Express, Python/Django, etc.)
+
+    Purpose: Acts as the intermediary between the Client and the Database. It contains the business logic, handles authentication, authorization, and processes all data requests.
+
+    Key Components & Responsibilities:
+
+        REST API Endpoints: A collection of well-defined routes (e.g., /api/tasks, /api/households, /api/auth).
+
+        Authentication Middleware: Intercepts every request to validate the user's JSON Web Token (JWT), ensuring they are logged in.
+
+        Authorization Logic: After authentication, it checks if the user has the required role/permissions (e.g., "Is this user a member of the household they are trying to view?" or "Is this user an admin for this task operation?"). This is critical for enforcing Role-Based Access Control and Household segregation.
+
+        Business Logic Controllers: Handle the core application logic:
+
+            Calculating "exact completion timers" for the Resource Tracking feature.
+
+            Processing the "One-tick Completion" action.
+
+            Managing the invitation system for households.
+
+        Data Validation & Sanitization: Ensures all incoming data is correct and safe before sending it to the database.
+
+        Database Layer (ORM/ODM): Uses an ORM like Prisma or Sequelize (for Node.js) to translate JavaScript code into secure SQL queries, preventing injection attacks.
+
+    Interaction:
+
+        Receives HTTP requests from the Client.
+
+        Processes the request through middleware and controllers.
+
+        Executes validated and secure queries against the Database.
+
+        Sends a structured JSON response back to the Client.
+
+3.  Data Tier (Database - PostgreSQL)
+
+    Purpose: To persistently and reliably store all application data.
+
+    Key Tables & Relationships (as per your design):
+
+        Users: Stores user profiles and login credentials (hashed passwords).
+
+        Households: Stores household profiles.
+
+        UserHouseholds (Junction Table): A many-to-many table that links Users to Households and stores their role (e.g., 'admin', 'member') in that household. This is the core of your permission system.
+
+        Tasks: Stores all task data. Crucially, it contains a household_id foreign key to enforce which household a task belongs to. It also has fields for assigned_to (linking to a User), priority, status (which determines its column), etc.
+
+    Interaction:
+
+        Receives only SQL queries from the Server Tier's ORM.
+
+        Returns data sets (rows) to the Server Tier.
+
+Data Flow Example: "User Moves a Task to 'Done'"
+
+This sequence illustrates how the pieces connect for a key feature, incorporating your non-functional requirements for speed and security.
+
+    User Action: A user drags a task card from the "Doing" column and drops it into the "Done" column. This is the "One-tick Completion" in action.
+
+    Client Handling: The frontend code immediately updates the UI to reflect the change (for perceived speed). It then sends an HTTP PATCH request to the backend at an endpoint like PATCH /api/tasks/:taskId.
+
+        Request Body: { "status": "Finished" }
+
+        The request includes the user's JWT in the Authorization header.
+
+    Server Processing:
+
+        Authentication: The server's Auth Middleware validates the JWT. If invalid, it returns a 401 Unauthorized error.
+
+        Authorization: The server's controller for the PATCH /api/tasks/:taskId endpoint loads the task from the database. It then checks if the current user (from the JWT) is a member of the task's household (by joining through the UserHouseholds table). If not, it returns a 403 Forbidden error. This enforces Household security and ensures personalized tasks are kept private.
+
+        Business Logic: The controller updates the task's status to "Finished" and records the completion timestamp (for Resource Tracking).
+
+        Database Update: The ORM generates a SQL UPDATE query to persist the new status and timestamp to the Tasks table in the Database.
+
+    Real-Time Update (Optional for MVP): The server can then publish a "task-updated" event to a WebSocket channel for that specific household. All other connected clients in the same household receive the update and move the task in their UI in real-time.
+
+    Response: The server sends a 200 OK response back to the original client, confirming the update.
+
+    Confirmation: The client may show a subtle success indicator, but the UI is already updated, making the app feel fast and responsive, as required by your non-functional requirements.
+
+This architecture cleanly separates the work of your assigned teams (Frontend, Backend, Database) and provides a solid foundation for building, testing, and scaling your application.
 
 ## 5. Implementation plan (1 page)
 
