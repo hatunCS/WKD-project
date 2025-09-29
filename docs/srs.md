@@ -73,16 +73,20 @@ Security will be important particularly when storing personal user tasks.
 The purpose of a personal calendar along with the shared household calendars would be that you may have tasks that you don’t want other people to know about.
 Personalized tasks will require special attention as to be certain they aren’t accidentally revealed to the household or leaked in association with the user accounts. This could cause a lot of unhappy users if their personal tasks are being made publicly available.
 
-##4. System Design (2-3 pages)
+## 4. System Design (2-3 pages)
+
 How your app will work technically
 
-###User Interface Mockup/Wireframes
-Wireframe uploaded to Github due to fine-detail image.
+### User Interface Mockup/Wireframes
 
-###Database Design (what data you’ll store)
+Wireframe uploaded to Github due to fine-detail image.
+[First Draft Wireframe](../docs/wireframes/wireframe_1.png)
+
+### Database Design (what data you’ll store)
+
 User profiles, household profiles, tasks, login credentials, backlog of all tasks, current tasks, User roles with permissions to certain views. Views,
 
-###System Architecture (how pieces connect)
+### System Architecture (how pieces connect)
 
 1.  Client Tier (Frontend)
 
