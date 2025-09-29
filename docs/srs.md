@@ -195,22 +195,23 @@ This architecture cleanly separates the work of your assigned teams (Frontend, B
 ## 5. Implementation plan (1 page)
 
 ### Timeline & implementation
+Sprint 1 (0ct 14 - 21):  
+Milestone: Foundation  
+Description: setup basic visual taskboard app as well as user & profile setup  
 
-Sprint 1 (0ct 14 - 21):
-Milestone: Foundation
-Description: setup basic visual taskboard app as well as user & profile setup
-Sprint 2(Oct 28 - Nov 4):
-Milestone: Key Features
-Description: completion of key features such as, resource tracking, one-tic task completion, etc..
-Sprint 3(Nov 11 - 18):
-Milestone: refinement
-Description: refining key features to get MVP ready for presentation
+Sprint 2(Oct 28 - Nov 4):  
+Milestone: Key Features  
+Description: completion of key features such as, resource tracking, one-tic task completion, etc..  
+
+Sprint 3(Nov 11 - 18):  
+Milestone: refinement  
+Description: refining key features to get MVP ready for presentation  
 
 ### Who does what:
 
-Database: Logan, Fin
-Frontend: Anas, (Devon), (Jack)
-Backend: Hatun, (Devon), (Jack)
+Database: Logan, Fin  
+Frontend: Anas, (Devon), (Jack)  
+Backend: Hatun, (Devon), (Jack)  
 
 ### Testing and deployment
 
