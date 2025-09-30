@@ -1,26 +1,52 @@
 ## 1. Project Overview (1-2 pages)
 
-What you're building and why
+Develop a task-management app that caters to a variety of lifestyles to supplement effective productivity for one or multiple users.
 
 ### Project name and team members
 
-Placeholder
+YouKanDoIt created by Anas Albezreh, Hatun Mullins, Devon Gay, Logan Caraballo, Finian McEnerney, and Jack Mulcunry
 
 ### Problem statement from your design brief
 
-Placeholder
+Families and multi-person households struggle with coordinating shared chores, tasks, and resources because existing tools are either too complex, require constant manual updating, or don't provide clear visibility into resource availability. This prevents them from maintaining organized household routines and causes last-minute scrambling, missed responsibilities, and unnecessary stress.
 
 ### Who will use your app and how it helps them
 
-Placeholder
+    Primary users - main target audience
+    Secondary users - occasional or administrative users
+    System users - technical/admin roles
 
 ## 2. User Stories (1-2 pages)
+
+Must Have (Critical for MVP)
+
+    Core functionality that makes your app useful
+    Without these, the app doesn't work
+    Example: User login, basic CRUD operations
+
+Should Have (Important but not critical)
+
+    Valuable features that enhance user experience
+    Can be delayed to later versions if needed
+    Example: Advanced search, data export
+
+Could Have (Nice to have)
+
+    Features that would be nice but aren't essential
+    Often cosmetic or convenience improvements
+    Example: Dark mode, custom themes
+
+Won't Have (Future versions)
+
+    Ideas that are out of scope for current project
+    Good to document for future reference
+    Example: Mobile app, AI features
 
 What users want to accomplish
 
 ### At least 10 user stories in format: "As a [user], I want [goal] so that [benefit]"
 
-Placeholder
+Acceptance Criteria:
 
 ### Group by user type (e.g., student, instructor, admin)
 
@@ -195,23 +221,24 @@ This architecture cleanly separates the work of your assigned teams (Frontend, B
 ## 5. Implementation plan (1 page)
 
 ### Timeline & implementation
+
 Sprint 1 (0ct 14 - 21):  
 Milestone: Foundation  
-Description: setup basic visual taskboard app as well as user & profile setup  
+Description: setup basic visual taskboard app as well as user & profile setup
 
 Sprint 2(Oct 28 - Nov 4):  
 Milestone: Key Features  
-Description: completion of key features such as, resource tracking, one-tic task completion, etc..  
+Description: completion of key features such as, resource tracking, one-tic task completion, etc..
 
 Sprint 3(Nov 11 - 18):  
 Milestone: refinement  
-Description: refining key features to get MVP ready for presentation  
+Description: refining key features to get MVP ready for presentation
 
 ### Who does what:
 
 Database: Logan, Fin  
 Frontend: Anas, (Devon), (Jack)  
-Backend: Hatun, (Devon), (Jack)  
+Backend: Hatun, (Devon), (Jack)
 
 ### Testing and deployment
 
