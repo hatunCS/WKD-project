@@ -20,13 +20,17 @@ Families and multi-person households struggle with coordinating shared chores, t
 
 Must Have (Critical for MVP)
 
-As a dorm resident, I want to see washer or bathroom availability so that I can avoid having to wait for others.
+Real-time availability display – Show which shared resources (washer, bathroom, chores) are in use right now.
 
-As a dorm resident, I want exact completion times for laundry so that I know when to come back and not have to wait.
 
-As a roommate, I want two tap actions (claim slot, mark done) so that the app never feels like extra work and should be easy.
+Completion time tracking – Display exact end times for laundry or other tasks so users know when to return.
 
-As a housemate, I want fair rotation with clear “who’s next” so that chores don’t pile up.
+
+Quick actions (claim slot, mark done) – Two-tap actions that keep the app simple and fast to use.
+
+
+Fair rotation system – Automatic “who’s next” rotation for chores to prevent pile-ups and conflicts.
+
 
 Should Have (Important but not critical)
 
