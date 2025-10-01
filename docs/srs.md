@@ -20,9 +20,13 @@ Families and multi-person households struggle with coordinating shared chores, t
 
 Must Have (Critical for MVP)
 
-    Core functionality that makes your app useful
-    Without these, the app doesn't work
-    Example: User login, basic CRUD operations
+As a dorm resident, I want to see washer or bathroom availability so that I can avoid having to wait for others.
+
+As a dorm resident, I want exact completion times for laundry so that I know when to come back and not have to wait.
+
+As a roommate, I want two tap actions (claim slot, mark done) so that the app never feels like extra work and should be easy.
+
+As a housemate, I want fair rotation with clear “who’s next” so that chores don’t pile up.
 
 Should Have (Important but not critical)
 
