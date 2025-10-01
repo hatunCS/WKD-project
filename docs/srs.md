@@ -20,39 +20,41 @@ Families and multi-person households struggle with coordinating shared chores, t
 
 Must Have (Critical for MVP)
 
-Real-time availability display – Show which shared resources (washer, bathroom, chores) are in use right now.
+    Real-time availability display – Show which shared resources (washer, bathroom, chores) are in use right now.
 
 
-Completion time tracking – Display exact end times for laundry or other tasks so users know when to return.
+    Completion time tracking – Display exact end times for laundry or other tasks so users know when to return.
 
 
-Quick actions (claim slot, mark done) – Two-tap actions that keep the app simple and fast to use.
+    Quick actions (claim slot, mark done) – Two-tap actions that keep the app simple and fast to use.
 
 
-Fair rotation system – Automatic “who’s next” rotation for chores to prevent pile-ups and conflicts.
+    Fair rotation system – Automatic “who’s next” rotation for chores to prevent pile-ups and conflicts.
 
 
 Should Have (Important but not critical)
 
-    Valuable features that enhance user experience
-    Can be delayed to later versions if needed
-    Example: Advanced search, data export
+    Timers for chores and bills – Built-in countdowns and alerts to prevent lateness or missed responsibilities.
+
+    Auto-rollover tasks – Incomplete tasks automatically shift to the next day.
+
+    SMS reminders – Notifications delivered by text message for users who don’t check push notifications.
 
 Could Have (Nice to have)
 
-    Features that would be nice but aren't essential
-    Often cosmetic or convenience improvements
-    Example: Dark mode, custom themes
+    verdue carry-forward – Automatically moves overdue items to the current day’s task list.
+
+    Actionable notifications – Ability to complete or claim chores directly from the notification.
+
+    Simple design mode – Ultra-simple interface for non-tech users to ensure everyone adopts it.
 
 Won't Have (Future versions)
 
-    Ideas that are out of scope for current project
-    Good to document for future reference
-    Example: Mobile app, AI features
+    Offline mobile mode – Allow full use of the app without internet connectivity.
 
 What users want to accomplish
 
-### At least 10 user stories in format: "As a [user], I want [goal] so that [benefit]"
+### At least 10 user stories in format: "As a [user], I want [goal] so that [benefit]" + Group by user type (e.g., student, instructor, admin)
 
 Acceptance Criteria:
 
@@ -90,12 +92,6 @@ As a housemate, I want fair rotation with clear “who’s next” so that chore
 
 As a housemate, I want the app to be extremely simple so that everyone, even non-tech users, will use it.
 
-
-
-
-### Group by user type (e.g., student, instructor, admin)
-
-Placeholder
 
 ## 3. Features & Requirements (2-3 pages)
 
