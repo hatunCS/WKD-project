@@ -52,6 +52,43 @@ What users want to accomplish
 
 Acceptance Criteria:
 
+Student / Dorm Resident
+As a dorm resident, I want to see washer or bathroom availability so that I can avoid to have to wait for others.
+
+
+As a dorm resident, I want exact completion times for laundry so that I know when to come back and not have to wait.
+
+
+Roommate (Adults)
+As a roommate, I want two tap actions (claim slot, mark done) so that the app never feels like extra work and should be easy.
+
+
+As a roommate, I want timers for laundry and bills so that we stop arguing about lateness and missed payments.
+
+
+Parent / Household Organizer
+As a parent, I want tasks to auto-roll to the next day so that nothing important gets forgotten.
+
+
+As a parent, I want SMS reminders instead of app push so that I actually see the updates.
+
+
+Spouse / Young Couple
+As a spouse, I want overdue items to carry forward automatically so that I don’t rebuild my task list daily.
+
+
+As a spouse, I want to act directly from a notification so that I can manage chores quickly without opening the app.
+
+
+Large Household / Housemates
+As a housemate, I want fair rotation with clear “who’s next” so that chores don’t pile up.
+
+
+As a housemate, I want the app to be extremely simple so that everyone, even non-tech users, will use it.
+
+
+
+
 ### Group by user type (e.g., student, instructor, admin)
 
 Placeholder
