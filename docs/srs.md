@@ -12,9 +12,8 @@ Families and multi-person households struggle with coordinating shared chores, t
 
 ### Who will use your app and how it helps them
 
-    Primary users - main target audience
-    Secondary users - occasional or administrative users
-    System users - technical/admin roles
+   People who live in shared living spaces, such as apartments, multifamily homes, or dorms.
+
 
 ## 2. User Stories (1-2 pages)
 
