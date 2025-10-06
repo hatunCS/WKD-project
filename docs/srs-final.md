@@ -139,7 +139,7 @@ How your app will work technically
 ### User Interface Mockup/Wireframes
 
 Wireframe uploaded to Github due to fine-detail image.
-[First Draft Wireframe](../docs/wireframes/wireframe_1.png)
+[Wireframe](../docs/wireframes/wireframe_1.png)
 
 ### Database Design (what data you’ll store)
 
