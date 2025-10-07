@@ -80,7 +80,7 @@ Finished (only seen by clicking through from main page, see wireframe)
 
 Resource Tracking
 
--mult households, seeing overall household tasks vs individual tasks, invitation system to households,
+-mult households, seeing overall household tasks vs individual tasks, invitation system to households.
 
 ### Non-functional requirements (performance, security, usability)
 
@@ -102,7 +102,7 @@ Wireframe uploaded to Github due to fine-detail image.
 
 ### Database Design (what data you’ll store)
 
-The application will use MongoDB, a NoSQL document database. Data will be stored in collections of JSON-like documents, optimized for the application's read patterns and scalability needs.
+The application will use MongoDB, a NoSQL document database. Data will be stored in collections of JSON-like documents, optimized for the application's read patterns.
 
 Core Collections:
 
