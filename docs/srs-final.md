@@ -20,7 +20,7 @@ User Stories:
 
     As a user, I want to see washer or bathroom availability so that I can avoid having to wait for others.
 
-    As a user, I want exact completion times for laundry so that I know when to come back and not have to wait.
+    As a user, I want to see when a shared resource is locked and when it is scheduled to be unlocked, so that I can plan my time effectively and avoid waiting.
 
     As a user, I want drag and drop so that the app never feels like extra work and should be easy.
 
@@ -51,13 +51,13 @@ User Stories:
 ### Core features (minimum 5 from design brief)
 
 Visual Task Board
-Drag-and-drop interface with color-coded priorities and status columns (To Do, Doing, Done)
+Drag-and-drop interface with color-coded priorities and status columns (To Do, Doing, Done).
 Resource Status Tracking
-Real-time visibility into appliance availability with exact completion timers
+Real-time visibility into appliance availability, including lock state (locked/unlocked), the task currently holding the lock, and the scheduled unlock time.
 One-tick Completion System
-Ultra-simple task checking that requires minimal effort to update status
+Ultra-simple task checking that requires minimal effort to update status.
 Role based access
-There are different levels of user privileges based on if you are marked as the admin/owner of a household
+There are different levels of user privileges based on if you are marked as the admin/owner of a household.
 Households
 Users can be a member of one or more “households”, these households act as groups. Users can only see, edit, and create tasks for households which they are a part of (assuming they have the correct user privileges to do so).
 
@@ -102,113 +102,140 @@ Wireframe uploaded to Github due to fine-detail image.
 
 ### Database Design (what data you’ll store)
 
-User profiles, household profiles, tasks, login credentials, backlog of all tasks, current tasks, User roles with permissions to certain views. Views,
+The application will use MongoDB, a NoSQL document database. Data will be stored in collections of JSON-like documents, optimized for the application's read patterns and scalability needs.
+
+Core Collections:
+
+    Users Collection
+
+        Stores user credentials and profile information.
+
+    Households Collection
+        The core aggregate for grouping users and shared resources.
+
+    Tasks Collection
+
+    Stores all individual and household tasks.
 
 ### System Architecture (how pieces connect)
 
+The application will follow a 3-Tier Architecture with a real-time layer, designed specifically for a MongoDB backend. This ensures a clear separation of concerns, scalability, and a responsive user experience.
+
 1.  Client Tier (Frontend)
 
-    Purpose: The user-facing application running in the web browser. It is responsible for the UI, user interactions, and presenting data.
+    Purpose: The user-facing application running in the web browser. It is responsible for rendering the UI, handling user interactions, and managing client-side state.
 
     Key Responsibilities:
 
-        Render the Visual Task Board with columns (To Do, Doing, etc.) and draggable task cards.
+        Render the Visual Task Board with draggable task cards and columns.
 
-        Handle user input for creating/editing tasks and managing households.
+        Provide forms for creating/editing tasks and managing households.
 
-        Manage client-side state (e.g., which task is being dragged, form data).
+        Maintain a persistent WebSocket connection to the server for real-time updates.
 
-        Make HTTP requests to the Server API to fetch or modify data.
+        Send HTTP requests to the Server API for data mutations.
 
-        Receive real-time updates via WebSockets (for features like live task updates in a shared household).
+    Interaction: Communicates exclusively with the Server Tier over HTTPS and WebSockets.
 
-    Interaction:
+2.  Server Tier (Backend API)
 
-        Communicates exclusively with the Server Tier via a defined REST API over HTTPS. It never talks directly to the database.
-
-2.  Server Tier (Backend API - Node.js/Express, Python/Django, etc.)
-
-    Purpose: Acts as the intermediary between the Client and the Database. It contains the business logic, handles authentication, authorization, and processes all data requests.
+    Purpose: To host the business logic, handle authentication, authorize requests, and serve as the gateway to the database. It is built with Node.js/Express, using Mongoose as an Object Data Modeling (ODM) library for MongoDB.
 
     Key Components & Responsibilities:
 
-        REST API Endpoints: A collection of well-defined routes (e.g., /api/tasks, /api/households, /api/auth).
+        RESTful API Endpoints: A structured set of routes (e.g., /api/tasks, /api/households, /api/auth) to handle CRUD operations.
 
-        Authentication Middleware: Intercepts every request to validate the user's JSON Web Token (JWT), ensuring they are logged in.
+        Authentication Middleware: Validates a user's JSON Web Token (JWT) on each request.
 
-        Authorization Logic: After authentication, it checks if the user has the required role/permissions (e.g., "Is this user a member of the household they are trying to view?" or "Is this user an admin for this task operation?"). This is critical for enforcing Role-Based Access Control and Household segregation.
+        Authorization Logic: Checks user permissions against household membership (stored in the households.members array) and roles to enforce access control.
 
-        Business Logic Controllers: Handle the core application logic:
+        Real-Time Service (Socket.IO): Manages WebSocket connections, broadcasting events (e.g., taskUpdated, resourceLocked) to all relevant clients in a household.
 
-            Calculating "exact completion timers" for the Resource Tracking feature.
+        Notification Engine: Processes and sends SMS and push reminders based on task due dates and user preferences.
 
-            Processing the "One-tick Completion" action.
+        Business Logic Controllers: Handle core features:
 
-            Managing the invitation system for households.
+            Resource Locking: Atomically updating task status and appliance availability.
 
-        Data Validation & Sanitization: Ensures all incoming data is correct and safe before sending it to the database.
+            Task Auto-Rollover: Moving overdue tasks to the next day.
 
-        Database Layer (ORM/ODM): Uses an ORM like Prisma or Sequelize (for Node.js) to translate JavaScript code into secure SQL queries, preventing injection attacks.
+            Invitation System: Validating invite codes and adding users to households.
 
-    Interaction:
+    Interaction: Receives requests from the Client, executes complex business logic, performs optimized queries against the MongoDB database, and sends responses back to the Client.
 
-        Receives HTTP requests from the Client.
+3.  Data Tier (MongoDB)
 
-        Processes the request through middleware and controllers.
+    Purpose: To provide a persistent, scalable, and high-performance data store.
 
-        Executes validated and secure queries against the Database.
+    Key Characteristics:
 
-        Sends a structured JSON response back to the Client.
+        Document Model: Data is stored in flexible JSON documents, allowing for embedded data (like households.resources) which reduces the need for complex joins.
 
-3.  Data Tier (Database - PostgreSQL)
+        Query Efficiency: The schema is designed to serve the most common queries (e.g., "get all tasks for a household") quickly, often requiring a single query based on householdId.
 
-    Purpose: To persistently and reliably store all application data.
+        Scalability: Native support for horizontal scaling through sharding.
 
-    Key Tables & Relationships (as per your design):
+    Interaction: Accepts and processes commands from the Server Tier via the native MongoDB driver and Mongoose ODM.
 
-        Users: Stores user profiles and login credentials (hashed passwords).
+### Data Flow Example: "User Locks and Unlocks a Shared Resource"
 
-        Households: Stores household profiles.
+Part 1: User Locks a Resource
 
-        UserHouseholds (Junction Table): A many-to-many table that links Users to Households and stores their role (e.g., 'admin', 'member') in that household. This is the core of your permission system.
+User Action: A user opens the "Do Laundry" task and clicks a dedicated "Lock Washing Machine" button.
 
-        Tasks: Stores all task data. Crucially, it contains a household_id foreign key to enforce which household a task belongs to. It also has fields for assigned_to (linking to a User), priority, status (which determines its column), etc.
+Client Handling:
 
-    Interaction:
+    The UI immediately shows the Washing Machine as "Locked" and associates it with the task.
 
-        Receives only SQL queries from the Server Tier's ORM.
+    A POST /api/households/:householdId/resources/lock request is sent
 
-        Returns data sets (rows) to the Server Tier.
+Server Processing:
 
-Data Flow Example: "User Moves a Task to 'Done'"
+    Authentication & Authorization: The JWT is validated. The server checks that the user's ID is present in the members array of the household.
 
-This sequence illustrates how the pieces connect for a key feature, incorporating your non-functional requirements for speed and security.
+    Business Logic & Database Update:
 
-    User Action: A user drags a task card from the "Doing" column and drops it into the "Done" column. This is the "One-tick Completion" in action.
+        The server executes a database transaction to:
 
-    Client Handling: The frontend code immediately updates the UI to reflect the change (for perceived speed). It then sends an HTTP PATCH request to the backend at an endpoint like PATCH /api/tasks/:taskId.
+            Verify the resource's current status is "available".
 
-        Request Body: { "status": "Finished" }
+            Update the households collection, setting the resource's status to "locked" and populating the lockedBy object with the taskId and taskTitle.
 
-        The request includes the user's JWT in the Authorization header.
+            Update the tasks collection, setting the task's linkedResource field to "Washing Machine".
 
-    Server Processing:
+    Real-Time Notification: The server uses the Socket.IO service to emit a resourceLocked event to all WebSocket connections associated with the household. The payload includes the resource name and the lockedBy information.
 
-        Authentication: The server's Auth Middleware validates the JWT. If invalid, it returns a 401 Unauthorized error.
+Real-Time Client Update: All other clients in the household instantly receive the resourceLocked event and update their UI to show the Washing Machine as "In Use" by the "Do Laundry" task.
 
-        Authorization: The server's controller for the PATCH /api/tasks/:taskId endpoint loads the task from the database. It then checks if the current user (from the JWT) is a member of the task's household (by joining through the UserHouseholds table). If not, it returns a 403 Forbidden error. This enforces Household security and ensures personalized tasks are kept private.
+Response: The server sends a 200 OK response to the original client, confirming the lock.
 
-        Business Logic: The controller updates the task's status to "Finished" and records the completion timestamp (for Resource Tracking).
+Part 2: User Unlocks a Resource
 
-        Database Update: The ORM generates a SQL UPDATE query to persist the new status and timestamp to the Tasks table in the Database.
+User Action: The user finishes their laundry and clicks a "Unlock Washing Machine" button, which is visible on the task card or in a dedicated resource panel.
 
-    Real-Time Update (Optional for MVP): The server can then publish a "task-updated" event to a WebSocket channel for that specific household. All other connected clients in the same household receive the update and move the task in their UI in real-time.
+Client Handling:
 
-    Response: The server sends a 200 OK response back to the original client, confirming the update.
+    The UI immediately updates, showing the resource as "Available" and disassociating it from the task.
 
-    Confirmation: The client may show a subtle success indicator, but the UI is already updated, making the app feel fast and responsive, as required by your non-functional requirements.
+    A POST /api/households/:householdId/resources/unlock request is sent
 
-This architecture cleanly separates the work of your assigned teams (Frontend, Backend, Database) and provides a solid foundation for building, testing, and scaling your application.
+Server Processing:
+
+    Authentication & Authorization: The JWT is validated. The server checks that the user is a member of the household. [Optionally, add a check to verify the user is the one who locked it.]
+
+    Business Logic & Database Update:
+
+        The server executes a database transaction to:
+
+            Update the households collection, setting the resource's status back to "available" and setting the lockedBy object to null. [CHANGE: New database operation to clear the lock.]
+
+            Update the tasks collection, finding the task that was using the resource and setting its linkedResource field to null. [CHANGE: New database operation to clean up the task association.]
+
+    Real-Time Notification: The server emits a resourceUnlocked event to all WebSocket connections in the household. [CHANGE: New real-time event for unlocking.]
+
+Real-Time Client Update: All clients in the household instantly receive the resourceUnlocked event and see the Washing Machine become "Available."
+
+Response: The server sends a 200 OK response to the original client.
 
 ## 5. Implementation plan (1 page)
 
