@@ -16,82 +16,37 @@ People who live in shared living spaces, such as apartments, multifamily homes, 
 
 ## 2. User Stories (1-2 pages)
 
-Must Have (Critical for MVP)
-
-    Real-time availability display – Show which shared resources (washer, bathroom, chores) are in use right now.
-
-
-    Completion time tracking – Display exact end times for laundry or other tasks so users know when to return.
-
-
-    Quick actions (claim slot, mark done) – Two-tap actions that keep the app simple and fast to use.
-
-
-    Fair rotation system – Automatic “who’s next” rotation for chores to prevent pile-ups and conflicts.
-
-Should Have (Important but not critical)
-
-    Timers for chores and bills – Built-in countdowns and alerts to prevent lateness or missed responsibilities.
-
-    Auto-rollover tasks – Incomplete tasks automatically shift to the next day.
-
-    SMS reminders – Notifications delivered by text message for users who don’t check push notifications.
-
-Could Have (Nice to have)
-
-    verdue carry-forward – Automatically moves overdue items to the current day’s task list.
-
-    Actionable notifications – Ability to complete or claim chores directly from the notification.
-
-    Simple design mode – Ultra-simple interface for non-tech users to ensure everyone adopts it.
-
-Won't Have (Future versions)
-
-    Offline mobile mode – Allow full use of the app without internet connectivity.
-
-What users want to accomplish
-
-### At least 10 user stories in format: "As a [user], I want [goal] so that [benefit]" + Group by user type (e.g., student, instructor, admin)
-
-Acceptance Criteria:
--Utility Availability
--Visually update task to show resource availbility
--Resource is locked when in use and notification is sent out to the house // group
--Reminders
-
-Student / Dorm Resident
+User Stories:
 
     As a user, I want to see washer or bathroom availability so that I can avoid having to wait for others.
 
     As a user, I want exact completion times for laundry so that I know when to come back and not have to wait.
 
-Roommate (Adults)
-
     As a user, I want drag and drop so that the app never feels like extra work and should be easy.
 
     As a user, I want reccuring notification for specific users or households.
-
-Parent / Household Organizer
 
     As a user, I want tasks to auto-roll to the next day so that nothing important gets forgotten.
 
     As a user, I want the option to recieve SMS reminders instead of app push so that I actually see the updates.
 
-Spouse / Young Couple
-
     As a user, I want overdue items to carry forward automatically so that I don’t rebuild my task list daily.
 
     As a user, I would like to immediately see new tasks as soon as they are posted.
-
-Large Household / Housemates
 
     As a user, I want fair rotation with clear “who’s next” so that chores don’t pile up.
 
     As a user, I want the app to be extremely simple so that everyone, even non-tech users, will use it.
 
-## 3. Features & Requirements (2-3 pages)
+## 3. Acceptance Criteria
 
-What your app must do
+-Utility Availability
+
+-Visually update task to show resource availbility
+
+-Resource is locked when in use and notification is sent out to the house // group
+
+-Reminders
 
 ### Core features (minimum 5 from design brief)
 
@@ -276,7 +231,3 @@ Description: refining key features to get MVP ready for presentation
 Database: Logan, Fin  
 Frontend: Anas, (Devon), (Jack)  
 Backend: Hatun, (Devon), (Jack)
-
-### Testing and deployment
-
-Placeholder
