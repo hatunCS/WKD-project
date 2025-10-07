@@ -241,20 +241,111 @@ Response: The server sends a 200 OK response to the original client.
 
 ### Timeline & implementation
 
-Sprint 1 (0ct 14 - 21):  
-Milestone: Foundation  
-Description: setup basic visual taskboard app as well as user & profile setup
+Sprint 1 (0ct 14 - 21): (Goals and deliverables)
+Milestone: Foundation
+User stories: 
+US01 - resource availability
+US02 - timed locking & unlocking
+US03 - drag & drop        
 
-Sprint 2(Oct 28 - Nov 4):  
-Milestone: Key Features  
-Description: completion of key features such as, resource tracking, one-tic task completion, etc..
+Deliverables:
+ Setup of Database, 
+setup basic visual taskboard app with user & household profiles 
+drag & drop functionality
+color coded with priority list
+Resource tracking with locking and un-locking of task         
 
-Sprint 3(Nov 11 - 18):  
-Milestone: refinement  
-Description: refining key features to get MVP ready for presentation
+Sprint 2(Oct 28 - Nov  4):
+Milestone: Key Features         
+
+User Stories:
+US04: lots of notifications
+US05: Autoroll tasks
+US06: sms notifications
+US07: overdue items carry         
+
+Deliverables: 
+Recurring notifications 
+Automated task rollover
+Multiple notification channel
+Automated overdue-task rollover        
+
+Sprint 3(Nov 11 - 25):
+Milestone: refinement
+User Stories:
+US08: notifications of new tasks
+US09: user task rotation maintenance        
+
+Deliverables: 
+Refining task notifications
+Rotational Task Assignment System        
+    
+Sprint 4(Dec 1 -9):
+Milestone: Polishing        
+
+User Stories: 
+US10: Simple app         
+
+Deliverables:
+Fix bugs 
+Refine app for MVP        
+    
 
 ### Who does what:
 
-Database: Logan, Fin  
-Frontend: Anas, (Devon), (Jack)  
-Backend: Hatun, (Devon), (Jack)
+Logan: 
+Database Design
+Schema implementation        
+Fin:
+Database Design 
+Data Loading
+Performance tuning        
+Anas:
+Design and Styling
+Core functionality        
+Jack:
+Component development 
+Bug fixes 
+Testing        
+Hatun: 
+API development 
+Third-Party integration         
+Devon:
+API development 
+Third-party integration
+User-specific features (i.e) user profiles 
+
+
+### Testing and Deployment:
+
+Testing 
+Manual: all team members test their code additions before committing to main 
+Potential user tests: having outside users test app for bugs not seen by developers
+Browser: test that app works in multiple different browsers and other devices like phone 
+Test security: test user google Oath for protection of data         
+
+Success Criteria:
+No Critical bugs in core functions 
+Satisfaction of all user stories 
+App loads and performs as intended 
+Positive feedback from users using app 
+
+### Deployment Strategy
+
+Deployment Environment 
+Local development with hot reload 
+MongoDB local database 
+
+Production Environment 
+Google cloud VM
+PM2 manager
+Nginx proxy
+MongoDB database 
+
+Deployment Process
+Test locally on your environment 
+Commit to github
+Pull from git to GCP VM
+Install dependencies to folder
+Restart PM2 
+Verify proper deployment  
