@@ -54,36 +54,40 @@ What users want to accomplish
 ### At least 10 user stories in format: "As a [user], I want [goal] so that [benefit]" + Group by user type (e.g., student, instructor, admin)
 
 Acceptance Criteria:
+-Utility Availability
+-Visually update task to show resource availbility
+-Resource is locked when in use and notification is sent out to the house // group
+-Reminders
 
 Student / Dorm Resident
 
-    As a dorm resident, I want to see washer or bathroom availability so that I can avoid to have to wait for others.
+    As a user, I want to see washer or bathroom availability so that I can avoid having to wait for others.
 
-    As a dorm resident, I want exact completion times for laundry so that I know when to come back and not have to wait.
+    As a user, I want exact completion times for laundry so that I know when to come back and not have to wait.
 
 Roommate (Adults)
 
-    As a roommate, I want two tap actions (claim slot, mark done) so that the app never feels like extra work and should be easy.
+    As a user, I want drag and drop so that the app never feels like extra work and should be easy.
 
-    As a roommate, I want timers for laundry and bills so that we stop arguing about lateness and missed payments.
+    As a user, I want reccuring notification for specific users or households.
 
 Parent / Household Organizer
 
-    As a parent, I want tasks to auto-roll to the next day so that nothing important gets forgotten.
+    As a user, I want tasks to auto-roll to the next day so that nothing important gets forgotten.
 
-    As a parent, I want SMS reminders instead of app push so that I actually see the updates.
+    As a user, I want the option to recieve SMS reminders instead of app push so that I actually see the updates.
 
 Spouse / Young Couple
 
-    As a spouse, I want overdue items to carry forward automatically so that I don’t rebuild my task list daily.
+    As a user, I want overdue items to carry forward automatically so that I don’t rebuild my task list daily.
 
-    As a spouse, I want to act directly from a notification so that I can manage chores quickly without opening the app.
+    As a user, I would like to immediately see new tasks as soon as they are posted.
 
 Large Household / Housemates
 
-    As a housemate, I want fair rotation with clear “who’s next” so that chores don’t pile up.
+    As a user, I want fair rotation with clear “who’s next” so that chores don’t pile up.
 
-    As a housemate, I want the app to be extremely simple so that everyone, even non-tech users, will use it.
+    As a user, I want the app to be extremely simple so that everyone, even non-tech users, will use it.
 
 ## 3. Features & Requirements (2-3 pages)
 
