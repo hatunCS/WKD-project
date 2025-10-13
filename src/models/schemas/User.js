@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
-const userSchema = new mongoose.Schema({
-    // Google OAuth Information
+const userSchema = new mongoose.Schema({ //Creation of new Schema for user documents
+    // Google OAuth Information //Stores google unique id for the user, makes this fieldd mandatory, unique, and search optimized
     googleId: {
         type: String,
         required: true,
@@ -14,8 +14,8 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
         unique: true,
-        lowercase: true,
-        trim: true,
+        lowercase: true, //Prevent duplicate emails with different cases
+        trim: true,//remove accidental spaces
         validate: {
             validator: function(email) {
                 return /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(email);
@@ -70,7 +70,9 @@ const userSchema = new mongoose.Schema({
         stats: {
             totalActions: { type: Number, default: 0 },
             completedTasks: { type: Number, default: 0 }
-        }
+        },
+        householdIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Household' }]
+    
     },
 
     // Metadata
