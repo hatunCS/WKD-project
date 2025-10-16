@@ -10,60 +10,19 @@ app.set("views", path.join(import.meta.dirname, "views"));
 
 // static files from public
 app.use(express.static(path.join(import.meta.dirname, "public")));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-//landing page
-app.get("/", (req, res) => {
-    res.render("index", {
-        title: "Landing Page",
-        currentPage: "landing",
-        message: "Welcome to the landing page",
-    });
-});
+//get page routes
+import pageRoutes from "./routes/pages.js";
+//API routes
+import taskRoutes from "./routes/tasks.js";
+import householdRoutes from "./routes/household.js";
 
-//login page
-app.get("/login", (req, res) => {
-    res.render("login", {
-        title: "Login Page",
-        currentPage: "login",
-        message: "Please login to your account",
-    });
-});
-
-//register page
-// app.get("/register", (req, res) => {
-//     res.render("register", {
-//         title: "Register Page",
-//         currentPage: "register",
-//         message: "Please register an account",
-//     });
-// });
-
-//  task board page
-app.get("/tasks", (req, res) => {
-    res.render("tasks", {
-        title: "Tasks Page",
-        currentPage: "tasks",
-        message: "Welcome to the task board",
-    });
-});
-
-//admin page
-app.get("/admin", (req, res) => {
-    res.render("admin", {
-        title: "Admin Page",
-        currentPage: "admin",
-        message: "Houshold Admin Page",
-    });
-});
-
-//developer page
-app.get("/developer", (req, res) => {
-    res.render("developer", {
-        title: "Developer Page",
-        currentPage: "developer",
-        message: "Meet the creators of this project",
-    });
-});
+//using page routes
+app.use("/", pageRoutes);
+app.use("/api/tasks", taskRoutes);
+app.use("/api/household", householdRoutes);
 
 //
 //404 page
