@@ -1,0 +1,35 @@
+/* General styles common to all pages, and header/navbar styles */
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: space-around;
+  margin: 0;
+  padding: 20px;
+  background-color: #f4f4f9;
+  flex-direction: column;
+}
+
+/* Navbar styling */
+
+/* Navigation */
+nav {
+  background: #2c3e50;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  border-radius: 5px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 3px;
+  transition: background-color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  background-color: #34495e;
+}
