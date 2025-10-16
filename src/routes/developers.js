@@ -19,7 +19,6 @@ router.get('/:id', (req, res) => {
 
 // POST contact form submission for a specific developer
 router.post('/:id/contact', (req, res) => {
-    // Body: { name: "John Doe", email: "john@example.com", message: "Hi!" }
     res.json({ 
         message: `Contact form submitted for developer ${req.params.id} - placeholder`,
         success: true
