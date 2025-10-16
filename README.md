@@ -18,16 +18,39 @@
 ## Repository Structure
 
 ```
-project-root/
+CSC330-TEAM-WKDINC/
 ├── docs/                   # Design & documentation files
+|   ├── meeting-notes/
 │   ├── design-brief.md
 │   ├── srs.md
 │   ├── user-interviews/    # Add notes for each individual interview here.
 │   ├── wireframes/
 │   └── diagrams/
 ├── src/                    # Source code (development phase)
+|   ├── config/
+|   ├── middleware/
+|   ├── models/
+|   |   └── User.js
+|   ├── public/
+|   |   ├── css/
+|   |   |    ├── style.css
+|   |   |    └── tasks.css
+|   |   └── main.js
+|   ├── routes/
+|   |   ├── tasks.js
+|   |   └── household.js
+|   ├── utils/
+|   ├── views/
+|   |   ├── partials/
+|   |   |    ├── footer.ejs
+|   |   |    └── header.ejs
+|   |   ├── 404.ejs
+|   |   └── tasks.ejs
+|   ├── app.js
+|   ├── nodemon.json
+|   ├── package-lock.json
+|   └── package.json/
 ├── .gitignore
-├── package.json
 └── README.md
 ```
 
@@ -37,19 +60,15 @@ project-root/
 
 _Location: `/docs/design-brief.md`_
 
-- First Draft with user interviews is due Sept 16th
-- Final Draft is due Sept 23rd
-
 ### 👥 User Research
 
 _Location: `/docs/user-interviews/`_
 
 ### 📝 Software Requirements Specification (SRS)
 
-_Location: `/docs/srs.md`_
+_Location: `/docs/srs-final.md`_
 
 - Naming convention: ldap-user1-[anything you want to add].md - e.g: ncainn3-user1-student.md
-- Every person on the team should have at least 2 interviews w/notes in this folder
 
 ### 🎨 Design Assets
 
@@ -65,9 +84,9 @@ _Location: `/docs/wireframes/` and `/docs/diagrams/`_
 
 ## Key Features (Planned)
 
-- [ ] [Feature 1]
-- [ ] [Feature 2]
-- [ ] [Feature 3]
+- [ ] Visual Taskboard (To Do, In Progress, Complete, etc)
+- [ ] Resource Status Tracking
+- [ ] One-tick Completion System (Ultra Simple)
 - [ ] User Authentication (Google SSO)
 - [ ] CRUD Operations for [main entity]
 - [ ] Responsive Design
