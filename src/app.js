@@ -24,9 +24,9 @@ app.use(express.urlencoded({ extended: true }));
 
 //using page routes
 app.use("/", pageRoutes);
-app.use("/api/tasks", taskRoutes);
-app.use("/api/household", householdRoutes);
-app.use("/api/developers", developersPage);
+app.use("/tasks", taskRoutes);
+app.use("/household", householdRoutes);
+app.use("/developers", developersPage);
 
 //
 //404 page
