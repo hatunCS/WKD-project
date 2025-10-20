@@ -31,9 +31,17 @@ const taskSchema = new mongoose.Schema({
         maxlength: [100]
     },
     linkedResource: {
-        type:String,
+        type: String,
         default: ''
     },
+    applianceRequired:{
+        type: String,
+        default: null
+    },
+    applianceLockId:{
+        type: mongoose.Schema.Types.ObjectId
+    },
+
     subtasks: [{
         title:{
             type: String,
@@ -76,13 +84,12 @@ const taskSchema = new mongoose.Schema({
 },{
     timestamps: true
 
-    //tags: [{ type: String }]               // For categorization
 });
 taskSchema.pre('save', function(next){
     if (this.isModified('subtasks')){
         //calculate progress FROM the subtask array
         const total = this.subtasks.length;
-        const completed = this.subtasks.filter(st => st.isComplleted).length;
+        const completed = this.subtasks.filter(st => st.isCompleted).length;
         const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
 
         //Update the progress field
@@ -92,6 +99,11 @@ taskSchema.pre('save', function(next){
         if (total > 0 && completed === total && this.status !== 4){
             this.status = 4; //set status to Completed
         }
+    }
+
+    //appliance auto-unlock logic
+    if (this.isModified('status') && this.status === 4 && this.appliance_required){
+        console.log('Appliance should be unlocked for task:', this.id);
     }
     next();
 })
