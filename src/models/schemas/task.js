@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 
 const taskSchema = new mongoose.Schema({
+    //Core Task Fields
     title: {
         type: String,
         required: true,
@@ -18,8 +19,8 @@ const taskSchema = new mongoose.Schema({
     householdId: { type: mongoose.Schema.Types.ObjectId, ref: 'household', default:null}, //Id referencing household in Household collection
     priority: {
         type: Number,
-        enum: [1,2,3], //'Low = 1', 'Medium = 2', 'High = 3'
-        default: 2
+        enum: [0,1,2,3], //'Low = 1', 'Medium = 2', 'High = 3'
+        default: 0 //0 for undefined priority*
     },
     dueDate: {
         type: Date,
@@ -34,6 +35,7 @@ const taskSchema = new mongoose.Schema({
         type: String,
         default: ''
     },
+    //Appliance Management Fields
     applianceRequired:{
         type: String,
         default: null
@@ -41,7 +43,7 @@ const taskSchema = new mongoose.Schema({
     applianceLockId:{
         type: mongoose.Schema.Types.ObjectId
     },
-
+    //Embedded Subtask System
     subtasks: [{
         title:{
             type: String,
@@ -72,7 +74,6 @@ const taskSchema = new mongoose.Schema({
         },
         order: {//to maintain order of subtasks
             type: Number,
-            required: true,
             default: 0
         }
     }],
@@ -82,9 +83,11 @@ const taskSchema = new mongoose.Schema({
         percentage: {type: Number, default: 0}
     }
 },{
-    timestamps: true
+    timestamps: true //Schema Options
 
 });
+//Middleware
+//Save trigers when subtask array changes, auto calculates progress metrics
 taskSchema.pre('save', function(next){
     if (this.isModified('subtasks')){
         //calculate progress FROM the subtask array
@@ -102,16 +105,17 @@ taskSchema.pre('save', function(next){
     }
 
     //appliance auto-unlock logic
-    if (this.isModified('status') && this.status === 4 && this.appliance_required){
+    if (this.isModified('status') && this.status === 4 && this.applianceRequired){
         console.log('Appliance should be unlocked for task:', this.id);
     }
     next();
 })
-// Add virtual for readable status
+// Virtual properties to convert numeric values to human readable. Computed on the fly
 taskSchema.virtual('statusText').get(function() {
   const statusMap = {0: 'Backlog', 1: 'To Do', 2: 'In Progress', 3: 'In Review', 4: 'Completed'};
   return statusMap[this.status];
 });
+taskSchema.index({householdId: 1, status: 1})
 
 taskSchema.virtual('priorityText').get(function(){
     const priorityMap = {

@@ -73,9 +73,9 @@ const userSchema = new mongoose.Schema({ //Creation of new Schema for user docum
             completedTasks: { type: Number, default: 0 }
         },
 
-        taskIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Tasks' }],//An array of IDs referencing tasks in the task collection
+        taskIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'task' }],//An array of IDs referencing tasks in the task collection
 
-        householdIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Household' }],//an array IDs referencing households in the household collection
+        householdIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'household' }],//an array IDs referencing households in the household collection
 
         inviteIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Invites' }]//an array of IDs referencing invites in the invite collection
 
