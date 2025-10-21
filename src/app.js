@@ -1,6 +1,15 @@
 import express from "express";
 import path from "path";
 
+//get page routes
+import pageRoutes from "./routes/pages.js";
+
+//API routes
+import taskRoutes from "./routes/tasks.js";
+import householdRoutes from "./routes/household.js";
+import developersPage from "./routes/developers.js";
+console.log("!! API routes loaded !!");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -13,20 +22,16 @@ app.use(express.static(path.join(import.meta.dirname, "public")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-//get page routes
-import pageRoutes from "./routes/pages.js";
-//API routes
-import taskRoutes from "./routes/tasks.js";
-import householdRoutes from "./routes/household.js";
-
 //using page routes
 app.use("/", pageRoutes);
-app.use("/api/tasks", taskRoutes);
-app.use("/api/household", householdRoutes);
+app.use("/tasks", taskRoutes);
+app.use("/household", householdRoutes);
+app.use("/developers", developersPage);
 
 //
 //404 page
 app.use((req, res) => {
+    console.log(`!! 404 - Page not found: ${req.originalUrl} !!`);
     res.status(404).render("404", {
         title: "404 - Page Not Found",
         currentPage: "404",
