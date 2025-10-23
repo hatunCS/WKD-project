@@ -4,40 +4,40 @@ const router = express.Router();
 //console log to show that the router is loaded
 console.log("!! Pages router loaded !!");
 
-//landing page
-router.get("/", (req, res) => {
-    console.log("!! Landing page hit !!"); //ensure page is being requested properly
-    res.render("index", {
-        title: "Landing Page",
-        currentPage: "landing",
-        message: "Welcome to the landing page",
-    });
-});
+// //landing page
+// router.get("/", (req, res) => {
+//     console.log("!! Landing page hit !!"); //ensure page is being requested properly
+//     res.render("index", {
+//         title: "Landing Page",
+//         currentPage: "landing",
+//         message: "Welcome to the landing page",
+//     });
+// });
 
 //login page
 router.get("/login", (req, res) => {
     res.render("login", {
         title: "Login Page",
         currentPage: "login",
-        message: "Please login to your account",
+        message: "Please login to your account or sign up!",
     });
 });
 
 //register page
-// router.get("/register", (req, res) => {
-//     res.render("register", {
-//         title: "Register Page",
-//         currentPage: "register",
-//         message: "Please register an account",
-//     });
-// });
+    router.get("/register", (req, res) => {
+     res.render("register", {
+         title: "Register Page",
+         currentPage: "register",
+         message: "Please register an account",
+     });
+});
 
-//  task board page
-router.get("/tasks", (req, res) => {
-    res.render("tasks", {
-        title: "Tasks Page",
-        currentPage: "tasks",
-        message: "Welcome to the task board",
+//  taskboard page
+router.get("/taskboard", (req, res) => {
+    res.render("taskboard", {
+        title: "Taskboard",
+        currentPage: "taskboard",
+        message: "Welcome to the taskboard",
     });
 });
 
@@ -46,7 +46,16 @@ router.get("/admin", (req, res) => {
     res.render("admin", {
         title: "Admin Page",
         currentPage: "admin",
-        message: "Houshold Admin Page",
+        message: "Household Admin Page",
+    });
+}); 
+
+//A Household page?? Will need to change how we make new pages depending on howm any households a user is a part of
+router.get("/household", (req, res) => {
+    res.render("household", {
+        title: "Household Page ",
+        currentPage: "household",
+        message: "Household",
     });
 });
 

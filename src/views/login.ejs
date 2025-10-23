@@ -1,0 +1,10 @@
+<h1> This is the Login and Sign Up Page </h1>
+<h2> This will eventually be the landing (first page you see when you visit (example) wdk.com)</h2>
+<h2> Will not include any header as user cannot view info until they are logged in</h2>
+<h2> User can input username/password here OR click on "Sign up" which will direct user to the "register.ejs" page</h2>
+
+<% const isActive=(path)=> currentPage === path ? 'active' : '' ; %>
+    <a class="<%= isActive('register') %>" href="/register">No Account? Register here!</a>  
+
+
+<%- include('partials/footer') %>

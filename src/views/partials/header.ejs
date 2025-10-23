@@ -14,9 +14,9 @@
     <% const isActive=(path)=> currentPage === path ? 'active' : '' ; %>
 
         <nav>
-            <a class="<%= isActive('home') %>" href="/"> Home </a>
-            <a class="<%= isActive('login') %>" href="/login">Login</a>
-            <a class="<%= isActive('tasks') %>" href="/tasks">Tasks</a>
-            <a class="<%= isActive('admin') %>" href="/admin">Admin</a>
-            <a class="<%= isActive('developer') %>" href="/developer">Developer</a>
+            <a class="<%= isActive('login') %>" href="/login">Login</a>  <!-- Delete this later as login/sign up will be the "landing page" -->
+            <a class="<%= isActive('taskboard') %>" href="/taskboard">Taskboard</a>
+            <a class="<%= isActive('admin') %>" href="/admin">Admin</a> <!-- Delete this - Admin view will be assumed under household when a household admin views the household page -->
+            <a class="<%= isActive('household') %>" href="/household">Household</a> <!-- Make this dropdown to include 1) 'Create a Household' and 2+) Every household user is a part of -->
+            <a class="<%= isActive('developer') %>" href="/developer">Meet the Developers</a>
         </nav>
