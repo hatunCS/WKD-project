@@ -19,40 +19,4 @@ document.addEventListener('DOMContentLoaded', function() {
             console.log('Form submitted:', form.id || 'unnamed form');
         });
     });
-
-     // Open 'Add Task' Modal
-    const addTaskBtn = document.getElementById('addTaskBtn');
-    if (addTaskBtn) {
-        addTaskBtn.addEventListener('click', () => {
-            const modal = document.getElementById('addTaskModal');
-            if (modal) {
-                modal.style.display = 'flex';
-            }
-        });
-    }
-    
-// Open 'Filter Task' Modal
-    const filterTaskBtn = document.getElementById('filterTaskBtn');
-    if (filterTaskBtn) {
-        filterTaskBtn.addEventListener('click', () => {
-            const modal = document.getElementById('filterTaskModal');
-            if (modal) {
-                modal.style.display = 'flex';
-            }
-        });
-    }
-    
-    // Close Any Modal
-    document.addEventListener('click', (e) => {
-        if (e.target.classList.contains('close-btn')) {
-            const modal = e.target.closest('.modal-overlay');
-            if (modal) {
-                modal.style.display = 'none';
-            }
-        }
-    });
-
-    //TODO: Include close any modal when clicking outside of modal box
-
-    //TODO: Handle 'Add Task' Form Submission
 });
