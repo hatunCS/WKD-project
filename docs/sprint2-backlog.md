@@ -32,7 +32,6 @@
 
 - [ ] MongoDB connected and serving real data
 - [ ] Google OAuth authentication working with simple login flow
-- [ ] User sessions persist across requests
 - [ ] Protected API routes require authentication
 - [ ] Clean, consistent API responses with clear error messages
 
@@ -40,9 +39,8 @@
 
 1. - [ ] **Database Connection Setup** (Logan, 3h) - **RELATIONSHIP**: Currently `app.js` has no database connection. We need to connect the existing Mongoose schemas (`user.js`, `tasks.js`, `household.js`) to a live MongoDB database so API routes can return real data instead of placeholders.
 2. - [ ] **Passport OAuth Configuration** (Devon, 4h) - **RELATIONSHIP**: `package.json` shows Passport and Google OAuth packages installed but not configured. We need to implement the authentication strategy so users can log in with Google instead of the current placeholder login system.
-3. - [ ] **Session Management** (Charlie, 2h) - **RELATIONSHIP**: `express-session` is installed but not used. We need to configure sessions to maintain user login state across page refreshes and API calls.
-4. - [ ] **Route Protection Middleware** (Emma, 2h) - **RELATIONSHIP**: Currently all API routes in `routes/` folder are publicly accessible. We need to add authentication middleware to protect household and task data.
-5. - [ ] **User Model Integration** (Alice, 2h) - **RELATIONSHIP**: The `user.js` schema exists but isn't connected to authentication. We need to link Passport authentication to save/retrieve users from the database.
+3. - [ ] **Session Management** (Devon, 2h) - **RELATIONSHIP**: `express-session` is installed but not used. We need to configure sessions to maintain user login state across page refreshes and API calls.
+4. - [ ] **User Model Integration** (Hatun, 2h) - **RELATIONSHIP**: The `user.js` schema exists but isn't connected to authentication. We need to link Passport authentication to save/retrieve users from the database.
 
 ---
 
@@ -62,10 +60,10 @@
 
 **Tasks:**
 
-1. - [ ] **Task CRUD Implementation** (Alice, 4h) - **RELATIONSHIP**: `routes/tasks.js` currently returns placeholder JSON. We need to replace these with real database operations using the `tasks.js` schema that already defines status enums (0-4) and task structure.
-2. - [ ] **Input Validation** (Bob, 2h) - **RELATIONSHIP**: `express-validator` is installed but not used. We need to add validation to task creation/updates to match the schema constraints (title max 48 chars, status 0-4, etc.).
-3. - [ ] **Error Handling & Responses** (David, 2h) - **RELATIONSHIP**: Current API routes don't handle errors properly. We need consistent error responses for invalid data, missing tasks, or database errors.
-4. - [ ] **Task Status Update Endpoint** (Charlie, 3h) - **RELATIONSHIP**: The task schema has status field (0=Backlog, 1=To Do, 2=In Progress, 3=In Review, 4=Completed) but no dedicated endpoint for status changes. This enables drag-and-drop functionality.
+1. - [ ] **Task CRUD Implementation** (Hatun, 4h) - **RELATIONSHIP**: `routes/tasks.js` currently returns placeholder JSON. We need to replace these with real database operations using the `tasks.js` schema that already defines status enums (0-4) and task structure.
+2. - [ ] **Input Validation** (Hatun, 2h) - **RELATIONSHIP**: `express-validator` is installed but not used. We need to add validation to task creation/updates to match the schema constraints (title max 48 chars, status 0-4, etc.).
+3. - [ ] **Error Handling & Responses** (Hatun, 2h) - **RELATIONSHIP**: Current API routes don't handle errors properly. We need consistent error responses for invalid data, missing tasks, or database errors.
+4. - [ ] **Task Status Update Endpoint** (Hatun, 3h) - **RELATIONSHIP**: The task schema has status field (0=Backlog, 1=To Do, 2=In Progress, 3=In Review, 4=Completed) but no dedicated endpoint for status changes. This enables drag-and-drop functionality.
 
 ---
 
@@ -73,7 +71,7 @@
 
 **Priority:** High
 **Story Points:** 6
-**Status:** Not Started
+**Status:** Started
 
 **Acceptance Criteria:**
 
@@ -85,31 +83,10 @@
 
 **Tasks:**
 
-1. - [ ] **Appliance Status Endpoints** (Charlie, 3h) - **RELATIONSHIP**: The `household.js` schema has an `appliances` array with status and locking fields, but no API routes to access this data. We need endpoints to get/set appliance status.
-2. - [ ] **Task-Appliance Linking** (Frank, 3h) - **RELATIONSHIP**: The task schema has `applianceRequired` field and `applianceLockId`, but no logic to connect them. We need to implement the locking mechanism between tasks and appliances.
-3. - [ ] **Auto-unlock Logic** (Emma, 2h) - **RELATIONSHIP**: The task schema middleware has a comment about "appliance auto-unlock logic" but it's not implemented. We need to actually unlock appliances when tasks reach status 4 (Completed).
-4. - [ ] **Conflict Resolution** (Alice, 2h) - **RELATIONSHIP**: When multiple users try to lock the same appliance simultaneously, we need logic to handle conflicts and prevent double-booking.
-
----
-
-### User Story 4: As a user, I want to see when a shared resource is locked and when it is scheduled to be unlocked, so that I can plan my time effectively and avoid waiting
-
-**Priority:** High
-**Story Points:** 5
-**Status:** Not Started
-
-**Acceptance Criteria:**
-
-- [ ] API returns locked status and estimated unlock time
-- [ ] Track appliance locking duration
-- [ ] Provide unlock scheduling information
-- [ ] Handle task completion time estimates
-
-**Tasks:**
-
-1. - [ ] **Appliance Lock Time Tracking** (Emma, 3h) - **RELATIONSHIP**: The appliance schema has `lockedAt` timestamp but no logic to calculate unlock times. We need to estimate completion based on task data and provide this via API.
-2. - [ ] **Unlock Scheduling API** (Frank, 2h) - **RELATIONSHIP**: We need endpoints that return not just current status but predicted unlock times, so users can plan around appliance availability.
-3. - [ ] **Appliance Status Detail Endpoints** (David, 2h) - **RELATIONSHIP**: Extend appliance APIs to return detailed information including who locked it, when, and estimated completion time.
+1. - [ ] **Appliance Status Endpoints** (Logan, 3h) - **RELATIONSHIP**: The `household.js` schema has an `appliances` array with status and locking fields, but no API routes to access this data. We need endpoints to get/set appliance status.
+2. - [ ] **Task-Appliance Linking** (Hatun, 3h) - **RELATIONSHIP**: The task schema has `applianceRequired` field and `applianceLockId`, but no logic to connect them. We need to implement the locking mechanism between tasks and appliances.
+3. - [ ] **Auto-unlock Logic** (Logan, 2h) - **RELATIONSHIP**: The task schema middleware has a comment about "appliance auto-unlock logic" but it's not implemented. We need to actually unlock appliances when tasks reach status 4 (Completed).
+4. - [ ] **Conflict Resolution** (Logan, 2h) - **RELATIONSHIP**: When multiple users try to lock the same appliance simultaneously, we need logic to handle conflicts and prevent double-booking.
 
 ---
 
@@ -128,93 +105,9 @@
 
 **Tasks:**
 
-1. - [ ] **WebSocket Server Setup** (David, 3h) - **RELATIONSHIP**: Currently no real-time communication exists. We need to add Socket.io (or similar) to `app.js` so multiple users in the same household see updates instantly.
-2. - [ ] **Real-time Event Broadcasting** (Charlie, 2h) - **RELATIONSHIP**: Modify task API routes to emit events when tasks are created, updated, or deleted, so all connected clients receive updates.
-3. - [ ] **Connection Management** (Frank, 2h) - **RELATIONSHIP**: Implement room-based connections where users join their household room and only receive updates relevant to their household.
-
----
-
-### User Story 6: As a user, I want tasks to auto-roll to the next day so that nothing important gets forgotten
-
-**Priority:** Medium
-**Story Points:** 5
-**Status:** Not Started
-
-**Acceptance Criteria:**
-
-- [ ] API service for auto-rolling overdue tasks
-- [ ] Configurable rollover time (e.g., midnight)
-- [ ] Track task rollover history
-- [ ] Handle task priority during rollover
-
-**Tasks:**
-
-1. - [ ] **Daily Task Rollover Service** (Emma, 3h) - **RELATIONSHIP**: Create a background service that runs daily to find incomplete tasks with due dates and move them to the current day while maintaining their status and priority.
-2. - [ ] **Rollover Configuration API** (Bob, 2h) - **RELATIONSHIP**: Add settings to control rollover behavior (what time it runs, which statuses get rolled over, etc.).
-3. - [ ] **Task Priority Handling** (Alice, 2h) - **RELATIONSHIP**: Ensure that when tasks roll over, high-priority tasks (priority 3) get appropriate attention in the new day.
-
----
-
-### User Story 7: As a user, I want fair rotation with clear "who's next" so that chores don't pile up
-
-**Priority:** Medium
-**Story Points:** 4
-**Status:** Not Started
-
-**Acceptance Criteria:**
-
-- [ ] Rotation algorithm API for fair task assignment
-- [ ] Track assignment history per user
-- [ ] Suggest next assignee based on rotation
-- [ ] Support manual assignment override
-
-**Tasks:**
-
-1. - [ ] **Rotation Algorithm API** (Bob, 3h) - **RELATIONSHIP**: Create logic that suggests the next assignee based on who has done the least tasks recently, using the existing task assignment history.
-2. - [ ] **Assignment History Tracking** (Alice, 2h) - **RELATIONSHIP**: Extend the task schema or create tracking to record who completed which tasks and when, to enable fair rotation.
-3. - [ ] **Next Assignee Endpoint** (Charlie, 2h) - **RELATIONSHIP**: Create API endpoint that returns the suggested next person for a given task type or household.
-
----
-
-### User Story 8: As a user, I want recurring notification for specific users or households
-
-**Priority:** Low
-**Story Points:** 3
-**Status:** Not Started
-
-**Acceptance Criteria:**
-
-- [ ] API for creating notification records
-- [ ] Schedule reminder logic
-- [ ] Support for recurring notification patterns
-- [ ] Household-level notification settings
-
-**Tasks:**
-
-1. - [ ] **Notification Model & Endpoints** (Frank, 2h) - **RELATIONSHIP**: Create a new notification schema and API routes for creating and managing notifications, since this doesn't exist in current codebase.
-2. - [ ] **Reminder Scheduling API** (David, 2h) - **RELATIONSHIP**: Implement logic to schedule reminders based on task due dates or recurring patterns.
-3. - [ ] **Recurring Notification Framework** (Charlie, 2h) - **RELATIONSHIP**: Support for notifications that repeat daily, weekly, or monthly for regular chores.
-
----
-
-### User Story 9: As a user, I want the option to receive SMS reminders instead of app push so that I actually see the updates
-
-**Priority:** Low
-**Story Points:** 2
-**Status:** Not Started
-
-**Acceptance Criteria:**
-
-- [ ] SMS notification preference API
-- [ ] Placeholder for SMS integration framework
-- [ ] User notification settings management
-
-**Tasks:**
-
-1. - [ ] **Notification Preferences API** (Frank, 2h) - **RELATIONSHIP**: Extend the user schema to include notification preferences (SMS vs app) and create API to manage these settings.
-2. - [ ] **SMS Integration Framework** (Emma, 2h) - **RELATIONSHIP**: Create the structure for SMS notifications (could use Twilio or other service later) - initially just a placeholder that logs to console.
-
----
+1. - [ ] **WebSocket Server Setup** (Finian, 3h) - **RELATIONSHIP**: Currently no real-time communication exists. We need to add Socket.io (or similar) to `app.js` so multiple users in the same household see updates instantly.
+2. - [ ] **Real-time Event Broadcasting** (Hatun, 2h) - **RELATIONSHIP**: Modify task API routes to emit events when tasks are created, updated, or deleted, so all connected clients receive updates.
+3. - [ ] **Connection Management** (Jack, 2h) - **RELATIONSHIP**: Implement room-based connections where users join their household room and only receive updates relevant to their household.
 
 ## Sprint Schedule
 
@@ -276,7 +169,7 @@ A user story is done when:
 - **Documentation**: Each API endpoint must be documented
 - **Testing**: Backend unit tests required for all new features
 - **Buffer**: 27h reserved for debugging and unexpected backend challenges
-- **Priority Order**: Authentication → Task Management → Appliance System → Real-time → Automation
+- **Priority Order**: Authentication → Task Management → Appliance System
 
 ## Daily Standup Schedule
 
