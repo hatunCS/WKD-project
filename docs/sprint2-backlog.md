@@ -109,6 +109,188 @@
 2. - [ ] **Real-time Event Broadcasting** (Hatun, 2h) - **RELATIONSHIP**: Modify task API routes to emit events when tasks are created, updated, or deleted, so all connected clients receive updates.
 3. - [ ] **Connection Management** (Jack, 2h) - **RELATIONSHIP**: Implement room-based connections where users join their household room and only receive updates relevant to their household.
 
+### UI UPDATE OVERHAUL
+
+Phase 1: Planning & Data Structure
+
+Task 1.1: Define User and Task Data Models
+
+    Description: Design the data structure to support user-specific tasks and household management.
+
+    Acceptance Criteria: Clear object definitions for User, Task, and Household.
+
+Task 1.2: Define Application Views
+
+    Description: Plan the two main views and their purposes.
+
+    Acceptance Criteria: Clear specification of what data appears in each view.
+
+        View A: My Taskboard (Landing AFTER LOGGIN IN): Shows ALL tasks where assignedTo equals the logged-in user's ID
+
+        View B: Household Management: Shows list of households user belongs to, with options to view household-specific tasks or create new households
+
+Phase 2: UI Components & Layout
+
+Task 2.1: Implement Navigation & Header
+
+    Description: Create the top navigation bar with proper visual hierarchy.
+
+    Acceptance Criteria:
+
+        "My Taskboard" appears as the main/active item when on landing page
+
+        "Household(s)" is clearly clickable for navigation
+
+        Modern styling matching the provided image
+
+Task 2.2: Build "My Taskboard" Landing Page
+
+    Description: Create the task board interface that filters tasks for the logged-in user.
+
+    Subtasks:
+
+        2.2.1: Implement the action bar with "Add Task", "Filter" buttons
+
+        2.2.2: Create the four task status columns that will display user's tasks
+
+        2.2.3: Add user greeting/welcome message (e.g., "John's Taskboard")
+
+    Acceptance Criteria: Layout matches the provided image, ready to display user-specific tasks
+
+Task 2.3: Build Household Management Page
+
+    Description: Create the page that appears when clicking "Household(s)".
+
+    Acceptance Criteria:
+
+        Page header: "Your Households"
+
+        Grid/list of household cards the user is a member of
+
+        Each household card shows: household name, member count, task statistics
+
+        "+ Create a Household" button prominently displayed
+
+        "View Household Tasks" button on each household card
+
+Phase 3: Core Functionality & Data Flow
+
+Task 3.1: Implement Authentication State
+
+    Description: Set up logic to track the currently logged-in user.
+
+    Acceptance Criteria:
+
+        Current user object is stored in application state
+
+        UI can access user ID for filtering tasks
+
+Task 3.2: Implement Task Filtering for "My Taskboard"
+
+    Description: Write the logic to filter and display only tasks assigned to the current user.
+
+    Acceptance Criteria:
+
+        When on "My Taskboard" view, only tasks where task.assignedTo === currentUser.id are displayed
+
+        Task counts in column headers reflect user's tasks only
+
+        Tasks are grouped by status correctly
+
+Task 3.3: Implement View Routing/Navigation
+
+    Description: Make the navigation between "My Taskboard" and "Households" work seamlessly.
+
+    Acceptance Criteria:
+
+        Clicking "My Taskboard" in nav always returns to landing page with user's tasks
+
+        Clicking "Household(s)" shows household management page
+
+        Browser URL updates appropriately (if using SPA routing)
+
+Task 3.4: Implement Household Task View
+
+    Description: Create functionality to view all tasks for a specific household.
+
+    Acceptance Criteria:
+
+        Clicking "View Household Tasks" on a household card shows a task board
+
+        This view displays ALL tasks for that household (not filtered by user)
+
+        Header indicates which household's tasks are being viewed
+
+Phase 4: Data Management & Advanced Features
+
+Task 4.1: Implement Task Creation
+
+    Description: Build the "Add Task" functionality for both contexts.
+
+    Subtasks:
+
+        4.1.1: Add Task from "My Taskboard": Pre-fills current user as assignee
+
+        4.1.2: Add Task from Household view: Allows selecting assignee from household members
+
+    Acceptance Criteria: New tasks are created with correct assignee and household context
+
+Task 4.2: Implement Household Management
+
+    Description: Build household creation and membership management.
+
+    Acceptance Criteria:
+
+        "+ Create Household" opens form to create new household
+
+        New households automatically add creator as a member
+
+        Ability to invite other users to household (stretch goal)
+
+Task 4.3: Implement Task Status Updates
+
+    Description: Allow task status changes via drag-and-drop or buttons.
+
+    Acceptance Criteria: Users can move tasks between columns, updating the task status
+
+Task 4.4: Implement Filtering & Search
+
+    Description: Build the Filter functionality shown in the image.
+
+    Acceptance Criteria: Users can filter tasks by priority, due date, household, etc.
+
+Phase 5: Polish & User Experience
+
+Task 5.1: Add Visual Indicators
+
+    Description: Enhance UI to show context and relationships.
+
+    Acceptance Criteria:
+
+        Tasks in "My Taskboard" show which household they belong to
+
+        Different colors or badges for priority levels
+
+        Visual distinction between user tasks and household tasks
+
+Task 5.2: Implement Responsive Design
+
+    Description: Ensure the application works well on mobile and tablet devices.
+
+    Acceptance Criteria: Task board columns stack appropriately on smaller screens
+
+Task 5.3: Add Loading States & Error Handling
+
+    Description: Improve user experience during data operations.
+
+    Acceptance Criteria:
+
+        Loading spinners when fetching data
+
+        Error messages for failed operations
+
+        Empty states when no tasks/households exist
+
 ## Sprint Schedule
 
 ### Week 1 (Oct 21-25)
@@ -161,15 +343,6 @@ A user story is done when:
 - Any blockers
 
 ---
-
-## Notes
-
-- **Focus**: Pure backend development - no UI tasks
-- **API First**: All features delivered as RESTful/WebSocket APIs
-- **Documentation**: Each API endpoint must be documented
-- **Testing**: Backend unit tests required for all new features
-- **Buffer**: 27h reserved for debugging and unexpected backend challenges
-- **Priority Order**: Authentication → Task Management → Appliance System
 
 ## Daily Standup Schedule
 
