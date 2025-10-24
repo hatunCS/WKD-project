@@ -48,9 +48,10 @@ const userSchema = new mongoose.Schema({ //Creation of new Schema for user docum
     },
 
     // Account Settings
+    //Look at this when integrating backend and frontend
     role: {
         type: String,
-        enum: ['user', 'admin', 'moderator'],
+        enum: ['user', 'admin', 'developer'],
         default: 'user'
     },
 
@@ -71,7 +72,14 @@ const userSchema = new mongoose.Schema({ //Creation of new Schema for user docum
             totalActions: { type: Number, default: 0 },
             completedTasks: { type: Number, default: 0 }
         },
-        householdIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Household' }]
+
+        taskIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'task' }],//An array of IDs referencing tasks in the task collection
+
+        householdIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'household' }],//an array IDs referencing households in the household collection
+
+        inviteIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Invites' }]//an array of IDs referencing invites in the invite collection
+
+        
     
     },
 
@@ -85,6 +93,7 @@ const userSchema = new mongoose.Schema({ //Creation of new Schema for user docum
         type: Number,
         default: 1
     }
+    
 }, {
     timestamps: true, // Adds createdAt and updatedAt
     toJSON: { virtuals: true },
