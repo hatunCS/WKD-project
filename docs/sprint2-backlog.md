@@ -85,8 +85,8 @@
 
 1. - [ ] **Appliance Status Endpoints** (Logan, 3h) - **RELATIONSHIP**: The `household.js` schema has an `appliances` array with status and locking fields, but no API routes to access this data. We need endpoints to get/set appliance status.
 2. - [ ] **Task-Appliance Linking** (Hatun, 3h) - **RELATIONSHIP**: The task schema has `applianceRequired` field and `applianceLockId`, but no logic to connect them. We need to implement the locking mechanism between tasks and appliances.
-3. - [ ] **Auto-unlock Logic** (Logan, 2h) - **RELATIONSHIP**: The task schema middleware has a comment about "appliance auto-unlock logic" but it's not implemented. We need to actually unlock appliances when tasks reach status 4 (Completed).
-4. - [ ] **Conflict Resolution** (Logan, 2h) - **RELATIONSHIP**: When multiple users try to lock the same appliance simultaneously, we need logic to handle conflicts and prevent double-booking.
+3. - [ ] **Auto-unlock Logic** (Finian, 2h) - **RELATIONSHIP**: The task schema middleware has a comment about "appliance auto-unlock logic" but it's not implemented. We need to actually unlock appliances when tasks reach status 4 (Completed).
+4. - [ ] **Conflict Resolution** (Finian, 2h) - **RELATIONSHIP**: When multiple users try to lock the same appliance simultaneously, we need logic to handle conflicts and prevent double-booking.
 
 ---
 
