@@ -15,8 +15,8 @@
 
         <nav>
             <a class="<%= isActive('login') %>" href="/login">Login</a>  <!-- Delete this later as login/sign up will be the "landing page" -->
-            <a class="<%= isActive('taskboard') %>" href="/taskboard">Taskboard</a>
-            <a class="<%= isActive('admin') %>" href="/admin">Admin</a> <!-- Delete this - Admin view will be assumed under household when a household admin views the household page -->
-            <a class="<%= isActive('household') %>" href="/household">Household</a> <!-- Make this dropdown to include 1) 'Create a Household' and 2+) Every household user is a part of -->
+            <a class="<%= isActive('personal-taskboard') %>" href="/personal-taskboard">My Taskboard</a>
+            <a class="<%= isActive('household-taskboard') %>" href="/household-taskboard">Household(s) Taskboard</a> <!-- Make this dropdown to include 1) 'Create a Household' and 2+) Every household user is a part of -->
             <a class="<%= isActive('developer') %>" href="/developer">Meet the Developers</a>
+            <a class="<%= isActive('logout') %>" href="/logout">Logout</a>
         </nav>

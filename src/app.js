@@ -23,11 +23,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 //using page routes
-app.use("/", pageRoutes);
-app.use("/tasks", taskRoutes);
-app.use("/household", householdRoutes);
-app.use("/developers", developersPage);
+app.use("/", pageRoutes); //stays excluding the api part
 
+//api RESTful endpoints
+app.use("/api/tasks", taskRoutes);  //should include the api part because it differentiates api calls from regular page routes
+app.use("/api/household", householdRoutes); //should include the api part because it differentiates api calls from regular page routes
+app.use("/api/developers", developersPage); //should include the api part because it differentiates api calls from regular page routes
+app.use("/api/users", developersPage); //should include the api part because it differentiates api calls from regular page routes
 //
 //404 page
 app.use((req, res) => {
