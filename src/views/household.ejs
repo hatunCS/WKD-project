@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+    <link rel="stylesheet" href="/css/tasks.css" />
+<h1> Household [x] Taskboard </h1>
+<h1> Or change this page to give options: Create household / Switch between households youre a part of? </h1>
+    <main id="task-board">
+        <div class="toolbar">
+            <button id="addHouseholdTaskBtn" class="toolbar-button">Add Task to Household</button>
+            <button id="filterHouseholdTaskBtn" class="toolbar-button">Filter Household Tasks</button>
+            <button class="toolbar-button">Households</button> <!--'Households' is duplicated in the header partial and here- where do we want to keep this? -->
+        </div>
+<!--Make 'Backlog' Column collapsed by default unless clicked on which will expand it  -->
+        <div class="columns">
+            <div class="column">
+                <div class="header">Next Up</div>
+                <!-- Tasks go here -->
+            </div>
+
+            <div class="column">
+                <div class="header">In Process</div>
+                <!-- Tasks go here -->
+            </div>
+
+            <div class="column">
+                <div class="header">Pending Review</div>
+                <!-- Tasks go here -->
+            </div>
+<!--Make 'Completed' Column collapsed by default unless clicked on which will expand it  -->
+        </div>
+    </main>
