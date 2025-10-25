@@ -1,5 +1,0 @@
-##Descriptions:
-
-##Labels:
-
-##Acceptance Criteria
