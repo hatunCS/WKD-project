@@ -1,0 +1,159 @@
+/* 
+    ChatGPT used as assistant in styling auth pages
+*/
+.auth {
+    background: linear-gradient(180 deg, rgba(8,8,10,.9), rgba(8,8,10,.95));
+    color: #c7bdd9;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial;
+}
+
+.auth { background-color: #c7bdd9 !important; }
+
+.auth-wrap {
+    width: 100%;
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-card {
+    background: #1c1723;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px;
+    padding: 32px 26px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+
+.auth-card h1 {
+    margin: 0 0 6px;
+    font-size: 1.8rem;
+    color: #fff
+}
+
+.auth-card p.welcome-text {
+    margin: 0 0 18px;
+    color: #775E88;
+}
+
+.form {
+    display: grid;
+    gap: 14px;
+}
+
+.label {
+    font-size: .95rem;
+    color: #eae6ef;
+    margin-bottom: 6px;
+}
+
+.input {
+    width: 100%;
+    background: #0f0d13;
+    color: #eae6ef;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    padding: 12px;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.input::placeholder{
+    border-color: #9882b9;
+    box-shadow: 0 0 0 3px rgba(152, 130, 185,.25);
+}
+
+.input:focus {
+    border-color: #9882b9;
+    box-shadow: 0 0 0 3px rgba(152, 130, 185, 0.25);
+}
+
+.btn {
+    display: inline-flex; 
+    justify-content: center; 
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform .05s ease, box-shadow .15s ease, background .15s ease; 
+}
+
+.btn-primary {
+    background: linear-gradient(180deg, #722548, #541533);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(114,37,72,.35);
+}
+
+.btn-primary:hover { 
+    transform: traslateY(-1px); 
+}
+
+.btn-google {
+    background: #fff; color: #111;
+}
+.btn-google img { width: 18px; height: 18px; }
+
+.separator {
+    display: flex; align-items:center; gap:10px; margin: 10px 0 6px; color:#cabfda;
+}
+.sep:before, .sep:after { content:""; height:1px; background: (255,255,255,.12); flex:1; }
+
+
+.link {
+    color: #9882B9; text-decoration: none;
+}
+a.link:hover { text-decoration: underline; }
+
+.note {
+    margin-top: 10px; color: #b8aacd; font-size: .9rem;
+}
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+    gap: 10px;
+    margin: 10px 0 16px;
+}
+
+.avatar-option {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-radius: 50%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.avatar-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.avatar-option img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    object-fit: cover;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.avatar-option:hover img {
+    transform: scale(1.05);
+}
+
+.avartar-option input:checked + img {
+    border-color: #9882B9;
+    box-shadow: 0 0 0 3px rgba(152,130,185,.3)
+}
