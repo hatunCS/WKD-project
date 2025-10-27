@@ -1,10 +1,47 @@
-<h1> This is the Login and Sign Up Page </h1>
-<h2> This will eventually be the landing (first page you see when you visit (example) wdk.com)</h2>
-<h2> Will not include any header as user cannot view info until they are logged in</h2>
-<h2> User can input username/password here OR click on "Sign up" which will direct user to the "register.ejs" page</h2>
-
 <% const isActive=(path)=> currentPage === path ? 'active' : '' ; %>
-    <a class="<%= isActive('register') %>" href="/register">No Account? Register here!</a>  
+
+<link rel="stylesheet" href="/css/auth.css">
+
+<div class="auth">
+    <div class="auth-wrap">
+        <div class="auth-grid">
+            <!-- form -->
+           <div class="auth-card">
+          <h1>Sign in</h1>
+          <p class="welcome-text">Welcome back. Enter your credentials to continue.</p>
+
+          <form class="form">
+            <div>
+                <label class="label" for="username">Username</label>
+                <input class="input" id="username" name="username" type="text" autocomplete="username" placeholder="Your Username" required>
+            </div>
+
+            <div>
+                <label class="label" for="password">Password</label>    
+                <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your Password" required>
+            </div>
+
+            <button class="btn-primary" type="submit">Sign in</button>
+
+            <div class="separator">or</div>
+
+            <button class="btn-google">
+                <img src="">Sign in with Google
+            </button>
+
+            <div class="links">
+                <a class="link">Forgot username?</a>
+                <a class="link">Forgot password?</a>
+            </div>
+
+            <a class="<%= isActive('register') %>" href="/register">No Account? Register here!</a>  
+    
+    
+            </form>
+           </div>
+        </div>
+    </div>
+</div>
 
 
 <%- include('partials/footer') %>
