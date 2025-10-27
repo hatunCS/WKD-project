@@ -1,0 +1,34 @@
+<%- include('partials/header') %>
+    <link rel="stylesheet" href="/css/taskboard.css" />
+
+    <main id="task-board">
+        <div class="toolbar">
+            <button id="addTaskBtn" class="toolbar-button">Add Task</button>
+            <button id="filterTaskBtn" class="toolbar-button">Filter</button>
+            <button class="toolbar-button">Households</button> <!--'Households' is duplicated in the header partial and here- where do we want to keep this? -->
+        </div>
+<!--Make 'Backlog' Column collapsed by default unless clicked on which will expand it  -->
+        <div class="columns">
+            <div class="column">
+                <div class="header">Next Up</div>
+                <!-- Tasks go here -->
+            </div>
+
+            <div class="column">
+                <div class="header">In Process</div>
+                <!-- Tasks go here -->
+            </div>
+
+            <div class="column">
+                <div class="header">Pending Review</div>
+                <!-- Tasks go here -->
+            </div>
+<!--Make 'Completed' Column collapsed by default unless clicked on which will expand it  -->
+        </div>
+    </main>
+
+    <%- include('modals/addtask') %>
+    <%- include('modals/filtertasks') %>
+    <%- include('partials/footer') %>
+
+   

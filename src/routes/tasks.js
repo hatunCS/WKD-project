@@ -1,87 +1,163 @@
 import Household from '../models/schemas/household.js';
-import task from '../models/schemas/task.js';
 import Task from '../models/schemas/task.js';
+import User from '../models/schemas/user.js';
 import { Router } from 'express';
 const router = Router();
 
-// GET all tasks for a specific household
-router.get('/household/:householdId', async (req, res) => {
+// GET a single task by ID
+router.get('/:id', async (req, res) => {
     try {
-// Step 1: Find the household
-        const household = await Household.findOne({
-            householdId: req.params.householdId  // Search DB for a doc that has a householdID field that matches the value from req.params.householdId
-        });
-
-// If householdID cannot be found in DB, return 404
-        if (!household) {
+        // Find task by ID
+        const task = await Task.findById(req.params.id);
+        
+        // If task not found, return 404
+        if (!task) {
             return res.status(404).json({
                 success: false,
-                message: 'Household not found'
+                message: 'Task not found'
             });
         }
-
-// Step 2: If the householdID was found, find all the tasks associated with this householdID        
-        const tasks = await Task.find({
-            '_id': { $in: household.taskIds }
-        });
-
-// Step 3: respond with a JSON object that contains:        
+        
+        // Return the task data
         res.json({
-            success: true,                                  //A success indicator
-            householdName: household.householdName,         //The name of the household
-            count: tasks.length,                            //Total # of tasks found
-            tasks: tasks                                    // The complete array of the task document (specific to that householdID)
+            success: true,
+            task: task
         });
-
-// If any errors occur, handle it like below:
+        
     } catch (error) {
-        res.status(500).json({ 
-            success: false,                    // Indicates the operation failed
-            message: 'Error fetching tasks',   // User-friendly error message
-            error: error.message               // Debugging error message
+        res.status(500).json({
+            success: false,
+            message: 'Error fetching task',
+            error: error.message
         });
     }
 });
 
-// GET all tasks assigned to a specific user
-router.get('/user/:userId', (req, res) => {
-    res.json({ 
-        message: `Get all tasks for user ${req.params.userId} - placeholder`,
-        tasks: []
-    });
-});
-
-// GET a single task by ID
-router.get('/:id', (req, res) => {
-    res.json({ 
-        message: `Get task ${req.params.id} - placeholder`,
-        task: {}
-    });
-});
-
 // POST create new task
-router.post('/', (req, res) => {
-    // householdId can be null for personal tasks
-    res.json({ 
-        message: 'Create task - placeholder',
-        task: {}
-    });
+router.post('/', async (req, res) => {
+    try {
+        // Create new task with data from request body
+        const newTask = await Task.create({
+            title: req.body.title,
+            status: req.body.status || 1, // Default to 'To Do'
+            assignedTo: req.body.assignedTo,
+            createdBy: req.body.createdBy,
+            householdId: req.body.householdId || null, // null for personal tasks
+            priority: req.body.priority || 0,
+            dueDate: req.body.dueDate || null,
+            description: req.body.description || '',
+            linkedResource: req.body.linkedResource || '',
+            applianceRequired: req.body.applianceRequired || null
+        });
+        
+        // Add task ID to user's taskIds array
+        if (req.body.assignedTo) {
+            await User.findByIdAndUpdate(
+                req.body.assignedTo,
+                { $push: { 'projectData.taskIds': newTask._id } }
+            );
+        }
+        
+        // If household task, add to household's taskIds array
+        if (req.body.householdId) {
+            await Household.findByIdAndUpdate(
+                req.body.householdId,
+                { $push: { taskIds: newTask._id } }
+            );
+        }
+        
+        res.status(201).json({
+            success: true,
+            message: 'Task created successfully',
+            task: newTask
+        });
+        
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: 'Error creating task',
+            error: error.message
+        });
+    }
 });
 
 // PUT update task (for dragging, reassigning, editing)
-router.put('/:id', (req, res) => {
-    res.json({ 
-        message: `Update task ${req.params.id} - placeholder`,
-        task: {}
-    });
+router.put('/:id', async (req, res) => {
+    try {
+        // Find and update task
+        const updatedTask = await Task.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            { new: true, runValidators: true } // Return updated doc, run schema validations
+        );
+        
+        // If task not found, return 404
+        if (!updatedTask) {
+            return res.status(404).json({
+                success: false,
+                message: 'Task not found'
+            });
+        }
+        
+        res.json({
+            success: true,
+            message: 'Task updated successfully',
+            task: updatedTask
+        });
+        
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: 'Error updating task',
+            error: error.message
+        });
+    }
 });
 
-// DELETE task
-router.delete('/:id', (req, res) => {
-    res.json({ 
-        message: `Delete task ${req.params.id} - placeholder`,
-        task: {}
-    });
+// DELETE a task
+router.delete('/:id', async (req, res) => {
+    try {
+        // Find task first to get its references
+        const task = await Task.findById(req.params.id);
+        
+        if (!task) {
+            return res.status(404).json({
+                success: false,
+                message: 'Task not found'
+            });
+        }
+        
+        // Remove task ID from user's taskIds array
+        if (task.assignedTo) {
+            await User.findByIdAndUpdate(
+                task.assignedTo,
+                { $pull: { 'projectData.taskIds': task._id } }
+            );
+        }
+        
+        // Remove task ID from household's taskIds array
+        if (task.householdId) {
+            await Household.findByIdAndUpdate(
+                task.householdId,
+                { $pull: { taskIds: task._id } }
+            );
+        }
+        
+        // Delete the task
+        await Task.findByIdAndDelete(req.params.id);
+        
+        res.json({
+            success: true,
+            message: 'Task deleted successfully'
+        });
+        
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: 'Error deleting task',
+            error: error.message
+        });
+    }
 });
 
 export default router;

@@ -4,15 +4,15 @@ const router = express.Router();
 //console log to show that the router is loaded
 console.log("!! Pages router loaded !!");
 
-//landing page
-router.get("/", (req, res) => {
-    console.log("!! Landing page hit !!"); //ensure page is being requested properly
-    res.render("index", {
-        title: "Landing Page",
-        currentPage: "landing",
-        message: "Welcome to the landing page",
-    });
-});
+// //landing page
+// router.get("/", (req, res) => {
+//     console.log("!! Landing page hit !!"); //ensure page is being requested properly
+//     res.render("index", {
+//         title: "Landing Page",
+//         currentPage: "landing",
+//         message: "Welcome to the landing page",
+//     });
+// });
 
 //login page
 router.get("/login", (req, res) => {
