@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+    <link rel="stylesheet" href="/css/taskboard.css" />
+
+    <main id="task-board">
+        <div class="toolbar">
+            <button id="addTaskBtn" class="toolbar-button">Add Task</button>
+            <button id="filterTaskBtn" class="toolbar-button">Filter</button>
+        </div>
+<!--Make 'Backlog' Column collapsed by default unless clicked on which will expand it  -->
+        <div class="columns">
+            <div class="column">
+                <div class="header">Next Up</div>
+                <!-- Tasks go here -->
+            </div>
+
+            <div class="column">
+                <div class="header">In Process</div>
+                <!-- Tasks go here -->
+            </div>
+
+            <div class="column">
+                <div class="header">Pending Review</div>
+                <!-- Tasks go here -->
+            </div>
+<!--Make 'Completed' Column collapsed by default unless clicked on which will expand it  -->
+        </div>
+    </main>
+
+<!-- Modals specific to personal taskboard -->
+    <%- include('modals/add-personal-task-modal') %>
+    <%- include('modals/filter-personal-task-modal') %>
+
+
+<!-- TODO: Pass user data to frontend scripts AFTER OAuth is implemented -->
+
+<!-- Basic open/close functionality for all Modals -->
+    <script src="/js/modals.js"></script>
+    <script src="/js/main.js"></script>
+
+<!-- Frontend/Client-sided scripts for personl-taskboard.js-->
+    <script src="/js/personal-taskboard.js"></script>
+
+    <%- include('partials/footer') %>
+
+   

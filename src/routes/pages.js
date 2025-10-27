@@ -32,34 +32,34 @@ router.get("/login", (req, res) => {
      });
 });
 
-//  taskboard page
-router.get("/taskboard", (req, res) => {
-    res.render("taskboard", {
+// To the user's personal taskboard page
+router.get("/personal-taskboard", (req, res) => {
+    res.render("personal-taskboard", {
         title: "Taskboard",
-        currentPage: "taskboard",
+        currentPage: "personal-taskboard",
         message: "Welcome to the taskboard",
     });
 });
 
-//admin page
-router.get("/admin", (req, res) => {
-    res.render("admin", {
-        title: "Admin Page",
-        currentPage: "admin",
-        message: "Household Admin Page",
-    });
-}); 
+// //admin page
+// router.get("/admin", (req, res) => {
+//     res.render("admin", {
+//         title: "Admin Page",
+//         currentPage: "admin",
+//         message: "Household Admin Page",
+//     });
+// }); 
 
-//A Household page?? Will need to change how we make new pages depending on howm any households a user is a part of
-router.get("/household", (req, res) => {
-    res.render("household", {
-        title: "Household Page ",
-        currentPage: "household",
-        message: "Household",
+//Household Taskboard
+router.get("/household-taskboard", (req, res) => {
+    res.render("household-taskboard", {
+        title: "Household Taskboard Page ",
+        currentPage: "household-taskboard",
+        message: "Household Taskboard Page",
     });
 });
 
-//developer page
+//Meet the Developers Page
 router.get("/developer", (req, res) => {
     res.render("developer", {
         title: "Developer Page",
