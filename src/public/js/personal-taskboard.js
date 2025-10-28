@@ -1,5 +1,5 @@
-document.addEventListener('DOMContentLoaded', function() {
-    
+document.addEventListener('DOMContentLoaded', function () {
+
     // Only run on taskboard page
     if (!document.getElementById('task-board')) return;
 
@@ -9,14 +9,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const card = document.createElement('div');
         card.className = 'task-card';
         card.dataset.taskId = task.id;
-        
+
         // TODO: Frontend - build this HTML structure based on taskcard.ejs
         card.innerHTML = `
             <h3>${task.title || 'Untitled Task'}</h3>
             <p>${task.description || 'No description'}</p>
             <span class="assignee">${task.assignee || 'Unassigned'}</span>
         `;
-        
+
         return card;
     }
 
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function addTaskToColumn(task, status) {
         const columns = document.querySelectorAll('.column');
         let targetColumn;
-        
+
         // Find the right column based on status
         if (status === 'todo' || status === 'Next Up') {
             targetColumn = columns[0]; // First column
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } else if (status === 'done' || status === 'Pending Review') {
             targetColumn = columns[2]; // Third column
         }
-        
+
         if (targetColumn) {
             const taskCard = createTaskCard(task);
             targetColumn.appendChild(taskCard);
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (addTaskForm) {
         addTaskForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            
+
             // Get form data
             const taskData = {
                 // Do we need unique IDs for tasks?
@@ -54,17 +54,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 assignee: document.getElementById('taskAssignee').value,
                 status: document.getElementById('taskStatus').value
             };
-            
+
             // Add task to the board
             addTaskToColumn(taskData, taskData.status);
-            
+
             // Close modal and reset form
             const modal = document.getElementById('addTaskModal');
             if (modal) {
                 modal.style.display = 'none';
             }
             addTaskForm.reset();
-            
+
             // TODO: API Endpionts
             // TODO: Tie into database
             //TODO: Add 'Add Household Task' handling
@@ -72,4 +72,29 @@ document.addEventListener('DOMContentLoaded', function() {
             //TODO: Function to laod all tasks for a user
         });
     }
+
+
+    // setup collapsable columns
+    const columns = document.querySelectorAll(".column");
+    function toggleCollapsed(column) {
+        if (column.classList.contains('collapsed')) {
+            column.classList.remove('collapsed');
+            column.querySelector('.task-container').classList.remove('hidden');
+        } else {
+            column.classList.add('collapsed');
+            column.querySelector('.task-container').classList.add('hidden');
+        }
+    }
+    columns.forEach(column => {
+        if (!column || column?.dataset?.collapsible !== 'true') return;
+
+        // collapsed by default
+        toggleCollapsed(column);
+
+        // the user should be able to collapse the column by clicking the column header
+        const headerText = column.querySelector('.header');
+        headerText.addEventListener('click', function () {
+            toggleCollapsed(column);
+        });
+    });
 });
