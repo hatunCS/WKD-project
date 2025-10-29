@@ -1,14 +1,24 @@
 import express from "express";
 import path from "path";
+import dotenv from "dotenv";
+
+// Load environment variables
+dotenv.config();
+
+// Import authentication
+import passport from "./config/passport.js";
+import sessionConfig from "./config/session.js";
 
 //get page routes
 import pageRoutes from "./routes/pages.js";
+import authRoutes from "./routes/auth.js";
 
 //API routes
 import taskRoutes from "./routes/tasks.js";
 import householdRoutes from "./routes/household.js";
 import developersPage from "./routes/developers.js";
-console.log("!! API routes loaded !!");
+
+import { attachUser } from "./middleware/auth.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -19,11 +29,24 @@ app.set("views", path.join(import.meta.dirname, "views"));
 
 // static files from public
 app.use(express.static(path.join(import.meta.dirname, "public")));
+
+// Body parsing middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Session middleware (must come before passport)
+app.use(sessionConfig);
+
+// Passport middleware
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Make user info available in templates
+app.use(attachUser);
+
 //using page routes
 app.use("/", pageRoutes);
+app.use("/auth", authRoutes);
 app.use("/tasks", taskRoutes);
 app.use("/household", householdRoutes);
 app.use("/developers", developersPage);
@@ -42,4 +65,10 @@ app.use((req, res) => {
 // Start server
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
+    console.log(`📝 Environment: ${process.env.NODE_ENV}`);
+    console.log(
+        `🔐 Google OAuth: ${
+            process.env.GOOGLE_CLIENT_ID ? "Configured" : "Not configured"
+        }`
+    );
 });
