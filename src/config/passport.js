@@ -14,6 +14,7 @@ passport.use(
             callbackURL: "/auth/google/callback",
         },
         async (accessToken, refreshToken, profile, done) => {
+            console.log("Attempting to authenticate user...");
             try {
                 // PHASE 1: Create user object from Google profile
                 // This stores user data in session only (not database)
@@ -40,11 +41,13 @@ passport.use(
 
 // PHASE 1: Serialize entire user object to session
 passport.serializeUser((user, done) => {
+    console.log("Serializing user to session:", user.email);
     done(null, user); // Stores whole object - not ideal for production
 });
 
 // PHASE 1: Deserialize user from session
 passport.deserializeUser((user, done) => {
+    console.log("Deserializing user from session:", user.email);
     done(null, user); // Returns object from session
 });
 

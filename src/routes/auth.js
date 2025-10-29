@@ -8,15 +8,19 @@ const router = express.Router();
 router.get(
     "/google",
     requireNoAuth,
-    passport.authenticate("google", {
-        scope: ["profile", "email"],
-    })
+    (req, res, next) => {
+        console.log("🚀 Initiating Google OAuth flow...");
+        passport.authenticate("google", { scope: ["profile", "email"] })(req, res, next);
+    }
 );
 
 // Google OAuth callback route
 router.get(
     "/google/callback",
-    passport.authenticate("google", { failureRedirect: "/auth/login" }),
+    (req, res, next) => {
+        console.log("Callback received from Google...");
+        passport.authenticate("google", { failureRedirect: "/auth/login" })(req, res, next);
+    },
     (req, res) => {
         // Successful authentication
         console.log("✅ Authentication successful for:", req.user.email);
