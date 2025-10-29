@@ -1,0 +1,76 @@
+
+<link rel="stylesheet" href="/css/auth.css">
+
+<div class="auth">
+    <div class="auth-wrap">
+        <div class="auth-grid">
+            <!-- Form -->
+             <div class="auth-card">
+                <h1>Create Account</h1>
+                <p class="welcome-text">Join our team. It takes less than a minute.</p>
+
+                <form class="form">
+                    <div class="row-2">
+                        <div>
+                            <label class="label" for="new-username">Username</label>
+                            <input class="input" id="new-username" name="username" type="text" autocomplete="username" placeholder="Your Username" required>
+                        </div>
+
+                        <div>
+                            <label class="label" for="email">Email</label>    
+                            <input class="input" id="email" name="password" type="email" autocomplete="email" placeholder="you@domain.com" required>
+                        </div>
+                    </div>
+
+                    <div class="row-2">
+                        <div>
+                            <label class="label" for="new-password">Password</label>
+                            <input class="input" id="new-password" name="password" type="password" autocomplete="password" placeholder="Create a Password" required>
+                        </div>
+
+                        <div>
+                            <label class="label" for="confirm-password">Confirm-Password</label>    
+                            <input class="input" id="confirm-password" name="confirm" type="password" autocomplete="email" placeholder="you@domain.com" required>
+                        </div>
+                    </div>
+
+                    <!-- Profile Picture Selection -->
+                     <div>
+                        <label class="label">Select a profile</label>
+                        <div class="avatar-grid">
+                            <!-- ChatGPT used as assistant in loading grid of avatars -->
+                            <% for (let i=1; i<= 29; i++) {
+                                const fileName = 'avi' + i; // e.g, avi1, avi2...
+                            %>
+                                <label class="avatar-option">
+                                    <input
+                                        type="radio"
+                                        name="avatar"
+                                        value="/images/default-avatars/<%= fileName %>.png"
+                                        required
+                                    >
+                                    <img
+                                        src="/images/default-avatars/<%= fileName %>.png"
+                                        alt="Avatar <%= fileName %>"
+                                    >
+                                </label>
+                          <%  } %>
+                        </div>
+                     </div>
+
+                    <button class="btn-primary" type="submit">Create account!</button>
+
+                    <div class="separator">or</div>
+
+                      <button class="btn-google">
+                        <img src="">Sign up with Google
+                      </button>
+
+                     <p class="note">Already have an account? <a class="link" href="/login">Sign in</a>.</p>
+                </form>
+             </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

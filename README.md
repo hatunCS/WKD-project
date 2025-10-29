@@ -17,6 +17,10 @@
 
 ## Repository Structure
 
+### IMPORTANT FORMATTING NOTICE! 
+### File names are: kebab-cased 
+### Variables and Properties are: camelCased
+
 ```
 CSC330-TEAM-WKDINC/
 ├── docs/                   # Design & documentation files

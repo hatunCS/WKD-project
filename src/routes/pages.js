@@ -4,53 +4,62 @@ const router = express.Router();
 //console log to show that the router is loaded
 console.log("!! Pages router loaded !!");
 
-//landing page
-router.get("/", (req, res) => {
-    console.log("!! Landing page hit !!"); //ensure page is being requested properly
-    res.render("index", {
-        title: "Landing Page",
-        currentPage: "landing",
-        message: "Welcome to the landing page",
-    });
-});
+// //landing page
+// router.get("/", (req, res) => {
+//     console.log("!! Landing page hit !!"); //ensure page is being requested properly
+//     res.render("index", {
+//         title: "Landing Page",
+//         currentPage: "landing",
+//         message: "Welcome to the landing page",
+//     });
+// });
 
 //login page
 router.get("/login", (req, res) => {
     res.render("login", {
         title: "Login Page",
         currentPage: "login",
-        message: "Please login to your account",
+        message: "Please login to your account or sign up!",
     });
 });
 
 //register page
-// router.get("/register", (req, res) => {
-//     res.render("register", {
-//         title: "Register Page",
-//         currentPage: "register",
-//         message: "Please register an account",
+    router.get("/register", (req, res) => {
+     res.render("register", {
+         title: "Register Page",
+         currentPage: "register",
+         message: "Please register an account",
+     });
+});
+
+// To the user's personal taskboard page
+router.get("/personal-taskboard", (req, res) => {
+    res.render("personal-taskboard", {
+        title: "Taskboard",
+        currentPage: "personal-taskboard",
+        message: "Welcome to the taskboard",
+    });
+});
+
+// //admin page
+// router.get("/admin", (req, res) => {
+//     res.render("admin", {
+//         title: "Admin Page",
+//         currentPage: "admin",
+//         message: "Household Admin Page",
 //     });
-// });
+// }); 
 
-//  task board page
-router.get("/tasks", (req, res) => {
-    res.render("tasks", {
-        title: "Tasks Page",
-        currentPage: "tasks",
-        message: "Welcome to the task board",
+//Household Taskboard
+router.get("/household-taskboard", (req, res) => {
+    res.render("household-taskboard", {
+        title: "Household Taskboard Page ",
+        currentPage: "household-taskboard",
+        message: "Household Taskboard Page",
     });
 });
 
-//admin page
-router.get("/admin", (req, res) => {
-    res.render("admin", {
-        title: "Admin Page",
-        currentPage: "admin",
-        message: "Houshold Admin Page",
-    });
-});
-
-//developer page
+//Meet the Developers Page
 router.get("/developer", (req, res) => {
     res.render("developer", {
         title: "Developer Page",

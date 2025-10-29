@@ -12,11 +12,25 @@
   border-radius: 5px;
 }
 
+.column.collapsed {
+  flex: 0 0 min-content;
+  width: 5rem;
+}
+
+.hidden {
+    display: none;
+}
+
 .header {
   font-size: 1.5em;
   font-weight: bold;
   color: #333;
   margin-bottom: 10px;
+}
+
+.column.collapsed .header {
+  writing-mode: vertical-lr;
+  letter-spacing: 0.5rem;
 }
 
 .toolbar {
