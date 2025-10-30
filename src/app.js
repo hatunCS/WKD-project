@@ -1,5 +1,7 @@
 import express from "express";
 import path from "path";
+import mongoose from "mongoose";
+import dotenv from 'dotenv'
 
 //get page routes
 import pageRoutes from "./routes/pages.js";
@@ -9,6 +11,9 @@ import taskRoutes from "./routes/tasks.js";
 import householdRoutes from "./routes/household.js";
 import developersPage from "./routes/developers.js";
 console.log("!! API routes loaded !!");
+
+dotenv.config({ path: path.join(import.meta.dirname, '../.env') });
+await mongoose.connect(process.env.MONGODB_URI)
 
 const app = express();
 const PORT = process.env.PORT || 3000;

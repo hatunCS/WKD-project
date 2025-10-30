@@ -1,4 +1,6 @@
 import express from "express";
+import Task from '../models/schemas/task.js';
+
 const router = express.Router();
 
 //console log to show that the router is loaded
@@ -33,11 +35,27 @@ router.get("/login", (req, res) => {
 });
 
 // To the user's personal taskboard page
-router.get("/personal-taskboard", (req, res) => {
+router.get("/personal-taskboard", async (req, res) => {
+    let tasks;
+
+    try{
+        // TODO: Fetch tasks from the database for the logged-in user
+        tasks = await Task.find({ owner: req.user._id });
+    } catch (error){
+        // TODO: replace sample data with an error handling mechanism
+        tasks = [
+            { id: 1, title: "Sample Task 1", status: "nextUp" },
+            { id: 2, title: "Sample Task 2", status: "inProgress" },
+            { id: 3, title: "Sample Task 3", status: "pendingReview" },
+            { id: 4, title: "Sample Task 4", status: "completed" }
+        ]
+    }
+
     res.render("personal-taskboard", {
         title: "Taskboard",
         currentPage: "personal-taskboard",
         message: "Welcome to the taskboard",
+        tasks
     });
 });
 
