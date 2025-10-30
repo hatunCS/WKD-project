@@ -81,9 +81,6 @@ document.addEventListener('DOMContentLoaded', function () {
     columns.forEach(column => {
         if (!column || column?.dataset?.collapsible !== 'true') return;
 
-        // collapsed by default
-        toggleCollapsed(column);
-
         // the user should be able to collapse the column by clicking the column header
         const headerText = column.querySelector('.header');
         headerText.addEventListener('click', function () {
@@ -107,13 +104,13 @@ function toggleCollapsed(column, forceAction = null) {
 function setupDragAndDrop(columns) {
     columns.forEach((column) => {
         column.addEventListener("dragover", (event) => {
-            // Test a custom type we will set later
             if (event.dataTransfer.types.includes("task")) {
                 event.preventDefault();
             }
         });
     });
 
+    // Set up drag events for each task card. Add a special id to the dragged task for easy lookup later
     const tasks = document.querySelectorAll(".task-card");
     tasks.forEach((task) => {
         task.addEventListener("dragstart", (event) => {
@@ -168,7 +165,7 @@ function setupDragAndDrop(columns) {
         if (tasks.lastElementChild === draggedTask) return;
         tasks.append(existingPlaceholder ?? makePlaceholder(draggedTask));
     }
-
+    
     columns.forEach((column) => {
         column.addEventListener("dragover", movePlaceholder);
         column.addEventListener("dragleave", (event) => {
@@ -183,23 +180,23 @@ function setupDragAndDrop(columns) {
             let draggedTask = document.getElementById("dragged-task");
             if (!draggedTask) return;
 
+            const placeholder = column.querySelector(".placeholder");
+            if (!placeholder) return;
+
             // TODO: ensure that tasks that would use a resource already reserved by a task in progress or in review cannot also be moved to in progress
 
             // ensure that tasks that would use a resource already reserved by a task in progress or in review cannot also be moved to in progress
             if (draggedTask.dataset.taskStatus === "completed") {
                 alert("Task is completed! Cannot move task.");
-                const placeholder = column.querySelector(".placeholder");
-                placeholder?.remove();
-                return;
+                return placeholder.remove();
             }
 
-            // clean up the placeholder before making the backend call to make the app feel quicker
-            const placeholder = column.querySelector(".placeholder");
-            if (!placeholder) return;
+            // clean up the placeholder and move the task before making the backend call to make the app feel quicker
             draggedTask.remove();
             draggedTask = column.children[1].insertBefore(draggedTask, placeholder);
             placeholder.remove();
 
+            // Make backend call to update task status
             const response = await fetch(
                 `/api/tasks/${draggedTask.dataset.taskId}`,
                 {

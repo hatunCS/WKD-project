@@ -14,9 +14,9 @@
     </div>
     <!--Make 'Backlog' Column collapsed by default unless clicked on which will expand it  -->
     <div class="columns">
-        <div class="column collapsible" data-collapsible="true" data-status="backlog">
+        <div class="column collapsible collapsed" data-collapsible="true" data-status="backlog">
             <div class="header">Backlog</div>
-            <div class="task-container">
+            <div class="task-container hidden">
                 <% tasks.filter(task => task.status === 'backlog').forEach(task => { %>
                     <%- include('partials/personal-task-card', {task}) %>
                 <% }); %>
@@ -48,9 +48,9 @@
                 <% }); %>
             </div>
         </div>
-        <div class="column collapsible" data-collapsible="true" data-status="completed">
+        <div class="column collapsible collapsed" data-collapsible="true" data-status="completed">
             <div class="header">Completed</div>
-            <div class="task-container">
+            <div class="task-container hidden">
                 <% tasks.filter(task => task.status === 'completed').forEach(task => { %>
                     <%- include('partials/personal-task-card', {task}) %>
                 <% }); %>
