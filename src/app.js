@@ -1,6 +1,7 @@
 import express from "express";
 import path from "path";
 
+
 //get page routes
 import pageRoutes from "./routes/pages.js";
 
@@ -10,8 +11,14 @@ import householdRoutes from "./routes/household.js";
 import developersPage from "./routes/developers.js";
 console.log("!! API routes loaded !!");
 
+//import MongoDB connection
+import { connectDatabase } from './data/database.js'
+
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+//connect to MongoDB
+await connectDatabase();
 
 //setting EJS as template engine
 app.set("view engine", "ejs");
