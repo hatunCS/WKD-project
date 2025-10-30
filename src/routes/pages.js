@@ -40,6 +40,7 @@ router.get("/personal-taskboard", (req, res) => {
         title: "Personal Taskboard",
         currentPage: "personal-taskboard",
         message: "Welcome To Your Taskboard",
+        tasks: [] // TODO: return task object list
     });
 });
 
