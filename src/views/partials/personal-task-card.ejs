@@ -1,9 +1,9 @@
 <div class="task-card" draggable="true" data-task-id="<%= task.id %>" data-task-status="<%= task.status %>">
-    <div class="left-bar">
+    <div class="priority-bar <%= task.priority?.toLowerCase() || 'undefined' %>-priority">
     </div>
     <div class="task-content">
         <h3 class="task-title"><%= task.title || 'Untitled Task' %></h3>
         <p><%= task.description || 'No description' %></p>
-        <p><%= task.assignee || 'Unassigned' %></p>
+        <p>Due on: <%= task.dueDate || 'N/A' %></p>
     </div>
 </div>

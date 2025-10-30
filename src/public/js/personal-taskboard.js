@@ -135,6 +135,7 @@ function setupDragAndDrop(columns) {
         const column = event.currentTarget;
         const draggedTask = document.getElementById("dragged-task");
 
+        // force open the column when dragging over it
         toggleCollapsed(column, 'open');
 
         const tasks = column.children[1];

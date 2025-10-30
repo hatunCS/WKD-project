@@ -38,18 +38,17 @@ router.get("/login", (req, res) => {
 router.get("/personal-taskboard", (req, res) => {
     // TODO: Fetch tasks from the database for the logged-in user
     // const tasks = await Task.find({ owner: req.user._id });
-
     const tasks = [
-        { id: 1, title: "Sample Task 1", status: "nextUp" },
-        { id: 2, title: "Sample Task 2", status: "inProgress" },
-        { id: 3, title: "Sample Task 3", status: "pendingReview" },
-        { id: 4, title: "Sample Task 4", status: "completed" }
+        { id: 1, title: "Sample Task 1", status: "nextUp", priority: "High" },
+        { id: 2, title: "Sample Task 2", status: "inProgress", priority: "Medium" },
+        { id: 3, title: "Sample Task 3", status: "pendingReview", priority: "Low" },
+        { id: 4, title: "Sample Task 4", status: "completed", priority: "undefined" },
     ];
 
     res.render("personal-taskboard", {
-        title: "Taskboard",
+        title: "Personal Taskboard",
         currentPage: "personal-taskboard",
-        message: "Welcome to the taskboard",
+        message: "Welcome To Your Taskboard",
         tasks
     });
 });
