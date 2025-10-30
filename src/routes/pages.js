@@ -35,7 +35,7 @@ router.get("/login", (req, res) => {
 });
 
 // To the user's personal taskboard page
-router.get("/personal-taskboard", async (req, res) => {
+router.get("/personal-taskboard", (req, res) => {
     // TODO: Fetch tasks from the database for the logged-in user
     // const tasks = await Task.find({ owner: req.user._id });
 

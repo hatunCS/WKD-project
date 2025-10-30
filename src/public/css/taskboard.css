@@ -63,6 +63,10 @@
 }
 
 /* Task Cards */
+.placeholder {
+  border: 1px solid #cccccc;
+  border-radius: 3px;
+}
 .task-card {
   background-color: #f9f9f9;
   border: 1px solid #ddd;
@@ -75,8 +79,9 @@
   gap: 1rem;
 }
 
-.task-card h3 {
+.task-card h3.task-title {
   font-size: 1.2em;
+  cursor: pointer;
 }
 
 .task-card .left-bar {
