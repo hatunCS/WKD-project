@@ -49,7 +49,7 @@ app.use("/", pageRoutes);
 app.use("/tasks", taskRoutes);
 app.use("/household", householdRoutes);
 app.use("/developers", developersPage);
-app.use("/auth", authRoutes);
+app.use("/auth", authRoutes); //connects to google oauth routes
 
 //api RESTful endpoints
 app.use("/api/tasks", taskRoutes); //should include the api part because it differentiates api calls from regular page routes

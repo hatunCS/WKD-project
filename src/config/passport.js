@@ -3,7 +3,7 @@ import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import dotenv from "dotenv";
 import path from "path";
 
-dotenv.config({ path: path.resolve(process.cwd(), "../.env.example") });
+dotenv.config({ path: path.resolve(process.cwd(), "../.env.example") }); // load .env file locate outside of src folder -structure recommended by copilot
 
 // Configure Google OAuth Strategy
 passport.use(
