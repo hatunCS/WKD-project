@@ -1,7 +1,9 @@
 <div class="task-card" draggable="true" data-task-id="<%= task.id %>" data-task-status="<%= task.status %>">
     <div class="left-bar">
     </div>
-    <h3 class="task-title">
-        <%= task.title %>
-    </h3>
+    <div class="task-content">
+        <h3 class="task-title"><%= task.title || 'Untitled Task' %></h3>
+        <p><%= task.description || 'No description' %></p>
+        <span><%= task.assignee || 'Unassigned' %></span>
+    </div>
 </div>
