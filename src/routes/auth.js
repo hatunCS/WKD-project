@@ -5,28 +5,32 @@ import { requireNoAuth } from "../middleware/auth.js";
 const router = express.Router();
 
 // Google OAuth login route
-router.get(
-    "/google",
-    requireNoAuth,
-    (req, res, next) => {
-        console.log("🚀 Initiating Google OAuth flow...");
-        passport.authenticate("google", { scope: ["profile", "email"] })(req, res, next);
-    }
-);
+router.get("/google", requireNoAuth, (req, res, next) => {
+    console.log("🚀 Initiating Google OAuth flow...");
+    passport.authenticate("google", { scope: ["profile", "email"] })(
+        req,
+        res,
+        next
+    );
+});
 
 // Google OAuth callback route
 router.get(
     "/google/callback",
     (req, res, next) => {
         console.log("Callback received from Google...");
-        passport.authenticate("google", { failureRedirect: "/auth/login" })(req, res, next);
+        passport.authenticate("google", { failureRedirect: "/auth/login" })(
+            req,
+            res,
+            next
+        );
     },
     (req, res) => {
         // Successful authentication
         console.log("✅ Authentication successful for:", req.user.email);
 
-        // Redirect to originally requested page or dashboard
-        const redirectTo = req.session.returnTo || "/dashboard";
+        // Redirect to originally requested page or taskboard
+        const redirectTo = req.session.returnTo || "/personal-taskboard";
         delete req.session.returnTo;
 
         res.redirect(redirectTo);
@@ -34,7 +38,7 @@ router.get(
 );
 
 // Login page (for manual login or errors)
-router.get("/login", requireNoAuth, (req, res) => {
+router.get("/", requireNoAuth, (req, res) => {
     res.render("pages/login", {
         title: "Login",
         error: req.query.error || null,

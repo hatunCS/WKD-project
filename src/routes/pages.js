@@ -4,18 +4,8 @@ const router = express.Router();
 //console log to show that the router is loaded
 console.log("!! Pages router loaded !!");
 
-// //landing page
-// router.get("/", (req, res) => {
-//     console.log("!! Landing page hit !!"); //ensure page is being requested properly
-//     res.render("index", {
-//         title: "Landing Page",
-//         currentPage: "landing",
-//         message: "Welcome to the landing page",
-//     });
-// });
-
 //login page
-router.get("/login", (req, res) => {
+router.get("/", (req, res) => {
     res.render("login", {
         title: "Login Page",
         currentPage: "login",
@@ -24,12 +14,12 @@ router.get("/login", (req, res) => {
 });
 
 //register page
-    router.get("/register", (req, res) => {
-     res.render("register", {
-         title: "Register Page",
-         currentPage: "register",
-         message: "Please register an account",
-     });
+router.get("/register", (req, res) => {
+    res.render("register", {
+        title: "Register Page",
+        currentPage: "register",
+        message: "Please register an account",
+    });
 });
 
 // To the user's personal taskboard page
@@ -48,7 +38,7 @@ router.get("/personal-taskboard", (req, res) => {
 //         currentPage: "admin",
 //         message: "Household Admin Page",
 //     });
-// }); 
+// });
 
 //Household Taskboard
 router.get("/household-taskboard", (req, res) => {

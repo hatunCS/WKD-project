@@ -17,8 +17,8 @@ export const requireNoAuth = (req, res, next) => {
         return next();
     }
 
-    // If user is already logged in, redirect to dashboard
-    res.redirect("/dashboard");
+    // If user is already logged in, redirect to taskbboard
+    res.redirect("/personal-taskboard");
 };
 
 export const attachUser = (req, res, next) => {
