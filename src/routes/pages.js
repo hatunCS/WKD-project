@@ -1,4 +1,6 @@
 import express from "express";
+import Task from '../models/schemas/task.js';
+
 const router = express.Router();
 
 //console log to show that the router is loaded
@@ -35,9 +37,10 @@ router.get("/login", (req, res) => {
 // To the user's personal taskboard page
 router.get("/personal-taskboard", (req, res) => {
     res.render("personal-taskboard", {
-        title: "Taskboard",
+        title: "Personal Taskboard",
         currentPage: "personal-taskboard",
-        message: "Welcome to the taskboard",
+        message: "Welcome To Your Taskboard",
+        tasks: [] // TODO: return task object list
     });
 });
 
