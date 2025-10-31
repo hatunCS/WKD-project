@@ -1,15 +1,25 @@
 import express from "express";
 import path from "path";
+import dotenv from "dotenv";
+
+// Load environment variables
+dotenv.config();
+
+// Import authentication
+import passport from "./config/passport.js";
+import sessionConfig from "./config/session.js";
 
 
 //get page routes
 import pageRoutes from "./routes/pages.js";
+import authRoutes from "./routes/auth.js";
 
 //API routes
 import taskRoutes from "./routes/tasks.js";
 import householdRoutes from "./routes/household.js";
 import developersPage from "./routes/developers.js";
-console.log("!! API routes loaded !!");
+
+import { attachUser } from "./middleware/auth.js";
 
 //import MongoDB connection
 //import { connectDatabase } from './data/database.js'
@@ -28,14 +38,30 @@ app.set("views", path.join(import.meta.dirname, "views"));
 
 // static files from public
 app.use(express.static(path.join(import.meta.dirname, "public")));
+
+// Body parsing middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Session middleware (must come before passport)
+app.use(sessionConfig);
+
+// Passport middleware
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Make user info available in templates
+app.use(attachUser);
+
 //using page routes
-app.use("/", pageRoutes); //stays excluding the api part
+app.use("/", pageRoutes);
+app.use("/tasks", taskRoutes);
+app.use("/household", householdRoutes);
+app.use("/developers", developersPage);
+app.use("/auth", authRoutes); //connects to google oauth routes
 
 //api RESTful endpoints
-app.use("/api/tasks", taskRoutes);  //should include the api part because it differentiates api calls from regular page routes
+app.use("/api/tasks", taskRoutes); //should include the api part because it differentiates api calls from regular page routes
 app.use("/api/household", householdRoutes); //should include the api part because it differentiates api calls from regular page routes
 app.use("/api/developers", developersPage); //should include the api part because it differentiates api calls from regular page routes
 app.use("/api/users", developersPage); //should include the api part because it differentiates api calls from regular page routes
@@ -53,4 +79,10 @@ app.use((req, res) => {
 // Start server
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
+    console.log(`📝 Environment: ${process.env.NODE_ENV}`);
+    console.log(
+        `🔐 Google OAuth: ${
+            process.env.GOOGLE_CLIENT_ID ? "Configured" : "Not configured"
+        }`
+    );
 });
