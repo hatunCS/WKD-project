@@ -12,7 +12,7 @@ import developersPage from "./routes/developers.js";
 console.log("!! API routes loaded !!");
 
 //import MongoDB connection
-import { connectDatabase } from './data/database.js'
+//import { connectDatabase } from './data/database.js'
 
 const app = express();
 const PORT = process.env.PORT || 3000;
