@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import path from "path";
 
-dotenv.config({ path: path.resolve(process.cwd(), "../.env.example") }); // load .env file locate outside of src folder -structure recommended by copilot
+dotenv.config({ path: path.resolve(process.cwd(), "../.env") }); // load .env file locate outside of src folder -structure recommended by copilot
 
 export const config = {
     port: process.env.PORT || 3000,
