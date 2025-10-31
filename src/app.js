@@ -18,7 +18,9 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 //connect to MongoDB
-await connectDatabase();
+//await connectDatabase(); 
+//uncommented without proper config in /data/database.js
+//will crash the app
 
 //setting EJS as template engine
 app.set("view engine", "ejs");

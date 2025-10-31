@@ -2,6 +2,10 @@ import mongoose from 'mongoose';
 
 const taskSchema = new mongoose.Schema({
     //Core Task Fields
+    taskId:{
+        type: String,
+        required: true
+    },
     title: {
         type: String,
         required: true,
