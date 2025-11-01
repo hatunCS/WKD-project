@@ -1,7 +1,9 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-
-dotenv.config();
+import path from "path";
+ 
+dotenv.config({ path: path.resolve(process.cwd(), "../.env") });
+ 
 
 // MongoDB connection options
 // mongodb+srv:// URIs handle TLS automatically
@@ -21,12 +23,13 @@ export const connectDatabase = async () => {
     }
 
     try {
-        const db = await mongoose.connect(process.env.MONGODB_URI, options);
+        const db = await mongoose.connect("mongodb+srv://WKD_User:CSC330@ykd-cluster.zuvtzsp.mongodb.net/?appName=YKD-CLUSTER"
+, options);
         //need to replace process.env.MONGODB_URI with the connection string in double quotes 
         //for now because dotenv isn't correctly configured yet
         isConnected = true;
-        console.log(`✅ MongoDB Connected: ${db.connection.host}`);
-        console.log(`📊 Database: ${db.connection.name}`);
+        console.log(`✅ MongoDB Connected @: ${db.connection.host}`);
+        console.log(`📊 Using Database: ${db.connection.name}`);
 
         mongoose.connection.on('error', (err) => {
             console.error('❌ MongoDB connection error:', err);
@@ -40,12 +43,12 @@ export const connectDatabase = async () => {
 
         process.on('SIGINT', async () => {
             await mongoose.connection.close();
-            console.log('📁 MongoDB connection closed through app termination');
+            console.log('📁 MongoDB connection closed through app termination good job');
             process.exit(0);
         });
 
     } catch (error) {
-        console.error('❌ MongoDB connection failed:', error.message);
+        console.error('❌ MongoDB connection failed! Please try again:', error.message);
         process.exit(1);
     }
 };
