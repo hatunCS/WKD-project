@@ -23,8 +23,7 @@ export const connectDatabase = async () => {
     }
 
     try {
-        const db = await mongoose.connect("mongodb+srv://WKD_User:CSC330@ykd-cluster.zuvtzsp.mongodb.net/?appName=YKD-CLUSTER"
-, options);
+        const db = await mongoose.connect(process.env.MONGODB_URI, options);
         //need to replace process.env.MONGODB_URI with the connection string in double quotes 
         //for now because dotenv isn't correctly configured yet
         isConnected = true;
