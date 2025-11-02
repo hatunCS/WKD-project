@@ -1,3 +1,14 @@
+<!-- 
+Required params:
+    - task: {
+        id: String,
+        title: String,
+        description: String,
+        dueDate: String,
+        priority: String,
+        status: String
+    }
+-->
 <div class="task-card" draggable="true" data-task-id="<%= task.id %>" data-task-status="<%= task.status %>">
     <div class="priority-bar <%= task.priority?.toLowerCase() || 'undefined' %>-priority">
     </div>

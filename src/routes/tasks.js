@@ -41,7 +41,7 @@ router.post('/', async (req, res) => {
             title: req.body.title,
             status: req.body.status || 1, // Default to 'To Do'
             assignedTo: req.body.assignedTo,
-            createdBy: req.body.createdBy,
+            createdBy: req.body.createdBy, // TODO: should probably be pulled from session user
             householdId: req.body.householdId || null, // null for personal tasks
             priority: req.body.priority || 0,
             dueDate: req.body.dueDate || null,
@@ -66,11 +66,7 @@ router.post('/', async (req, res) => {
             );
         }
         
-        res.status(201).json({
-            success: true,
-            message: 'Task created successfully',
-            task: newTask
-        });
+        res.status(201).render('partials/personal-task-card', { task: newTask });
         
     } catch (error) {
         res.status(500).json({

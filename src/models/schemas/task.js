@@ -4,7 +4,8 @@ const taskSchema = new mongoose.Schema({
     //Core Task Fields
     taskId:{
         type: String,
-        required: true
+        required: true,
+        // TODO: should we auto-generate an auto-incremented taskId? maybe using something like mongoose-sequence?
     },
     title: {
         type: String,
