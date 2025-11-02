@@ -51,8 +51,6 @@ function setupCreateTaskFormModal(modal) {
     submitButton.addEventListener('click', async function (e) {
         e.preventDefault(); // Prevent default form submission
 
-        const formData = new FormData(createTaskForm);
-
         // Basic client-side validation
         let failedValidation = false;
         for (let [field, validationFn] of Object.entries(validationLogic)) {
@@ -68,6 +66,7 @@ function setupCreateTaskFormModal(modal) {
         try {
             setLoadingState(true);
 
+            const formData = new FormData(createTaskForm);
             const newCardHtml = await createTask(formData)
             if (newCardHtml.startsWith('<div class="task-card">')) {
                 // Close modal and add card to the todo list
@@ -176,10 +175,12 @@ function setupCreateTaskFormModal(modal) {
     async function createTask(formData) {
         const response = await fetch('/tasks', {
             method: 'POST',
-            body: formData
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(Object.fromEntries(formData))
         });
         return response.text();
-        // return `<div class="task-card">New Task Card</div>`;
     };
 };
 
