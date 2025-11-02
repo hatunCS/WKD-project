@@ -3,7 +3,7 @@ import path from "path";
 import dotenv from "dotenv";
 
 // Load environment variables
-dotenv.config({ path: path.resolve(process.cwd(), "../.env") });
+dotenv.config({ path: path.resolve(import.meta.dirname, "../.env") });
 
 // Import authentication
 import passport from "./config/passport.js";

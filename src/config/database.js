@@ -1,8 +1,9 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from "path";
+import { config } from './env.js';
  
-dotenv.config({ path: path.resolve(process.cwd(), "../.env") });
+dotenv.config({ path: path.resolve(import.meta.dirname, "../../.env") });
  
 
 // MongoDB connection options
@@ -10,7 +11,8 @@ dotenv.config({ path: path.resolve(process.cwd(), "../.env") });
 const options = {
     serverSelectionTimeoutMS: 5000,
     socketTimeoutMS: 45000,
-    maxPoolSize: 10
+    maxPoolSize: 10,
+    dbName: config.database.name
 };
 
 // Connection status tracking
@@ -25,8 +27,6 @@ export const connectDatabase = async () => {
     try {
         console.log(`MONGODB_URI: ${process.env.MONGODB_URI}`);
         const db = await mongoose.connect(process.env.MONGODB_URI, options);
-        //need to replace process.env.MONGODB_URI with the connection string in double quotes 
-        //for now because dotenv isn't correctly configured yet
         isConnected = true;
         console.log(`✅ MongoDB Connected @: ${db.connection.host}`);
         console.log(`📊 Using Database: ${db.connection.name}`);
