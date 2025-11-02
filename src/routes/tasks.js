@@ -66,11 +66,7 @@ router.post('/', async (req, res) => {
             );
         }
         
-        res.status(201).json({
-            success: true,
-            message: 'Task created successfully',
-            task: newTask
-        });
+        res.status(201).render('partials/personal-task-card', { task: newTask });
         
     } catch (error) {
         res.status(500).json({
