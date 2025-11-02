@@ -3,7 +3,7 @@ import path from "path";
 import dotenv from "dotenv";
 
 // Load environment variables
-dotenv.config();
+dotenv.config({ path: path.resolve(import.meta.dirname, "../.env") });
 
 // Import authentication
 import passport from "./config/passport.js";
@@ -22,13 +22,13 @@ import developersPage from "./routes/developers.js";
 import { attachUser } from "./middleware/auth.js";
 
 //import MongoDB connection
-//import { connectDatabase } from './data/database.js'
+import { connectDatabase } from './config/database.js'
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 //connect to MongoDB
-//await connectDatabase(); 
+await connectDatabase(); 
 //uncommented without proper config in /data/database.js
 //will crash the app
 
