@@ -186,8 +186,9 @@ function setupCreateTaskFormModal(modal) {
 function clearModal(modal) {
     const form = modal.querySelector('form');
     form.reset();
-    form.querySelectorAll('.success-border, .error-border, .form-message, .error, .success').forEach(el => {
-        el.classList.remove('success-border', 'error-border', 'form-message', 'error', 'success');
+    form.querySelectorAll('.success-border, .error-border').forEach(el => {
+        el.classList.remove('success-border', 'error-border');
     });
+    form.querySelectorAll('.form-message').forEach(msg => msg.remove());
     modal.style.display = 'none';
 }
