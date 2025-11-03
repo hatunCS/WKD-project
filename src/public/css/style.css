@@ -1,5 +1,11 @@
 /* General styles common to all pages, and header/navbar styles */
 
+:root {
+    /* define modal/form button variables */
+    --button-bg-color: #3498db;
+    --button-hover-bg-color: #0056b3;
+}
+
 body {
   font-family: Arial, sans-serif;
   display: flex;
