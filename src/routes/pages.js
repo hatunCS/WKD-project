@@ -61,4 +61,12 @@ router.get("/developer", (req, res) => {
     });
 });
 
+//Dev Testing page - not for user view! 
+router.get("/dev-testing", (req, res) => {
+    res.render("dev-testing", {
+        title: "Developer Testing Page",
+        currentPage: "developer testing",
+        message: "For Developer Use Only!",
+    });
+});
 export default router;
