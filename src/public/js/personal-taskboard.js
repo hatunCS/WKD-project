@@ -1,5 +1,3 @@
-// personal-taskboard.js - Client-side JavaScript for the task board
-
 document.addEventListener('DOMContentLoaded', function() {
     // Modal elements
     const addTaskModal = document.getElementById('addTaskModal');
@@ -12,6 +10,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const addSubtaskBtn = document.getElementById('addSubtaskBtn');
     const subtasksList = document.getElementById('subtasksList');
     let subtaskCounter = 0;
+
+    const userId = document.body.dataset.userId;
 
     // Open modal when "Add Task" button is clicked
     addTaskBtn.addEventListener('click', function() {
@@ -91,7 +91,8 @@ document.addEventListener('DOMContentLoaded', function() {
             priority: parseInt(document.getElementById('taskPriority').value),
             dueDate: document.getElementById('dueDate').value || null,
             status: 1, // Default to "To Do"
-            createdBy: 'user001' // Hardcoded for now, should come from session/auth
+            createdBy: userId,
+            assignedTo: userId
         };
         
         // Get all subtasks

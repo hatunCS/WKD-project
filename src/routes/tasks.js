@@ -2,7 +2,6 @@ import Household from '../models/schemas/household.js';
 import Task from '../models/schemas/task.js';
 import User from '../models/schemas/user.js';
 import { tasks as dummyTasks } from '../data/tasks.js';
-import { users as dummyUsers } from '../data/users.js';
 import { households as dummyHouseholds } from '../data/households.js';
 import { Router } from 'express';
 const router = Router();
@@ -86,6 +85,7 @@ router.post('/', async (req, res) => {
             }
         } else { //IF LIVE MONGODB
             newTask = await Task.create({
+                taskId: `task-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
                 title: req.body.title,
                 status: req.body.status || 1, // Default to 'To Do'
                 assignedTo: req.body.assignedTo,

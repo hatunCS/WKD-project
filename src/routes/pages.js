@@ -30,8 +30,7 @@ router.get("/register", (req, res) => {
 router.get("/personal-taskboard", async (req, res) => {
     try {
         // Assuming user is authenticated and user ID is available in req.user.id
-        // const userId = req.user.id;
-        const userId = 'user001'; // Hardcoded for now, replace with req.user.id
+        const userId = req.user._id;
 
         const tasks = await Task.find({ assignedTo: userId, householdId: null });
 
@@ -39,7 +38,8 @@ router.get("/personal-taskboard", async (req, res) => {
             title: "Personal Taskboard",
             currentPage: "personal-taskboard",
             message: "Welcome To Your Taskboard",
-            tasks: tasks
+            tasks: tasks,
+            user: req.user
         });
     } catch (error) {
         console.error('Error loading personal taskboard:', error);
