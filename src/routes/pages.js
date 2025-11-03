@@ -1,6 +1,7 @@
 import express from "express";
 import Task from '../models/schemas/task.js';
 import { getHouseholdWithTasksAndMembers } from '../utils/householdHelpers.js';
+import User from '../models/schemas/user.js';
 
 const router = express.Router();
 

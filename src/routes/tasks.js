@@ -147,7 +147,7 @@ router.put('/:id', async (req, res) => {
             
             // If assignedTo is being changed, update user references
             const oldTask = dummyTasks[index];
-            if (req.body.assignedTo && oldTask.assignedTo !== req.body.assignedTo) { y
+            if (req.body.assignedTo && oldTask.assignedTo !== req.body.assignedTo) { 
                 // Remove from old user
                 if (oldTask.assignedTo) { 
                     const oldUser = dummyUsers.find(u => u.googleId === oldTask.assignedTo);
@@ -246,16 +246,14 @@ router.delete('/:id', async (req, res) => {
             if (task.assignedTo) {
                 await User.findByIdAndUpdate(
                     task.assignedTo,
-                    { $pull: { 'projectData.taskIds': task._id } }
-                );
+                    { $pull: { 'projectData.taskIds': task._id } })
             }
             
             // Remove task ID from household's taskIds array
             if (task.householdId) {
                 await Household.findByIdAndUpdate(
                     task.householdId,
-                    { $pull: { taskIds: task._id } }
-                );
+                    { $pull: { taskIds: task._id } })
             }
             
             // Delete the task
