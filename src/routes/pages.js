@@ -1,5 +1,6 @@
 import express from "express";
 import Task from '../models/schemas/task.js';
+import { getHouseholdWithTasksAndMembers } from '../utils/householdHelpers.js';
 
 const router = express.Router();
 
@@ -68,5 +69,32 @@ router.get("/dev-testing", (req, res) => {
         currentPage: "developer testing",
         message: "For Developer Use Only!",
     });
+});
+
+//Testing taskboard page - not for user view! 
+router.get("/test-board", async (req, res) => {
+    try {
+        const data = await getHouseholdWithTasksAndMembers('household001');
+        
+        if (!data) {
+            return res.status(404).render("404", {
+                title: "404 - Household Not Found",
+                currentPage: "404",
+                message: "Test household not found",
+            });
+        }
+        
+        res.render("test-board", {
+            title: "Testing Taskboard",
+            currentPage: "developer testing",
+            message: "For Developer Use Only!",
+            tasks: data.tasks,
+            householdMembers: data.members,
+            household: data.household
+        });
+    } catch (error) {
+        console.error('Error loading test board:', error);
+        res.status(500).send("Error loading test board");
+    }
 });
 export default router;

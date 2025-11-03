@@ -87,9 +87,9 @@ router.get('/:id', async (req, res) => {
             }
 
             // Manually "populate" user and task details from dummy data
-            const userIds = foundHousehold.userIds?.googleId || [];
-            const adminIds = foundHousehold.adminIds?.googleId || [];
-            const taskIds = foundHousehold.taskIds?.taskId || [];
+            const userIds = foundHousehold.userIds || []; // ##NEW## - Fixed to use flat array
+            const adminIds = foundHousehold.adminIds || []; // ##NEW## - Fixed to use flat array
+            const taskIds = foundHousehold.taskIds || []; // ##NEW## - Fixed to use flat array
             
             household = {
                 ...foundHousehold,
@@ -549,7 +549,7 @@ router.delete('/:id/members/:userId', async (req, res) => {
             // Step 6: Remove household from user's householdIds in dummy data
             const user = dummyUsers.find(u => u.googleId === req.params.userId);
             
-            if (user && user.householdIds?.householdId) {
+            if (user && user.projectData?.householdIds) {
                 user.householdIds.householdId = user.householdIds.householdId.filter(
                     id => id !== req.params.id
                 );
@@ -680,7 +680,7 @@ router.delete('/:id', async (req, res) => {
             const userIds = household.userIds || [];
             userIds.forEach(googleId => {
                 const user = dummyUsers.find(u => u.googleId === googleId);
-                if (user && user.householdIds?.householdId) {
+                if (user && user.projectData?.householdIds) {
                     user.householdIds.householdId = user.householdIds.householdId.filter(
                         id => id !== req.params.id
                     );

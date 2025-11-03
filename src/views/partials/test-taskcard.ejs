@@ -1,0 +1,77 @@
+<!-- Task Card Component -->
+<div class="task-card" data-task-id="<%= task._id || task.taskId %>" data-status="<%= task.status %>" draggable="true">
+    <!-- Priority Bar -->
+    <div class="priority-bar priority-<%= task.priority %>"></div>
+    
+    <!-- Card Content -->
+    <div class="card-content">
+        <!-- Task Title -->
+        <h3 class="task-title"><%= task.title %></h3>
+        
+        <!-- Task Description (if exists) -->
+        <% if (task.description && task.description.trim() !== '') { %>
+            <p class="task-description"><%= task.description %></p>
+        <% } %>
+        
+        <!-- Task Meta Information -->
+        <div class="task-meta">
+            <!-- Assigned To -->
+            <div class="meta-item">
+                <span class="meta-label">Assigned to:</span>
+                <span class="meta-value">
+                    <% if (task.assignedTo) { %>
+                        <% 
+                            // Find the assigned user's name
+                            const assignedUser = locals.householdMembers?.find(m => m.userId === task.assignedTo);
+                            const assignedName = assignedUser ? assignedUser.firstName || assignedUser.name : 'Unknown';
+                        %>
+                        <%= assignedName %>
+                    <% } else { %>
+                        <span class="unassigned">Unassigned</span>
+                    <% } %>
+                </span>
+            </div>
+            
+            <!-- Due Date (if exists) -->
+            <% if (task.dueDate) { %>
+                <div class="meta-item">
+                    <span class="meta-label">Due:</span>
+                    <span class="meta-value due-date">
+                        <% 
+                            const dueDate = new Date(task.dueDate);
+                            const today = new Date();
+                            today.setHours(0, 0, 0, 0);
+                            const due = new Date(dueDate);
+                            due.setHours(0, 0, 0, 0);
+                            const isOverdue = due < today;
+                            const isDueSoon = due >= today && due <= new Date(today.getTime() + 2 * 24 * 60 * 60 * 1000);
+                        %>
+                        <span class="<%= isOverdue ? 'overdue' : isDueSoon ? 'due-soon' : '' %>">
+                            <%= dueDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %>
+                        </span>
+                    </span>
+                </div>
+            <% } %>
+            
+            <!-- Priority Label -->
+            <div class="meta-item">
+                <span class="meta-label">Priority:</span>
+                <span class="meta-value priority-label priority-<%= task.priority %>">
+                    <% 
+                        const priorityLabels = ['Undefined', 'Low', 'Medium', 'High'];
+                        const priorityLabel = priorityLabels[task.priority] || 'Undefined';
+                    %>
+                    <%= priorityLabel %>
+                </span>
+            </div>
+        </div>
+        
+        <!-- Appliance Required (if exists) -->
+        <% if (task.applianceRequired) { %>
+            <div class="task-appliance">
+                <span class="appliance-icon">🔧</span>
+                <span class="appliance-name"><%= task.applianceRequired %></span>
+            </div>
+        <% } %>
+    </div>
+</div>

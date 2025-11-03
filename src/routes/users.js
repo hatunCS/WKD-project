@@ -83,12 +83,14 @@ router.get('/:id', async (req, res) => {
 });
 
 // GET all huoseholds a user belongs to
-router.get('/:id/households', async (req, res) => {
+router.get('/:id/household', async (req, res) => {
     try {
         // Step 1: Find the user
         let user;
+        let usersHouseholds;
+
         if (USE_DUMMY) {
-            const user = dummyUsers.find(u => u.googleId === req.params.id);
+            user = dummyUsers.find(u => u.googleId === req.params.id);
             
             if (!user) {
                 return res.status(404).json({
@@ -98,34 +100,45 @@ router.get('/:id/households', async (req, res) => {
             }
             
             // Get user's household IDs
-            const userHouseholdIds = user.householdIds?.householdId || [];
+            const userHouseholdIds = user.projectData?.householdIds || [];
             
             // Find all households this user belongs to
             usersHouseholds = dummyHouseholds.filter(h => 
                 userHouseholdIds.includes(h.householdId)
             );
         } else {        
-            const user = await User.findById(req.params.id)
+            user = await User.findById(req.params.id)
                 .select('projectData.householdIds');
         
-            // If user not found, return 404
+            //Step 1: If user not found, return 404
             if (!user) {
                 return res.status(404).json({
                     success: false,
                     message: 'User not found'
                 });
             }
-        }
+        
         // Step 2: If user was found, Find all households that this user belongs to (searching in schema household.js)
-        const usersHouseholds = await Household.find({
-            '_id': { $in: user.projectData.householdIds }
-        });
+            usersHouseholds = await Household.find({ // ##NEW## - Removed duplicate 'const'
+                '_id': { $in: user.projectData.householdIds }
+            });
+        }
         
         // Step 3: Respond with household data
         res.json({
             success: true,
-            count: usersHouseholds.length,        // user belongs to [count] households
-            households: usersHouseholds           // return array containing info on all the households this user belongs to
+            count: usersHouseholds.length,
+            households: usersHouseholds.map(h => {
+                const isAdmin = USE_DUMMY 
+                    ? h.adminIds && h.adminIds.includes(user.googleId)
+                    : h.adminIds && h.adminIds.some(adminId => adminId.equals(user._id));
+                
+                return {
+                    householdId: USE_DUMMY ? h.householdId : h._id,
+                    householdName: h.householdName,
+                    userRole: isAdmin ? 'admin' : 'resident'
+                };
+            })
         });
 
     // Error fetching the user requested        
@@ -143,9 +156,10 @@ router.get('/:id/tasks/household', async (req, res) => {
     try {
         // Step 1: Find the user and get their household IDs
         let user;
-        
+        let usersHouseholdTasks;
+
         if (USE_DUMMY) {
-            const user = dummyUsers.find(u => u.googleId === req.params.id);
+            user = dummyUsers.find(u => u.googleId === req.params.id);
             
             if (!user) {
                 return res.status(404).json({
@@ -154,19 +168,19 @@ router.get('/:id/tasks/household', async (req, res) => {
                 });
             }
             
-            const userHouseholdIds = user.householdIds?.householdId || [];
+            const userHouseholdIds = user.projectData?.householdIds || [];
             
             // Find tasks that belong to user's households AND are assigned to them
-            usersHouseholdTasks = dummyTasks.filter(task => {
-                const taskHouseholdId = task.householdId?.householdId?.[0];
-                const assignedToId = task.assignedTo?.googleId?.[0];
+            usersHouseholdTasks = dummyTasks.filter(task => { 
+                const taskHouseholdId = task.householdId;
+                const assignedToId = task.assignedTo;
                 
                 return taskHouseholdId && 
                        userHouseholdIds.includes(taskHouseholdId) && 
-                       assignedToId === req.params.id;
+                       assignedToId === user._id;
             });
         } else {
-            const user = await User.findById(req.params.id)
+            user = await User.findById(req.params.id) 
                 .select('projectData.householdIds');
             
             if (!user) {
@@ -176,8 +190,8 @@ router.get('/:id/tasks/household', async (req, res) => {
                 });
             }
         
-            // Step 2: Query tasks directly - tasks that belong to user's households AND are assigned to them
-            const usersHouseholdTasks = await Task.find({
+            // Step 2:Query tasks directly - tasks that belong to user's households AND are assigned to them
+            usersHouseholdTasks = await Task.find({ 
                 householdId: { $in: user.projectData.householdIds },
                 assignedTo: req.params.id
             });
@@ -212,11 +226,11 @@ router.get('/:id/tasks/personal', async (req, res) => {
                 });
             }
             
-            const userTaskIds = user.taskIds?.taskId || [];
+            const userTaskIds = user.projectData?.taskIds || [];
             
             // Find personal tasks (no householdId)
-            personalTasks = dummyTasks.filter(task => {
-                const hasNoHousehold = !task.householdId?.householdId?.[0];
+            personalTasks = dummyTasks.filter(task => { // ##NEW## - Fixed to use flat householdId property
+                const hasNoHousehold = !task.householdId;
                 return userTaskIds.includes(task.taskId) && hasNoHousehold;
             });
         } else {
@@ -258,21 +272,32 @@ router.get('/:id/tasks', async (req, res) => {
         let allUserTasks;
 
         if (USE_DUMMY) {
-            // Find all tasks assigned to this user
-            allUserTasks = dummyTasks.filter(task => 
-                task.assignedTo?.googleId?.[0] === req.params.id
+            // ##NEW## - First find the user to get their _id
+            const user = dummyUsers.find(u => u.googleId === req.params.id);
+            
+            if (!user) {
+                return res.status(404).json({
+                    success: false,
+                    message: 'User not found'
+                });
+            }
+            
+            // Find all tasks assigned to this user using their _id
+            allUserTasks = dummyTasks.filter(task =>
+                task.assignedTo === user._id  // ##NEW## - Use user._id instead of req.params.id
             );
         } else {
             allUserTasks = await Task.find({
                 assignedTo: req.params.id })
             // }).sort({ status: 1, priority: -1, dueDate: 1 }); // Sort by status, then priority, then due date
+        }    
             
-            res.json({
-                success: true,
-                count: allUserTasks.length,
-                tasks: allUserTasks
-            });
-        }
+        res.json({
+            success: true,
+            count: allUserTasks.length,
+            tasks: allUserTasks
+        });
+        
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -292,7 +317,7 @@ router.post('/', async (req, res) => {
          let newUser; // Use 'let' to conditionally assign from dummy data or database
         
         if (USE_DUMMY) {
-            // Step 2: Check if user with this email already exists in dummy data
+        // Step 2: Check if user with this email already exists in dummy data
             const existingUser = dummyUsers.find(u => u.email === email);
             
             if (existingUser) {
@@ -302,8 +327,8 @@ router.post('/', async (req, res) => {
                 });
             }
             
-            // Step 3: Create new user in dummy data (without OAuth for now)
-            const newGoogleId = `00${dummyUsers.length + 1}`; // Generate sequential dummy googleId
+        // Step 3: Create new user in dummy data (without OAuth for now)
+            const newGoogleId = `google0${dummyUsers.length + 1}`; // ##NEW## - Fixed to match format of existing dummy data (google001, google002, etc.)
             newUser = {
                 googleId: newGoogleId, // Temporary placeholder until OAuth is implemented
                 email,
@@ -311,19 +336,29 @@ router.post('/', async (req, res) => {
                 firstName,
                 lastName,
                 isActive: true,
-                taskIds: { taskId: [] },
-                householdIds: { householdId: [] },
+                projectData: {
+                    taskIds: [],
+                    householdIds: [],
+                    preferences: {
+                        theme: "light",
+                        notifications: true
+                    },
+                    stats: {
+                        totalActions: 0,
+                        completedTasks: 0
+                    }
+                },
                 picture: picture || null
             };
             
-            // Step 4: Add to dummy data array
+        // Step 4: Add to dummy data array
             dummyUsers.push(newUser);
             
-            // Step 5: Remove googleId for response (exclude sensitive fields)
+        // Step 5: Remove googleId for response (exclude sensitive fields)
             const { googleId, ...userWithoutGoogleId } = newUser;
             newUser = userWithoutGoogleId;
         } else {
-            // Step 2: Check if user with this email already exists
+        // Step 2:(FOR LIVE DB) Check if user with this email already exists
             const existingUser = await User.findByEmail(email);
             
             if (existingUser) {
@@ -333,7 +368,7 @@ router.post('/', async (req, res) => {
                 });
             }
             
-            // Step 3: Create new user (without OAuth for now)
+        // Step 3: (LIVE DB) Create new user (without OAuth for now)
             const newUserDoc = new User({
                 googleId: `temp-${Date.now()}`, // Temporary placeholder until OAuth is implemented
                 email,
@@ -343,10 +378,10 @@ router.post('/', async (req, res) => {
                 picture: picture || null
             });
             
-            // Step 4: Save user to database
+        // Step 4: (LIVE DB) Save user to database
             await newUserDoc.save();
             
-            // Step 5: Return created user (exclude sensitive fields)
+        // Step 5: (LIVE DB) Return created user (exclude sensitive fields)
             newUser = await User.findById(newUserDoc._id)
                 .select('-googleId');
         }
@@ -499,25 +534,25 @@ router.delete('/:id', async (req, res) => {
             const user = dummyUsers[userIndex];
             
             // Remove user from all households in dummy data
-            const userHouseholdIds = user.householdIds?.householdId || [];
+            const userHouseholdIds = user.projectData?.householdIds || [];
             userHouseholdIds.forEach(householdId => {
                 const household = dummyHouseholds.find(h => h.householdId === householdId);
                 if (household) {
                     // Remove from userIds
-                    if (household.userIds?.googleId) {
-                        household.userIds.googleId = household.userIds.googleId.filter(id => id !== req.params.id);
+                    if (household.userIds) { 
+                        household.userIds = household.userIds.filter(id => id !== req.params.id);
                     }
                     // Remove from adminIds
-                    if (household.adminIds?.googleId) {
-                        household.adminIds.googleId = household.adminIds.googleId.filter(id => id !== req.params.id);
+                    if (household.adminIds) {
+                        household.adminIds = household.adminIds.filter(id => id !== req.params.id);
                     }
                 }
             });
             
-            // Delete personal tasks from dummy data
-            const personalTasksToDelete = dummyTasks.filter(task => 
-                task.createdBy?.googleId?.[0] === req.params.id && 
-                !task.householdId?.householdId?.[0]
+            //Delete personel tasks from dummy data
+            const personalTasksToDelete = dummyTasks.filter(task =>
+                task.createdBy === req.params.id && 
+                !task.householdId
             );
             personalTasksToDelete.forEach(task => {
                 const taskIndex = dummyTasks.findIndex(t => t.taskId === task.taskId);
@@ -526,8 +561,8 @@ router.delete('/:id', async (req, res) => {
             
             // Unassign household tasks in dummy data
             dummyTasks.forEach(task => {
-                if (task.assignedTo?.googleId?.[0] === req.params.id && task.householdId?.householdId?.[0]) {
-                    task.assignedTo = { googleId: [] };
+                if (task.assignedTo === req.params.id && task.householdId) {
+                    task.assignedTo = null;
                 }
             });
             

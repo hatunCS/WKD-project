@@ -72,18 +72,16 @@ router.post('/', async (req, res) => {
             // Update dummy user's taskIds
             if (req.body.assignedTo) {
                 const user = dummyUsers.find(u => u.googleId === req.body.assignedTo);
-                if (user && user.taskIds) {
-                    if (!user.taskIds.taskId) user.taskIds.taskId = [];
-                    user.taskIds.taskId.push(taskId);
+                if (user && user.projectData?.taskIds) {
+                    user.projectData.taskIds.push(taskId);
                 }
             }
             
             // Update dummy household's taskIds
             if (req.body.householdId) {
                 const household = dummyHouseholds.find(h => h.householdId === req.body.householdId);
-                if (household && household.taskIds) {
-                    if (!household.taskIds.taskId) household.taskIds.taskId = [];
-                    household.taskIds.taskId.push(taskId);
+                if (household && household.taskIds) { 
+                    household.taskIds.push(taskId);
                 }
             }
         } else { //IF LIVE MONGODB
@@ -149,21 +147,21 @@ router.put('/:id', async (req, res) => {
             
             // If assignedTo is being changed, update user references
             const oldTask = dummyTasks[index];
-            if (req.body.assignedTo && oldTask.assignedTo?.googleId?.[0] !== req.body.assignedTo) {
+            if (req.body.assignedTo && oldTask.assignedTo !== req.body.assignedTo) { y
                 // Remove from old user
-                if (oldTask.assignedTo?.googleId?.[0]) {
-                    const oldUser = dummyUsers.find(u => u.googleId === oldTask.assignedTo.googleId[0]);
-                    if (oldUser?.taskIds?.taskId) {
-                        oldUser.taskIds.taskId = oldUser.taskIds.taskId.filter(id => id !== oldTask.taskId);
+                if (oldTask.assignedTo) { 
+                    const oldUser = dummyUsers.find(u => u.googleId === oldTask.assignedTo);
+                    if (oldUser?.projectData?.taskIds) { 
+                        oldUser.projectData.taskIds = oldUser.projectData.taskIds.filter(id => id !== oldTask.taskId);
                     }
                 }
                 
                 // Add to new user
                 const newUser = dummyUsers.find(u => u.googleId === req.body.assignedTo);
                 if (newUser) {
-                    if (!newUser.taskIds) newUser.taskIds = {};
-                    if (!newUser.taskIds.taskId) newUser.taskIds.taskId = [];
-                    newUser.taskIds.taskId.push(oldTask.taskId);
+                    if (!newUser.projectData) newUser.projectData = {};
+                    if (!newUser.projectData.taskIds) newUser.projectData.taskIds = []; 
+                    newUser.projectData.taskIds.push(oldTask.taskId);
                 }
             }
             
@@ -216,20 +214,21 @@ router.delete('/:id', async (req, res) => {
             task = dummyTasks[index];
             
             // Remove task ID from user's taskIds
-            if (task.assignedTo?.googleId?.[0]) {
-                const user = dummyUsers.find(u => u.googleId === task.assignedTo.googleId[0]);
-                if (user?.taskIds?.taskId) {
-                    user.taskIds.taskId = user.taskIds.taskId.filter(id => id !== task.taskId);
+            if (task.assignedTo) { 
+                const user = dummyUsers.find(u => u.googleId === task.assignedTo);
+                if (user?.projectData?.taskIds) { 
+                    user.projectData.taskIds = user.projectData.taskIds.filter(id => id !== task.taskId);
                 }
             }
             
             // Remove task ID from household's taskIds
-            if (task.householdId?.householdId?.[0]) {
-                const household = dummyHouseholds.find(h => h.householdId === task.householdId.householdId[0]);
-                if (household?.taskIds?.taskId) {
-                    household.taskIds.taskId = household.taskIds.taskId.filter(id => id !== task.taskId);
+            if (task.householdId) { 
+                const household = dummyHouseholds.find(h => h.householdId === task.householdId);
+                if (household?.taskIds) { 
+                    household.taskIds = household.taskIds.filter(id => id !== task.taskId);
                 }
             }
+
             
             // Remove task from array
             dummyTasks.splice(index, 1);
