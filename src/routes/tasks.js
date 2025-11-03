@@ -38,6 +38,7 @@ router.post('/', async (req, res) => {
     try {
         // Create new task with data from request body
         const newTask = await Task.create({
+            taskId: `task-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
             title: req.body.title,
             status: req.body.status || 1, // Default to 'To Do'
             assignedTo: req.body.assignedTo,
@@ -66,7 +67,11 @@ router.post('/', async (req, res) => {
             );
         }
         
-        res.status(201).render('partials/personal-task-card', { task: newTask });
+        res.status(201).json({
+            success: true,
+            message: 'Task created successfully',
+            task: newTask
+        });
         
     } catch (error) {
         res.status(500).json({

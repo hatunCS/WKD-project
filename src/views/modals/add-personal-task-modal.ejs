@@ -5,15 +5,6 @@ Params required:
 
 <link rel="stylesheet" href="/css/modals.css">
 
-<%
-    // TEMP for demo purposes
-    users = [
-        { id: 1, name: "Alice" },
-        { id: 2, name: "Bob" },
-        { id: 3, name: "Charlie" }
-    ];
-%>
-
 <div id="add-task-modal" class="modal-overlay">
     <div class="modal">
         <div class="modal-body">
@@ -42,7 +33,7 @@ Params required:
                         <select id="assignedTo" name="assignedTo" required>
                             <option value="" selected>No one</option>
                             <% users.forEach(user=> { %>
-                                <option value="<%= user.id %>">
+                                <option value="<%= user._id %>">
                                     <%= user.name %>
                                 </option>
                                 <% }) %>

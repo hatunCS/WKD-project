@@ -1,5 +1,6 @@
 import express from "express";
 import Task from '../models/schemas/task.js';
+import User from '../models/schemas/user.js';
 
 const router = express.Router();
 
@@ -25,12 +26,14 @@ router.get("/register", (req, res) => {
 });
 
 // To the user's personal taskboard page
-router.get("/personal-taskboard", (req, res) => {
+router.get("/personal-taskboard", async (req, res) => {
+    const users = await User.find({});
     res.render("personal-taskboard", {
         title: "Personal Taskboard",
         currentPage: "personal-taskboard",
         message: "Welcome To Your Taskboard",
-        tasks: [] // TODO: return task object list
+        tasks: [], // TODO: return task object list
+        users: users
     });
 });
 

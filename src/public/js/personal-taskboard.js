@@ -117,7 +117,7 @@ function setupDragAndDrop(columns) {
             // TODO: ensure that tasks that would use a resource already reserved by a task in progress or in review cannot also be moved to in progress
 
             // ensure that tasks that would use a resource already reserved by a task in progress or in review cannot also be moved to in progress
-            if (draggedTask.dataset.taskStatus === "completed") {
+            if (draggedTask.dataset.taskStatus === "4") {
                 alert("Task is completed! Cannot move task.");
                 return placeholder.remove();
             }
@@ -135,9 +135,9 @@ function setupDragAndDrop(columns) {
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({ status: column.dataset.status })
+                    body: JSON.stringify({ status: parseInt(column.dataset.status) })
                 }
-            ).then(response => response.text());
+            ).then(response => response.json());
 
             if (!response || !response.success) {
                 // TODO: make this error message nicer

@@ -14,44 +14,44 @@
     </div>
     <!--Make 'Backlog' Column collapsed by default unless clicked on which will expand it  -->
     <div class="columns">
-        <div class="column collapsible collapsed" data-collapsible="true" data-status="backlog">
+        <div class="column collapsible collapsed" data-collapsible="true" data-status="0">
             <div class="header">Backlog</div>
             <div class="task-container hidden">
-                <% tasks.filter(task => task.status === 'backlog').forEach(task => { %>
+                <% tasks.filter(task => task.status === 0).forEach(task => { %>
                     <%- include('partials/personal-task-card', {task}) %>
                 <% }); %>
             </div>
         </div>
-        <div class="column" data-status="nextUp">
+        <div class="column" data-status="1">
             <div class="header">Next Up</div>
             <div class="task-container">
-                <% tasks.filter(task => task.status === 'nextUp').forEach(task => { %>
+                <% tasks.filter(task => task.status === 1).forEach(task => { %>
                     <%- include('partials/personal-task-card', {task}) %>
                 <% }); %>
             </div>
         </div>
 
-        <div class="column" data-status="inProgress">
+        <div class="column" data-status="2">
             <div class="header">In Progress</div>
             <div class="task-container">
-                <% tasks.filter(task => task.status === 'inProgress').forEach(task => { %>
+                <% tasks.filter(task => task.status === 2).forEach(task => { %>
                     <%- include('partials/personal-task-card', {task}) %>
                 <% }); %>
             </div>
         </div>
 
-        <div class="column" data-status="pendingReview">
+        <div class="column" data-status="3">
             <div class="header">Pending Review</div>
             <div class="task-container">
-                <% tasks.filter(task => task.status === 'pendingReview').forEach(task => { %>
+                <% tasks.filter(task => task.status === 3).forEach(task => { %>
                     <%- include('partials/personal-task-card', {task}) %>
                 <% }); %>
             </div>
         </div>
-        <div class="column collapsible collapsed" data-collapsible="true" data-status="completed">
+        <div class="column collapsible collapsed" data-collapsible="true" data-status="4">
             <div class="header">Completed</div>
             <div class="task-container hidden">
-                <% tasks.filter(task => task.status === 'completed').forEach(task => { %>
+                <% tasks.filter(task => task.status === 4).forEach(task => { %>
                     <%- include('partials/personal-task-card', {task}) %>
                 <% }); %>
             </div>

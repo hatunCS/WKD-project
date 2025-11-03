@@ -67,11 +67,14 @@ function setupCreateTaskFormModal(modal) {
             setLoadingState(true);
 
             const formData = new FormData(createTaskForm);
-            const newCardHtml = await createTask(formData)
-            if (newCardHtml.startsWith('<div class="task-card">')) {
+            const response = await createTask(formData);
+
+            if (response.success) {
                 // Close modal and add card to the todo list
                 createTaskForm.reset();
                 clearModal(modal);
+
+                const newCardHtml = createTaskCardHtml(response.task);
 
                 // add new card to the backlog column
                 const backlogColumn = document.querySelector('.columns .column:first-child');
@@ -84,16 +87,38 @@ function setupCreateTaskFormModal(modal) {
                 }
 
             } else {
-                throw new Error(newCardHtml);
+                throw new Error(response.message);
             }
 
         } catch (error) {
             console.error('Error submitting form:', error);
-            showMessage('Network error. Please check your connection and try again.', true);
+            showMessage(error.message || 'Network error. Please check your connection and try again.', true);
         } finally {
             setLoadingState(false);
         }
     });
+
+    function createTaskCardHtml(task) {
+        const priorityMap = {
+            0: 'undefined',
+            1: 'low',
+            2: 'medium',
+            3: 'urgent'
+        };
+        const priorityClass = priorityMap[task.priority] || 'undefined';
+
+        return `
+            <div class="task-card" draggable="true" data-task-id="${task._id}" data-task-status="${task.status}">
+                <div class="priority-bar ${priorityClass}-priority">
+                </div>
+                <div class="task-content">
+                    <h3 class="task-title">${task.title || 'Untitled Task'}</h3>
+                    <p>${task.description || 'No description'}</p>
+                    <p>Due on: ${task.dueDate || 'N/A'}</p>
+                </div>
+            </div>
+        `;
+    }
 
     // Function to show loading state
     function setLoadingState(isLoading) {
@@ -180,7 +205,7 @@ function setupCreateTaskFormModal(modal) {
             },
             body: JSON.stringify(Object.fromEntries(formData))
         });
-        return response.text();
+        return response.json();
     };
 };
 
