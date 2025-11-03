@@ -45,12 +45,31 @@ router.get("/personal-taskboard", (req, res) => {
 // });
 
 //Household Taskboard
-router.get("/household-taskboard", (req, res) => {
-    res.render("household-taskboard", {
-        title: "Household Taskboard Page ",
-        currentPage: "household-taskboard",
-        message: "Household Taskboard Page",
-    });
+router.get("/household-taskboard", async (req, res) => {
+    try {
+        // Use the same helper function as test-board
+        const data = await getHouseholdWithTasksAndMembers('household001');
+        
+        if (!data) {
+            return res.status(404).render("404", {
+                title: "404 - Household Not Found",
+                currentPage: "404",
+                message: "Household not found",
+            });
+        }
+        
+        res.render("household-taskboard", {
+            title: "Household Taskboard",
+            currentPage: "household-taskboard",
+            message: "Household Taskboard Page",
+            tasks: data.tasks,
+            householdMembers: data.members,
+            household: data.household
+        });
+    } catch (error) {
+        console.error('Error loading household taskboard:', error);
+        res.status(500).send("Error loading household taskboard");
+    }
 });
 
 //Meet the Developers Page
