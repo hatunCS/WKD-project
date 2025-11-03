@@ -26,13 +26,24 @@ router.get("/register", (req, res) => {
 });
 
 // To the user's personal taskboard page
-router.get("/personal-taskboard", (req, res) => {
-    res.render("personal-taskboard", {
-        title: "Personal Taskboard",
-        currentPage: "personal-taskboard",
-        message: "Welcome To Your Taskboard",
-        tasks: [] // TODO: return task object list
-    });
+router.get("/personal-taskboard", async (req, res) => {
+    try {
+        // Assuming user is authenticated and user ID is available in req.user.id
+        // const userId = req.user.id;
+        const userId = 'user001'; // Hardcoded for now, replace with req.user.id
+
+        const tasks = await Task.find({ assignedTo: userId, householdId: null });
+
+        res.render("personal-taskboard", {
+            title: "Personal Taskboard",
+            currentPage: "personal-taskboard",
+            message: "Welcome To Your Taskboard",
+            tasks: tasks
+        });
+    } catch (error) {
+        console.error('Error loading personal taskboard:', error);
+        res.status(500).send("Error loading personal taskboard");
+    }
 });
 
 // //admin page

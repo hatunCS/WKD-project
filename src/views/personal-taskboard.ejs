@@ -1,77 +1,80 @@
-<!-- 
-    Required parameters 
-    - tasks: Array of task objects 
-    - user (TODO): Current logged-in user object to pass to header for personalization and login/logout buttons
--->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Taskboard</title>
+    <link rel="stylesheet" href="/css/household-taskboard.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+    
+    <div class="board-container">
+        <div class="board-header">
+            <h1>My Taskboard</h1>
+            <div class="toolbar">
+                <button id="addTaskBtn" class="btn btn-primary">+ Add Task</button>
+                <button id="filterTaskBtn" class="btn btn-secondary">🔍 Filter Tasks</button>
+            </div>
+        </div>
 
-<%- include('partials/header') %>
-<link rel="stylesheet" href="/css/taskboard.css" />
+        <div class="kanban-board">
+            <!-- TO DO Column -->
+            <div class="board-column" data-status="1">
+                <div class="column-header">
+                    <h2>TO DO</h2>
+                    <span class="task-count"><%= tasks.filter(t => t.status === 1).length %></span>
+                </div>
+                <div class="column-content" id="todo-column" data-status="1">
+                    <% tasks.filter(task => task.status === 1).forEach(task => { %>
+                        <%- include('partials/test-taskcard', { task, householdMembers: [] }) %>
+                    <% }); %>
+                </div>
+            </div>
 
-<main id="task-board">
-    <div class="toolbar">
-        <button id="add-task-button" class="toolbar-button">Add Task</button>
-        <button id="filter-task-button" class="toolbar-button">Filter</button>
+            <!-- IN PROGRESS Column -->
+            <div class="board-column" data-status="2">
+                <div class="column-header">
+                    <h2>IN PROGRESS</h2>
+                    <span class="task-count"><%= tasks.filter(t => t.status === 2).length %></span>
+                </div>
+                <div class="column-content" id="in-progress-column" data-status="2">
+                    <% tasks.filter(task => task.status === 2).forEach(task => { %>
+                        <%- include('partials/test-taskcard', { task, householdMembers: [] }) %>
+                    <% }); %>
+                </div>
+            </div>
+
+            <!-- IN REVIEW Column -->
+            <div class="board-column" data-status="3">
+                <div class="column-header">
+                    <h2>IN REVIEW</h2>
+                    <span class="task-count"><%= tasks.filter(t => t.status === 3).length %></span>
+                </div>
+                <div class="column-content" id="in-review-column" data-status="3">
+                    <% tasks.filter(task => task.status === 3).forEach(task => { %>
+                        <%- include('partials/test-taskcard', { task, householdMembers: [] }) %>
+                    <% }); %>
+                </div>
+            </div>
+
+            <!-- COMPLETE Column -->
+            <div class="board-column" data-status="4">
+                <div class="column-header">
+                    <h2>COMPLETE</h2>
+                    <span class="task-count"><%= tasks.filter(t => t.status === 4).length %></span>
+                </div>
+                <div class="column-content" id="complete-column" data-status="4">
+                    <% tasks.filter(task => task.status === 4).forEach(task => { %>
+                        <%- include('partials/test-taskcard', { task, householdMembers: [] }) %>
+                    <% }); %>
+                </div>
+            </div>
+        </div>
     </div>
-    <!--Make 'Backlog' Column collapsed by default unless clicked on which will expand it  -->
-    <div class="columns">
-        <div class="column collapsible collapsed" data-collapsible="true" data-status="backlog">
-            <div class="header">Backlog</div>
-            <div class="task-container hidden">
-                <% tasks.filter(task => task.status === 'backlog').forEach(task => { %>
-                    <%- include('partials/personal-task-card', {task}) %>
-                <% }); %>
-            </div>
-        </div>
-        <div class="column" data-status="nextUp">
-            <div class="header">Next Up</div>
-            <div class="task-container">
-                <% tasks.filter(task => task.status === 'nextUp').forEach(task => { %>
-                    <%- include('partials/personal-task-card', {task}) %>
-                <% }); %>
-            </div>
-        </div>
 
-        <div class="column" data-status="inProgress">
-            <div class="header">In Progress</div>
-            <div class="task-container">
-                <% tasks.filter(task => task.status === 'inProgress').forEach(task => { %>
-                    <%- include('partials/personal-task-card', {task}) %>
-                <% }); %>
-            </div>
-        </div>
+    <!-- Include the Add Task Modal -->
+    <%- include('modals/add-personal-task-modal') %>
 
-        <div class="column" data-status="pendingReview">
-            <div class="header">Pending Review</div>
-            <div class="task-container">
-                <% tasks.filter(task => task.status === 'pendingReview').forEach(task => { %>
-                    <%- include('partials/personal-task-card', {task}) %>
-                <% }); %>
-            </div>
-        </div>
-        <div class="column collapsible collapsed" data-collapsible="true" data-status="completed">
-            <div class="header">Completed</div>
-            <div class="task-container hidden">
-                <% tasks.filter(task => task.status === 'completed').forEach(task => { %>
-                    <%- include('partials/personal-task-card', {task}) %>
-                <% }); %>
-            </div>
-        </div>
-        <!--Make 'Completed' Column collapsed by default unless clicked on which will expand it  -->
-    </div>
-</main>
-
-<!-- Modals specific to personal taskboard -->
-<%- include('modals/add-personal-task-modal') %>
-<%- include('modals/filter-personal-task-modal') %>
-
-
-<!-- TODO: Pass user data to frontend scripts AFTER OAuth is implemented -->
-
-<!-- Basic open/close functionality for all Modals -->
-<script src="/js/modals.js"></script>
-<script src="/js/main.js"></script>
-
-<!-- Frontend/Client-sided scripts for personl-taskboard.js-->
-<script src="/js/personal-taskboard.js"></script>
-
-<%- include('partials/footer') %>
+    <script src="/js/personal-taskboard.js"></script>
+    <%- include('partials/footer') %>
