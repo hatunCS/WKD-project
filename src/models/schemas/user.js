@@ -6,8 +6,17 @@ const userSchema = new mongoose.Schema({ //Creation of new Schema for user docum
         type: String,
         required: true,
         unique: true,
-        index: true
-    },
+        index: true,
+        trim: true,
+        validate: {
+            validator: function(v) {
+            // Google IDs are long alphanumeric strings — adjust pattern as needed
+                return /^[a-zA-Z0-9-_]{10,}$/.test(v);
+            },
+            message: props => `${props.value} is not a valid Google ID!`
+    }
+},
+
 
     // Profile Information
     email: {
@@ -38,7 +47,6 @@ const userSchema = new mongoose.Schema({ //Creation of new Schema for user docum
 
     lastName: {
         type: String,
-        required: true,
         trim: true
     },
 

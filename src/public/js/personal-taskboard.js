@@ -1,153 +1,271 @@
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function() {
+    // Modal elements
+    const addTaskModal = document.getElementById('addTaskModal');
+    const addTaskBtn = document.getElementById('addTaskBtn');
+    const closeModalBtn = document.querySelector('.close-modal');
+    const cancelTaskBtn = document.getElementById('cancelTaskBtn');
+    const addTaskForm = document.getElementById('addTaskForm');
+    
+    // Subtask elements
+    const addSubtaskBtn = document.getElementById('addSubtaskBtn');
+    const subtasksList = document.getElementById('subtasksList');
+    let subtaskCounter = 0;
 
-    // Only run on taskboard page
-    if (!document.getElementById('task-board')) return;
+    const userId = document.body.dataset.userId;
 
-    const columns = document.querySelectorAll(".column");
+    // Open modal when "Add Task" button is clicked
+    addTaskBtn.addEventListener('click', function() {
+        addTaskModal.style.display = 'block';
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    });
 
-    setupDragAndDrop(columns);
+    // Close modal when X is clicked
+    closeModalBtn.addEventListener('click', function() {
+        closeModal();
+    });
 
-    // setup collapsable columns
+    // Close modal when Cancel button is clicked
+    cancelTaskBtn.addEventListener('click', function() {
+        closeModal();
+    });
+
+    // Close modal when clicking outside of modal content
+    window.addEventListener('click', function(event) {
+        if (event.target === addTaskModal) {
+            closeModal();
+        }
+    });
+
+    // Function to close modal and reset form
+    function closeModal() {
+        addTaskModal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Re-enable scrolling
+        addTaskForm.reset();
+        // Clear all subtasks
+        subtasksList.innerHTML = '';
+        subtaskCounter = 0;
+    }
+
+    // Add subtask functionality
+    addSubtaskBtn.addEventListener('click', function() {
+        subtaskCounter++;
+        const subtaskId = `subtask-${subtaskCounter}`;
+        
+        const subtaskItem = document.createElement('div');
+        subtaskItem.className = 'subtask-item';
+        subtaskItem.setAttribute('data-subtask-id', subtaskId);
+        
+        subtaskItem.innerHTML = `
+            <input 
+                type="text" 
+                id="${subtaskId}" 
+                name="subtasks[]" 
+                class="form-control subtask-input" 
+                placeholder="Enter subtask title"
+            >
+            <button type="button" class="btn-remove-subtask" data-subtask-id="${subtaskId}">
+                ×
+            </button>
+        `;
+        
+        subtasksList.appendChild(subtaskItem);
+        
+        // Focus on the new subtask input
+        document.getElementById(subtaskId).focus();
+        
+        // Add event listener to remove button
+        const removeBtn = subtaskItem.querySelector('.btn-remove-subtask');
+        removeBtn.addEventListener('click', function() {
+            subtaskItem.remove();
+        });
+    });
+
+    // Form submission - Create new task
+    addTaskForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        
+        // Get form data
+        const formData = {
+            title: document.getElementById('taskTitle').value,
+            description: document.getElementById('taskDescription').value,
+            priority: parseInt(document.getElementById('taskPriority').value),
+            dueDate: document.getElementById('dueDate').value || null,
+            status: 1, // Default to "To Do"
+            createdBy: userId,
+            assignedTo: userId
+        };
+        
+        // Get all subtasks
+        const subtaskInputs = document.querySelectorAll('.subtask-input');
+        const subtasks = [];
+        subtaskInputs.forEach(input => {
+            if (input.value.trim() !== '') {
+                subtasks.push(input.value.trim());
+            }
+        });
+        
+        // For now, we'll just log subtasks (subtask functionality to be implemented later)
+        if (subtasks.length > 0) {
+            console.log('Subtasks:', subtasks);
+        }
+        
+        try {
+            // Make POST request to create task
+            const response = await fetch('/api/tasks', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                // Reload the page to show new task
+                location.reload();
+            } else {
+                alert('Error creating task: ' + result.message);
+            }
+        } catch (error) {
+            alert('Network error: ' + error.message);
+        }
+        
+        closeModal();
+    });
+
+    // Filter button (placeholder)
+    const filterTaskBtn = document.getElementById('filterTaskBtn');
+    filterTaskBtn.addEventListener('click', function() {
+        console.log('Filter button clicked - functionality to be implemented');
+        alert('Filter functionality coming soon!');
+    });
+
+    // Set minimum date for due date picker to today
+    const dueDateInput = document.getElementById('dueDate');
+    const today = new Date().toISOString().split('T')[0];
+    dueDateInput.setAttribute('min', today);
+
+    // ============================================
+    // DRAG AND DROP FUNCTIONALITY
+    // ============================================
+    
+    const columns = document.querySelectorAll('.column-content');
+    const taskCards = document.querySelectorAll('.task-card');
+    
+    // Make task cards draggable
+    taskCards.forEach(card => {
+        card.addEventListener('dragstart', handleDragStart);
+        card.addEventListener('dragend', handleDragEnd);
+    });
+    
+    // Make columns drop zones
     columns.forEach(column => {
-        if (!column || column?.dataset?.collapsible !== 'true') return;
-
-        // the user should be able to collapse the column by clicking the column header
-        const headerText = column.querySelector('.header');
-        headerText.addEventListener('click', function () {
-            toggleCollapsed(column);
-        });
+        column.addEventListener('dragover', handleDragOver);
+        column.addEventListener('drop', handleDrop);
+        column.addEventListener('dragenter', handleDragEnter);
+        column.addEventListener('dragleave', handleDragLeave);
     });
-});
-
-function toggleCollapsed(column, forceAction = null) {
-    if (column.classList.contains('collapsed') || forceAction === 'open') {
-        column.classList.remove('collapsed');
-        column.querySelector('.task-container').classList.remove('hidden');
-    } else if (!column.classList.contains('collapsed') || forceAction === 'close') {
-        column.classList.add('collapsed');
-        column.querySelector('.task-container').classList.add('hidden');
-    }
-}
-
-// Code copied and adapted from https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/Kanban_board
-// Keep setup code in a function so it can be called on page load as well as if we reload the task board to reset the eventListeners
-function setupDragAndDrop(columns) {
-    columns.forEach((column) => {
-        column.addEventListener("dragover", (event) => {
-            if (event.dataTransfer.types.includes("task")) {
-                event.preventDefault();
-            }
-        });
-    });
-
-    // Set up drag events for each task card. Add a special id to the dragged task for easy lookup later
-    const tasks = document.querySelectorAll(".task-card");
-    tasks.forEach((task) => {
-        task.addEventListener("dragstart", (event) => {
-            task.id = "dragged-task";
-            event.dataTransfer.effectAllowed = "move";
-            // Custom type to identify a task drag
-            event.dataTransfer.setData("task", "");
-        });
-
-        task.addEventListener("dragend", (event) => {
-            task.removeAttribute("id");
-        });
-    });
-
-    function makePlaceholder(draggedTask) {
-        const placeholder = document.createElement("div");
-        placeholder.classList.add("placeholder");
-        placeholder.style.height = `${draggedTask.offsetHeight}px`;
-        return placeholder;
-    }
-    function movePlaceholder(event) {
-        const column = event.currentTarget;
-        const draggedTask = document.getElementById("dragged-task");
-
-        // force open the column when dragging over it
-        toggleCollapsed(column, 'open');
-
-        const tasks = column.children[1];
-        const existingPlaceholder = column.querySelector(".placeholder");
-        if (existingPlaceholder) {
-            const placeholderRect = existingPlaceholder.getBoundingClientRect();
-            if (
-                placeholderRect.top <= event.clientY &&
-                placeholderRect.bottom >= event.clientY
-            ) {
-                return;
-            }
-        }
-        for (const task of tasks.children) {
-            if (task.getBoundingClientRect().bottom >= event.clientY) {
-                if (task === existingPlaceholder) return;
-                existingPlaceholder?.remove();
-                if (task === draggedTask || task.previousElementSibling === draggedTask)
-                    return;
-                tasks.insertBefore(
-                    existingPlaceholder ?? makePlaceholder(draggedTask),
-                    task,
-                );
-                return;
-            }
-        }
-        existingPlaceholder?.remove();
-        if (tasks.lastElementChild === draggedTask) return;
-        tasks.append(existingPlaceholder ?? makePlaceholder(draggedTask));
+    
+    let draggedElement = null;
+    
+    function handleDragStart(e) {
+        draggedElement = this;
+        this.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/html', this.innerHTML);
     }
     
-    columns.forEach((column) => {
-        column.addEventListener("dragover", movePlaceholder);
-        column.addEventListener("dragleave", (event) => {
-            // If we are moving into a child element,
-            // we aren't actually leaving the column
-            if (column.contains(event.relatedTarget)) return;
-            const placeholder = column.querySelector(".placeholder");
-            placeholder?.remove();
-        });
-        column.addEventListener("drop", async (event) => {
-            event.preventDefault();
-            let draggedTask = document.getElementById("dragged-task");
-            if (!draggedTask) return;
-
-            const placeholder = column.querySelector(".placeholder");
-            if (!placeholder) return;
-
-            // TODO: ensure that tasks that would use a resource already reserved by a task in progress or in review cannot also be moved to in progress
-
-            // ensure that tasks that would use a resource already reserved by a task in progress or in review cannot also be moved to in progress
-            if (draggedTask.dataset.taskStatus === "completed") {
-                alert("Task is completed! Cannot move task.");
-                return placeholder.remove();
-            }
-
-            // clean up the placeholder and move the task before making the backend call to make the app feel quicker
-            draggedTask.remove();
-            draggedTask = column.children[1].insertBefore(draggedTask, placeholder);
-            placeholder.remove();
-
-            // Make backend call to update task status
-            const response = await fetch(
-                `/api/tasks/${draggedTask.dataset.taskId}`,
-                {
-                    method: "PUT",
+    function handleDragEnd(e) {
+        this.classList.remove('dragging');
+    }
+    
+    function handleDragOver(e) {
+        if (e.preventDefault) {
+            e.preventDefault();
+        }
+        e.dataTransfer.dropEffect = 'move';
+        return false;
+    }
+    
+    function handleDragEnter(e) {
+        this.classList.add('drag-over');
+    }
+    
+    function handleDragLeave(e) {
+        if (e.target.classList.contains('column-content')) {
+            this.classList.remove('drag-over');
+        }
+    }
+    
+    async function handleDrop(e) {
+        if (e.stopPropagation) {
+            e.stopPropagation();
+        }
+        
+        e.preventDefault();
+        this.classList.remove('drag-over');
+        
+        if (draggedElement && draggedElement !== this) {
+            // Get the new status from the column
+            const newStatus = parseInt(this.getAttribute('data-status'));
+            const taskId = draggedElement.getAttribute('data-task-id');
+            const oldStatus = parseInt(draggedElement.getAttribute('data-status'));
+            
+            // Move the card visually
+            this.appendChild(draggedElement);
+            draggedElement.setAttribute('data-status', newStatus);
+            
+            // Update task counts
+            updateTaskCounts();
+            
+            // Update task status in backend
+            try {
+                const response = await fetch(`/api/tasks/${taskId}`, {
+                    method: 'PUT',
                     headers: {
-                        "Content-Type": "application/json"
+                        'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({ status: column.dataset.status })
+                    body: JSON.stringify({ status: newStatus })
+                });
+                
+                const result = await response.json();
+                
+                if (!result.success) {
+                    // If update failed, move card back
+                    alert('Error updating task: ' + result.message);
+                    // Revert the move
+                    const oldColumn = document.querySelector(`.column-content[data-status="${oldStatus}"]`);
+                    if (oldColumn) {
+                        oldColumn.appendChild(draggedElement);
+                        draggedElement.setAttribute('data-status', oldStatus);
+                        updateTaskCounts();
+                    }
                 }
-            ).then(response => response.text());
-
-            if (!response || !response.success) {
-                // TODO: make this error message nicer
-                alert('Could not change task status, please try again later.')
-
-                // undo the move in the UI since the backend didn't make any change
-                const previousColumn = Array.from(columns).find(column => column.dataset.status === draggedTask.dataset.taskStatus);
-                if (!previousColumn) return;
-                previousColumn.appendChild(draggedTask);
+            } catch (error) {
+                alert('Network error: ' + error.message);
+                // Revert the move
+                const oldColumn = document.querySelector(`.column-content[data-status="${oldStatus}"]`);
+                if (oldColumn) {
+                    oldColumn.appendChild(draggedElement);
+                    draggedElement.setAttribute('data-status', oldStatus);
+                    updateTaskCounts();
+                }
+            }
+        }
+        
+        return false;
+    }
+    
+    // Update task count badges
+    function updateTaskCounts() {
+        columns.forEach(column => {
+            const status = column.getAttribute('data-status');
+            const taskCount = column.querySelectorAll('.task-card').length;
+            const countBadge = column.parentElement.querySelector('.task-count');
+            if (countBadge) {
+                countBadge.textContent = taskCount;
             }
         });
-    });
-}
+    }
+});

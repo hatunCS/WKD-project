@@ -18,6 +18,7 @@ import authRoutes from "./routes/auth.js";
 import taskRoutes from "./routes/tasks.js";
 import householdRoutes from "./routes/household.js";
 import developersPage from "./routes/developers.js";
+import usersRoutes from './routes/users.js';
 
 import { attachUser } from "./middleware/auth.js";
 
@@ -64,7 +65,7 @@ app.use("/auth", authRoutes); //connects to google oauth routes
 app.use("/api/tasks", taskRoutes); //should include the api part because it differentiates api calls from regular page routes
 app.use("/api/household", householdRoutes); //should include the api part because it differentiates api calls from regular page routes
 app.use("/api/developers", developersPage); //should include the api part because it differentiates api calls from regular page routes
-app.use("/api/users", developersPage); //should include the api part because it differentiates api calls from regular page routes
+app.use("/api/users", usersRoutes); //should include the api part because it differentiates api calls from regular page routes
 //
 //404 page
 app.use((req, res) => {

@@ -2,7 +2,6 @@ import Household from '../models/schemas/household.js';
 import Task from '../models/schemas/task.js';
 import User from '../models/schemas/user.js';
 import { tasks as dummyTasks } from '../data/tasks.js';
-import { users as dummyUsers } from '../data/users.js';
 import { households as dummyHouseholds } from '../data/households.js';
 import { Router } from 'express';
 const router = Router();
@@ -86,6 +85,7 @@ router.post('/', async (req, res) => {
             }
         } else { //IF LIVE MONGODB
             newTask = await Task.create({
+                taskId: `task-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
                 title: req.body.title,
                 status: req.body.status || 1, // Default to 'To Do'
                 assignedTo: req.body.assignedTo,
@@ -147,7 +147,7 @@ router.put('/:id', async (req, res) => {
             
             // If assignedTo is being changed, update user references
             const oldTask = dummyTasks[index];
-            if (req.body.assignedTo && oldTask.assignedTo !== req.body.assignedTo) { y
+            if (req.body.assignedTo && oldTask.assignedTo !== req.body.assignedTo) { 
                 // Remove from old user
                 if (oldTask.assignedTo) { 
                     const oldUser = dummyUsers.find(u => u.googleId === oldTask.assignedTo);
@@ -246,16 +246,14 @@ router.delete('/:id', async (req, res) => {
             if (task.assignedTo) {
                 await User.findByIdAndUpdate(
                     task.assignedTo,
-                    { $pull: { 'projectData.taskIds': task._id } }
-                );
+                    { $pull: { 'projectData.taskIds': task._id } })
             }
             
             // Remove task ID from household's taskIds array
             if (task.householdId) {
                 await Household.findByIdAndUpdate(
                     task.householdId,
-                    { $pull: { taskIds: task._id } }
-                );
+                    { $pull: { taskIds: task._id } })
             }
             
             // Delete the task

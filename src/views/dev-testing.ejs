@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Testing - Route Tester</title>
+    <style>
+        body {
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        #controls {
+            flex: 1;
+            overflow-y: auto;
+        }
+        #responseContainer {
+            width: 500px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            max-height: calc(100vh - 40px);
+        }
+        #response {
+            background: #f0f0f0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            min-height: 400px;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <div id="controls">
+        <h1>Dev Testing Interface</h1>
+        
+        <!-- ========== TASKS ROUTES ========== -->
+        <h2>TASKS Routes</h2>
+        
+        <h3>GET Task by ID</h3>
+        <input type="text" id="getTaskId" placeholder="Enter task ID (e.g., task1)">
+        <button onclick="getTask()">Get Task</button>
+        
+        <h3>Create New Task</h3>
+        <input type="text" id="newTaskTitle" placeholder="Title"><br>
+        <input type="number" id="newTaskStatus" placeholder="Status (1-3)" value="1"><br>
+        <input type="text" id="newTaskAssignedTo" placeholder="Assigned To (googleId)"><br>
+        <input type="text" id="newTaskCreatedBy" placeholder="Created By (googleId)"><br>
+        <input type="text" id="newTaskHouseholdId" placeholder="Household ID (optional)"><br>
+        <input type="text" id="newTaskDescription" placeholder="Description"><br>
+        <button onclick="createTask()">Create Task</button>
+        
+        <h3>Update Task</h3>
+        <input type="text" id="updateTaskId" placeholder="Task ID"><br>
+        <input type="text" id="updateTaskTitle" placeholder="New Title"><br>
+        <input type="number" id="updateTaskStatus" placeholder="New Status (1-3)"><br>
+        <input type="text" id="updateTaskDescription" placeholder="New Description"><br>
+        <button onclick="updateTask()">Update Task</button>
+        
+        <h3>Delete Task</h3>
+        <input type="text" id="deleteTaskId" placeholder="Task ID">
+        <button onclick="deleteTask()">Delete Task</button>
+        
+        <hr>
+        
+        <!-- ========== USERS ROUTES ========== -->
+        <h2>USERS Routes</h2>
+        
+        <h3>GET All Users</h3>
+        <button onclick="getAllUsers()">Get All Users</button>
+        
+        <h3>GET User by ID</h3>
+        <input type="text" id="getUserId" placeholder="User ID (googleId)">
+        <button onclick="getUser()">Get User</button>
+        
+        <h3>GET User's Households</h3>
+        <input type="text" id="userHouseholdsId" placeholder="User ID">
+        <button onclick="getUserHouseholds()">Get User Households</button>
+        
+        <h3>GET User's Household Tasks</h3>
+        <input type="text" id="userHouseholdTasksId" placeholder="User ID">
+        <button onclick="getUserHouseholdTasks()">Get Household Tasks</button>
+        
+        <h3>GET User's Personal Tasks</h3>
+        <input type="text" id="userPersonalTasksId" placeholder="User ID">
+        <button onclick="getUserPersonalTasks()">Get Personal Tasks</button>
+        
+        <h3>GET All User Tasks</h3>
+        <input type="text" id="userAllTasksId" placeholder="User ID">
+        <button onclick="getAllUserTasks()">Get All Tasks</button>
+        
+        <h3>Create New User</h3>
+        <input type="text" id="newUserEmail" placeholder="Email"><br>
+        <input type="text" id="newUserName" placeholder="Full Name"><br>
+        <input type="text" id="newUserFirstName" placeholder="First Name"><br>
+        <input type="text" id="newUserLastName" placeholder="Last Name"><br>
+        <button onclick="createUser()">Create User</button>
+        
+        <h3>Update User</h3>
+        <input type="text" id="updateUserId" placeholder="User ID"><br>
+        <input type="text" id="updateUserName" placeholder="New Name"><br>
+        <input type="text" id="updateUserEmail" placeholder="New Email"><br>
+        <button onclick="updateUser()">Update User</button>
+        
+        <h3>Delete User</h3>
+        <input type="text" id="deleteUserId" placeholder="User ID">
+        <button onclick="deleteUser()">Delete User</button>
+        
+        <hr>
+        
+        <!-- ========== HOUSEHOLDS ROUTES ========== -->
+        <h2>HOUSEHOLDS Routes</h2>
+        
+        <h3>GET Household Tasks</h3>
+        <input type="text" id="householdTasksId" placeholder="Household ID">
+        <button onclick="getHouseholdTasks()">Get Household Tasks</button>
+        
+        <h3>GET Household Details</h3>
+        <input type="text" id="getHouseholdId" placeholder="Household ID">
+        <button onclick="getHousehold()">Get Household</button>
+        
+        <h3>GET Household Members</h3>
+        <input type="text" id="householdMembersId" placeholder="Household ID">
+        <button onclick="getHouseholdMembers()">Get Members</button>
+        
+        <h3>Update Household</h3>
+        <input type="text" id="updateHouseholdId" placeholder="Household ID"><br>
+        <input type="text" id="updateHouseholdName" placeholder="New Household Name"><br>
+        <button onclick="updateHousehold()">Update Household</button>
+        
+        <h3>Update Member Role</h3>
+        <input type="text" id="roleHouseholdId" placeholder="Household ID"><br>
+        <input type="text" id="roleMemberId" placeholder="User/Member ID"><br>
+        <select id="roleSelect">
+            <option value="admin">Admin</option>
+            <option value="resident">Resident</option>
+        </select><br>
+        <button onclick="updateMemberRole()">Update Role</button>
+        
+        <h3>Remove Member from Household</h3>
+        <input type="text" id="removeMemberHouseholdId" placeholder="Household ID"><br>
+        <input type="text" id="removeMemberId" placeholder="User/Member ID"><br>
+        <button onclick="removeMember()">Remove Member</button>
+        
+        <h3>Delete Household</h3>
+        <input type="text" id="deleteHouseholdId" placeholder="Household ID"><br>
+        <input type="text" id="deleteHouseholdUserId" placeholder="Your User ID (admin)"><br>
+        <button onclick="deleteHousehold()">Delete Household</button>
+    </div>
+    
+    <!-- ========== RESPONSE AREA ========== -->
+    <div id="responseContainer">
+        <h2>Response</h2>
+        <pre id="response"></pre>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:3000'; // Change if your port is different
+        
+        function displayResponse(data) {
+            document.getElementById('response').textContent = JSON.stringify(data, null, 2);
+        }
+        
+        // ========== TASKS FUNCTIONS ==========
+        async function getTask() {
+            const id = document.getElementById('getTaskId').value;
+            const res = await fetch(`${API_BASE}/api/tasks/${id}`);
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function createTask() {
+            const body = {
+                title: document.getElementById('newTaskTitle').value,
+                status: parseInt(document.getElementById('newTaskStatus').value),
+                assignedTo: document.getElementById('newTaskAssignedTo').value,
+                createdBy: document.getElementById('newTaskCreatedBy').value,
+                householdId: document.getElementById('newTaskHouseholdId').value || null,
+                description: document.getElementById('newTaskDescription').value
+            };
+            
+            const res = await fetch(`${API_BASE}/api/tasks`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function updateTask() {
+            const id = document.getElementById('updateTaskId').value;
+            const body = {};
+            
+            const title = document.getElementById('updateTaskTitle').value;
+            const status = document.getElementById('updateTaskStatus').value;
+            const description = document.getElementById('updateTaskDescription').value;
+            
+            if (title) body.title = title;
+            if (status) body.status = parseInt(status);
+            if (description) body.description = description;
+            
+            const res = await fetch(`${API_BASE}/api/tasks/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function deleteTask() {
+            const id = document.getElementById('deleteTaskId').value;
+            const res = await fetch(`${API_BASE}/api/tasks/${id}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        // ========== USERS FUNCTIONS ==========
+        async function getAllUsers() {
+            const res = await fetch(`${API_BASE}/api/users`);
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function getUser() {
+            const id = document.getElementById('getUserId').value;
+            const res = await fetch(`${API_BASE}/api/users/${id}`);
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function getUserHouseholds() {
+            const id = document.getElementById('userHouseholdsId').value;
+            const res = await fetch(`${API_BASE}/api/users/${id}/household`);
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function getUserHouseholdTasks() {
+            const id = document.getElementById('userHouseholdTasksId').value;
+            const res = await fetch(`${API_BASE}/api/users/${id}/tasks/household`);
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function getUserPersonalTasks() {
+            const id = document.getElementById('userPersonalTasksId').value;
+            const res = await fetch(`${API_BASE}/api/users/${id}/tasks/personal`);
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function getAllUserTasks() {
+            const id = document.getElementById('userAllTasksId').value;
+            const res = await fetch(`${API_BASE}/api/users/${id}/tasks`);
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function createUser() {
+            const body = {
+                email: document.getElementById('newUserEmail').value,
+                name: document.getElementById('newUserName').value,
+                firstName: document.getElementById('newUserFirstName').value,
+                lastName: document.getElementById('newUserLastName').value
+            };
+            
+            const res = await fetch(`${API_BASE}/api/users`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function updateUser() {
+            const id = document.getElementById('updateUserId').value;
+            const body = {};
+            
+            const name = document.getElementById('updateUserName').value;
+            const email = document.getElementById('updateUserEmail').value;
+            
+            if (name) body.name = name;
+            if (email) body.email = email;
+            
+            const res = await fetch(`${API_BASE}/api/users/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function deleteUser() {
+            const id = document.getElementById('deleteUserId').value;
+            const res = await fetch(`${API_BASE}/api/users/${id}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        // ========== HOUSEHOLDS FUNCTIONS ==========
+        async function getHouseholdTasks() {
+            const id = document.getElementById('householdTasksId').value;
+            const res = await fetch(`${API_BASE}/api/household/household/${id}`);
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function getHousehold() {
+            const id = document.getElementById('getHouseholdId').value;
+            const res = await fetch(`${API_BASE}/api/household/${id}`);
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function getHouseholdMembers() {
+            const id = document.getElementById('householdMembersId').value;
+            const res = await fetch(`${API_BASE}/api/household/${id}/members`);
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function updateHousehold() {
+            const id = document.getElementById('updateHouseholdId').value;
+            const body = {
+                householdName: document.getElementById('updateHouseholdName').value
+            };
+            
+            const res = await fetch(`${API_BASE}/api/household/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function updateMemberRole() {
+            const householdId = document.getElementById('roleHouseholdId').value;
+            const userId = document.getElementById('roleMemberId').value;
+            const role = document.getElementById('roleSelect').value;
+            
+            const res = await fetch(`${API_BASE}/api/household/${householdId}/members/${userId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ role })
+            });
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function removeMember() {
+            const householdId = document.getElementById('removeMemberHouseholdId').value;
+            const userId = document.getElementById('removeMemberId').value;
+            
+            const res = await fetch(`${API_BASE}/api/household/${householdId}/members/${userId}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json();
+            displayResponse(data);
+        }
+        
+        async function deleteHousehold() {
+            const householdId = document.getElementById('deleteHouseholdId').value;
+            const userId = document.getElementById('deleteHouseholdUserId').value;
+            
+            const res = await fetch(`${API_BASE}/api/household/${householdId}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId })
+            });
+            const data = await res.json();
+            displayResponse(data);
+        }
+    </script>
+</body>
+</html>
