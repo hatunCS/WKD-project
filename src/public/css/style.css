@@ -1,9 +1,21 @@
-/* General styles common to all pages, and header/navbar styles */
+/* General styles common to all pages, and header/navbar styles 
+  Claude used to apply new color scheme
+*/
 
 :root {
     /* define modal/form button variables */
-    --button-bg-color: #3498db;
-    --button-hover-bg-color: #0056b3;
+    --button-bg-color: #541533;
+    --button-hover-bg-color: #722548;
+    
+    /* Color palette variables */
+    --bg-primary: #060407;
+    --bg-secondary: #221932;
+    --accent-burgundy: #541533;
+    --accent-burgundy-light: #722548;
+    --accent-purple: #775E88;
+    --accent-purple-light: #988BB9;
+    --text-primary: #9BB2B9;
+    --text-secondary: #775E88;
 }
 
 body {
@@ -12,7 +24,8 @@ body {
   justify-content: space-around;
   margin: 0;
   padding: 20px;
-  background-color: #f4f4f9;
+  background-color: #060407;
+  color: #9BB2B9;
   flex-direction: column;
 }
 
@@ -20,14 +33,15 @@ body {
 
 /* Navigation */
 nav {
-  background: #2c3e50;
+  background: #221932;
   padding: 1rem;
   margin-bottom: 2rem;
   border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 nav a {
-  color: white;
+  color: #9BB2B9;
   text-decoration: none;
   margin-right: 1rem;
   padding: 0.5rem 1rem;
@@ -37,5 +51,6 @@ nav a {
 
 nav a:hover,
 nav a.active {
-  background-color: #34495e;
+  background-color: #541533;
+  color: #9BB2B9;
 }
