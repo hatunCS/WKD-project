@@ -1,0 +1,145 @@
+// modal-manager.js - Shared modal management functionality
+
+/**
+ * Initializes modal functionality with subtask support
+ * @param {Object} config - Configuration object
+ * @param {string} config.modalId - ID of the modal element
+ * @param {string} config.openBtnId - ID of the button to open modal
+ * @param {string} config.formId - ID of the form inside modal
+ * @param {Function} config.onSubmit - Callback when form is submitted, receives formData
+ * @returns {Object} - Object with modal control functions
+ */
+export function initializeModal(config) {
+    const { modalId, openBtnId, formId, onSubmit } = config;
+
+    // Modal elements
+    const modal = document.getElementById(modalId);
+    const openBtn = document.getElementById(openBtnId);
+    const closeModalBtn = modal.querySelector('.close-modal');
+    const cancelBtn = modal.querySelector('#cancelTaskBtn');
+    const form = document.getElementById(formId);
+
+    // Subtask elements
+    const addSubtaskBtn = document.getElementById('addSubtaskBtn');
+    const subtasksList = document.getElementById('subtasksList');
+    let subtaskCounter = 0;
+
+    // Open modal
+    function openModal() {
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Close modal and reset form
+    function closeModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        form.reset();
+        subtasksList.innerHTML = '';
+        subtaskCounter = 0;
+    }
+
+    // Add subtask
+    function addSubtask() {
+        subtaskCounter++;
+        const subtaskId = `subtask-${subtaskCounter}`;
+
+        const subtaskItem = document.createElement('div');
+        subtaskItem.className = 'subtask-item';
+        subtaskItem.setAttribute('data-subtask-id', subtaskId);
+
+        subtaskItem.innerHTML = `
+            <input
+                type="text"
+                id="${subtaskId}"
+                name="subtasks[]"
+                class="form-control subtask-input"
+                placeholder="Enter subtask title"
+            >
+            <button type="button" class="btn-remove-subtask" data-subtask-id="${subtaskId}">
+                ×
+            </button>
+        `;
+
+        subtasksList.appendChild(subtaskItem);
+        document.getElementById(subtaskId).focus();
+
+        // Add remove button listener
+        const removeBtn = subtaskItem.querySelector('.btn-remove-subtask');
+        removeBtn.addEventListener('click', function() {
+            subtaskItem.remove();
+        });
+    }
+
+    // Get subtasks from form
+    function getSubtasks() {
+        const subtaskInputs = document.querySelectorAll('.subtask-input');
+        const subtasks = [];
+        subtaskInputs.forEach(input => {
+            if (input.value.trim() !== '') {
+                subtasks.push(input.value.trim());
+            }
+        });
+        return subtasks;
+    }
+
+    // Event listeners
+    openBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+
+    window.addEventListener('click', function(event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    if (addSubtaskBtn) {
+        addSubtaskBtn.addEventListener('click', addSubtask);
+    }
+
+    // Form submission
+    form.addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        // Get subtasks
+        const subtasks = getSubtasks();
+        if (subtasks.length > 0) {
+            console.log('Subtasks:', subtasks);
+        }
+
+        // Call the provided callback
+        await onSubmit(form, subtasks);
+
+        closeModal();
+    });
+
+    // Set minimum date for due date picker to today
+    const dueDateInput = document.getElementById('dueDate');
+    if (dueDateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dueDateInput.setAttribute('min', today);
+    }
+
+    // Return control functions
+    return {
+        open: openModal,
+        close: closeModal,
+        addSubtask,
+        getSubtasks
+    };
+}
+
+/**
+ * Initializes filter button (placeholder functionality)
+ * @param {string} btnId - ID of the filter button
+ */
+export function initializeFilterButton(btnId) {
+    const filterBtn = document.getElementById(btnId);
+    if (filterBtn) {
+        filterBtn.addEventListener('click', function() {
+            console.log('Filter button clicked - functionality to be implemented');
+            alert('Filter functionality coming soon!');
+        });
+    }
+}
