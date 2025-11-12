@@ -6,51 +6,105 @@
     /* define modal/form button variables */
     --button-bg-color: #541533;
     --button-hover-bg-color: #722548;
-    
+
     /* Color palette variables */
     --bg-primary: #060407;
     --bg-secondary: #221932;
     --accent-burgundy: #541533;
     --accent-burgundy-light: #722548;
-    --accent-purple: #775E88;
-    --accent-purple-light: #988BB9;
-    --text-primary: #9BB2B9;
-    --text-secondary: #775E88;
+    --accent-purple: #775e88;
+    --accent-purple-light: #988bb9;
+    --text-primary: #9bb2b9;
+    --text-secondary: #775e88;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: space-around;
-  margin: 0;
-  padding: 20px;
-  background-color: #060407;
-  color: #9BB2B9;
-  flex-direction: column;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: space-around;
+    margin: 0;
+    padding: 20px;
+    background-color: #060407;
+    color: #9bb2b9;
+    flex-direction: column;
 }
 
 /* Navbar styling */
 
 /* Navigation */
 nav {
-  background: #221932;
-  padding: 1rem;
-  margin-bottom: 2rem;
-  border-radius: 5px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    background: #221932;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
 }
 
 nav a {
-  color: #9BB2B9;
-  text-decoration: none;
-  margin-right: 1rem;
-  padding: 0.5rem 1rem;
-  border-radius: 3px;
-  transition: background-color 0.3s;
+    color: #9bb2b9;
+    text-decoration: none;
+    margin-right: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    transition: background-color 0.3s;
 }
 
 nav a:hover,
 nav a.active {
-  background-color: #541533;
-  color: #9BB2B9;
+    background-color: #541533;
+    color: #9bb2b9;
+}
+
+/* Profile Dropdown (css help from gemini refined by me*/
+.profile-dropdown {
+    position: relative;
+    display: inline-block;
+    margin-left: auto;
+}
+
+.profile-info {
+    background-color: transparent;
+    border: none !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: var(--text-primary);
+    font-size: 1rem;
+    padding: 0.5rem 1rem; /* This aligns it with the other tabs */
+    border-radius: 3px; /* This matches the rounded corners of the other tabs */
+    transition: background-color 0.3s; /* This adds a smooth transition on hover */
+}
+
+.profile-info:hover {
+    background-color: #541533; /* This matches the hover effect of the other tabs */
+}
+
+.profile-picture {
+    width: 13.5px;
+    height: 13.5px;
+    border-radius: 50%;
+    margin-right: 2px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--bg-secondary); /* Changed to match your theme */
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    right: 0;
+}
+
+.dropdown-content a {
+    color: var(--text-primary); /* Changed to match your theme */
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--accent-burgundy-light);
 }

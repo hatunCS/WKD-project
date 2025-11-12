@@ -1,22 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0" />
+        <title><%= title %></title>
+        <link
+            rel="stylesheet"
+            href="/css/style.css" />
+        <script
+            src="/js/main.js"
+            defer></script>
+    </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <%= title %>
-    </title>
-    <link rel="stylesheet" href="/css/style.css" />
-</head>
-
-<body>
-    <% const isActive=(path)=> currentPage === path ? 'active' : '' ; %>
+    <body>
+        <% const isActive=(path)=> currentPage === path ? 'active' : '' ; %>
 
         <nav>
-            <a class="<%= isActive('login') %>" href="/login">Login</a>  <!-- Delete this later as login/sign up will be the "landing page" -->
-            <a class="<%= isActive('personal-taskboard') %>" href="/personal-taskboard">My Taskboard</a>
-            <a class="<%= isActive('household-taskboard') %>" href="/household-taskboard">Household(s) Taskboard</a> <!-- Make this dropdown to include 1) 'Create a Household' and 2+) Every household user is a part of -->
-            <a class="<%= isActive('developer') %>" href="/developer">Meet the Developers</a>
-            <a class="<%= isActive('logout') %>" href="/auth/logout">Logout</a>
+            <a
+                class="<%= isActive('personal-taskboard') %>"
+                href="/personal-taskboard"
+                >My Taskboard</a
+            >
+            <a
+                class="<%= isActive('household-taskboard') %>"
+                href="/household-taskboard"
+                >Household(s) Taskboard</a
+            >
+            <!-- Make this dropdown to include 1) 'Create a Household' and 2+) Every household user is a part of -->
+            <a
+                class="<%= isActive('developer') %>"
+                href="/developer"
+                >Meet the Developers</a
+            >
+            <div class="profile-dropdown">
+                <button
+                    class="profile-info"
+                    onclick="showProfileContent()">
+                    <img
+                        src="<%= user.picture %>"
+                        alt="Pic"
+                        class="profile-picture" />
+                    <span><a> <%= user.firstName %></a></span>
+                </button>
+                <div
+                    id="profile-content"
+                    class="dropdown-content">
+                    <a href="">preferences</a>
+                    <!-- put preferences path -->
+                    <a href="/auth/logout">logout</a>
+                </div>
+            </div>
         </nav>
+    </body>
+</html>
