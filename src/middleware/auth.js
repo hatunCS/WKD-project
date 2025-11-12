@@ -34,8 +34,10 @@ export const requireAdmin = (req, res, next) => {
         return next();
     }
 
-    res.status(403).render("pages/error", {
+    res.status(403).render("403", {
         title: "Access Denied",
-        error: "You do not have permission to access this page.",
+        currentPage: "403",
+        user: req.user, // Pass user object to the template
+        message: "You do not have permission to access this page.",
     });
 };

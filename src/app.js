@@ -73,6 +73,7 @@ app.use((req, res) => {
     res.status(404).render("404", {
         title: "404 - Page Not Found",
         currentPage: "404",
+        user: res.locals.user, // Pass user object to the template
         message: "This page doesnt exist. please try again",
     });
 });
