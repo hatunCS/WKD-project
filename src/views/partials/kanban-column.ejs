@@ -1,0 +1,20 @@
+<!-- Reusable Kanban Column Partial -->
+<!--
+  Parameters:
+  - columnStatus: number (1-4) representing the status
+  - columnTitle: string (e.g., "TO DO", "IN PROGRESS")
+  - columnId: string (e.g., "todo-column")
+  - tasks: array of task objects
+  - householdMembers: array of household members (empty array for personal taskboard)
+-->
+<div class="board-column" data-status="<%= columnStatus %>">
+    <div class="column-header">
+        <h2><%= columnTitle %></h2>
+        <span class="task-count"><%= tasks.filter(t => t.status === columnStatus).length %></span>
+    </div>
+    <div class="column-content" id="<%= columnId %>" data-status="<%= columnStatus %>">
+        <% tasks.filter(task => task.status === columnStatus).forEach(task => { %>
+            <%- include('../partials/test-taskcard', { task, householdMembers }) %>
+        <% }); %>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+<!-- Reusable Board Layout Partial -->
+<!--
+  Parameters:
+  - boardTitle: string (e.g., "Household Task Board" or "My Taskboard")
+  - tasks: array of task objects
+  - householdMembers: array of household members (empty array for personal taskboard)
+  - modalInclude: string path to modal partial (e.g., 'modals/add-test-task-modal')
+  - scriptSrc: string path to JS file (e.g., '/js/household-taskboard.js')
+  - userId: optional user ID for data attribute
+-->
+<div class="board-container">
+    <div class="board-header">
+        <h1><%= boardTitle %></h1>
+        <div class="toolbar">
+            <button id="addTaskBtn" class="btn btn-primary">+ Add Task</button>
+            <button id="filterTaskBtn" class="btn btn-secondary">🔍 Filter Tasks</button>
+        </div>
+    </div>
+
+    <div class="kanban-board">
+        <!-- TO DO Column -->
+        <%- include('kanban-column', {
+            columnStatus: 1,
+            columnTitle: 'TO DO',
+            columnId: 'todo-column',
+            tasks,
+            householdMembers
+        }) %>
+
+        <!-- IN PROGRESS Column -->
+        <%- include('kanban-column', {
+            columnStatus: 2,
+            columnTitle: 'IN PROGRESS',
+            columnId: 'in-progress-column',
+            tasks,
+            householdMembers
+        }) %>
+
+        <!-- IN REVIEW Column -->
+        <%- include('kanban-column', {
+            columnStatus: 3,
+            columnTitle: 'IN REVIEW',
+            columnId: 'in-review-column',
+            tasks,
+            householdMembers
+        }) %>
+
+        <!-- COMPLETE Column -->
+        <%- include('kanban-column', {
+            columnStatus: 4,
+            columnTitle: 'COMPLETE',
+            columnId: 'complete-column',
+            tasks,
+            householdMembers
+        }) %>
+    </div>
+</div>
+
+<!-- Include the Add Task Modal -->
+<%- include('../' + modalInclude) %>
+
+<script type="module" src="<%= scriptSrc %>"></script>
