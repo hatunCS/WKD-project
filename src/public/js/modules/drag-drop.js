@@ -9,6 +9,20 @@ export function initializeDragAndDrop(onDrop) {
     const columns = document.querySelectorAll('.column-content');
     const taskCards = document.querySelectorAll('.task-card');
 
+    // setup collapsible columns
+    function toggleColumnCollapse(column) {
+        column.classList.toggle('collapsed');
+        const taskContainer = column.querySelector('.column-content');
+        taskContainer.classList.toggle('hidden');
+    }
+    
+    const collapsibleColumns = document.querySelectorAll('.board-column.collapsible');
+    // add collapse toggle click handlers
+    collapsibleColumns.forEach(column => {
+        const header = column.querySelector('.column-header');
+        header.addEventListener('click', () => toggleColumnCollapse(column));
+    });
+
     let draggedElement = null;
 
     // Drag event handlers
