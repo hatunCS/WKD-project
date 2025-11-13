@@ -1,20 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Taskboard</title>
-    <link rel="stylesheet" href="/css/household-taskboard.css">
-</head>
-<body data-user-id="<%= user._id %>">
-    <%- include('partials/header') %>
+<%- include('partials/header') %>
+<link rel="stylesheet" href="/css/household-taskboard.css">
 
-    <%- include('partials/board-layout', {
-        boardTitle: 'My Taskboard',
-        tasks,
-        householdMembers: [],
-        modalInclude: 'modals/add-personal-task-modal',
-        scriptSrc: '/js/personal-taskboard.js'
-    }) %>
+<%- include('partials/board-layout', {
+    boardTitle: 'My Taskboard',
+    tasks,
+    householdMembers: [],
+    modalInclude: 'modals/add-personal-task-modal',
+    scriptSrc: '/js/personal-taskboard.js'
+}) %>
 
-    <%- include('partials/footer') %>
+<%- include('partials/footer') %>

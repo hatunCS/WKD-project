@@ -1,3 +1,15 @@
+<!---
+    Header Partial
+
+    This partial template renders the header section of the web application,
+    including navigation links and user profile information.
+
+    Variables expected:
+    - title: The title of the current page.
+    - currentPage: A string indicating the current active page for navigation highlighting.
+    - user: An object containing user information (e.g., _id, firstName, picture).
+-->
+
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -9,12 +21,9 @@
         <link
             rel="stylesheet"
             href="/css/style.css" />
-        <script
-            src="/js/main.js"
-            defer></script>
     </head>
 
-    <body>
+    <body data-user-id="<%= user._id %>">
         <% const isActive=(path)=> currentPage === path ? 'active' : '' ; %>
 
         <nav>
@@ -53,5 +62,3 @@
                 </div>
             </div>
         </nav>
-    </body>
-</html>
