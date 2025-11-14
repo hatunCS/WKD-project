@@ -626,21 +626,47 @@ select.form-control {
 #tabs a {
     position: relative;
     background: #ddd;
-    background-image: linear-gradient(to bottom, #fff, #ddd);
     padding: 0.7em 3.5em;
     float: left;
     text-decoration: none;
-    color: #444;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    color: #000000;
     border-radius: 5px 0 0 0;
     box-shadow: 0 2px 2px rgba(0, 0, 0, 0.4);
 }
 
-#tabs a:hover,
-#tabs a:hover::after,
-#tabs a:focus,
-#tabs a:focus::after {
-    background: #fff;
+/* Tab-specific colors */
+#tab-1 a {
+    background: #a7c7e7; /* Soft Blue */
+    background-image: none;
+}
+
+#tab-2 a {
+    background: #bdecb6; /* Soft Green */
+    background-image: none;
+}
+
+#tab-3 a {
+    background: #fffda8; /* Soft Yellow */
+    background-image: none;
+}
+
+#tab-1 a:hover,
+#tab-1 a:hover::after,
+#tab-1 a:focus,
+#tab-1 a:focus::after {
+    background: #a7c7e7;
+}
+#tab-2 a:hover,
+#tab-2 a:hover::after,
+#tab-2 a:focus,
+#tab-2 a:focus::after {
+    background: #bdecb6;
+}
+#tab-3 a:hover,
+#tab-3 a:hover::after,
+#tab-3 a:focus,
+#tab-3 a:focus::after {
+    background: #fffda8;
 }
 
 #tabs a:focus {
