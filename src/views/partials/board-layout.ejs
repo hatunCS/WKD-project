@@ -24,7 +24,8 @@
             columnTitle: 'TO DO',
             columnId: 'todo-column',
             tasks,
-            householdMembers
+            householdMembers,
+            isCollapsible: true
         }) %>
 
         <!-- IN PROGRESS Column -->
@@ -33,7 +34,8 @@
             columnTitle: 'IN PROGRESS',
             columnId: 'in-progress-column',
             tasks,
-            householdMembers
+            householdMembers,
+            isCollapsible: false
         }) %>
 
         <!-- IN REVIEW Column -->
@@ -42,7 +44,8 @@
             columnTitle: 'IN REVIEW',
             columnId: 'in-review-column',
             tasks,
-            householdMembers
+            householdMembers,
+            isCollapsible: false
         }) %>
 
         <!-- COMPLETE Column -->
@@ -51,7 +54,8 @@
             columnTitle: 'COMPLETE',
             columnId: 'complete-column',
             tasks,
-            householdMembers
+            householdMembers,
+            isCollapsible: true
         }) %>
     </div>
 </div>

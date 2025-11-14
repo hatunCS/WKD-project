@@ -6,8 +6,15 @@
  * @returns {Object} - Object with cleanup function
  */
 export function initializeDragAndDrop(onDrop) {
-    const columns = document.querySelectorAll('.column-content');
+    const columns = document.querySelectorAll('.board-column');
     const taskCards = document.querySelectorAll('.task-card');
+    
+    // setup collapsible columns
+    const collapsibleColumns = document.querySelectorAll('.board-column.collapsible');
+    collapsibleColumns.forEach(column => {
+        const header = column.querySelector('.column-header');
+        header.addEventListener('click', () => toggleColumnCollapse(column));
+    });
 
     let draggedElement = null;
 
@@ -32,13 +39,15 @@ export function initializeDragAndDrop(onDrop) {
     }
 
     function handleDragEnter(e) {
-        this.classList.add('drag-over');
+        this.querySelector('.column-content').classList.add('drag-over');
+
+        if (e.currentTarget.classList.contains('collapsible')) {
+            toggleColumnCollapse(e.currentTarget, 'open');
+        }
     }
 
     function handleDragLeave(e) {
-        if (e.target.classList.contains('column-content')) {
-            this.classList.remove('drag-over');
-        }
+        e.currentTarget.querySelector('.column-content')?.classList.remove('drag-over');
     }
 
     async function handleDrop(e) {
@@ -47,16 +56,20 @@ export function initializeDragAndDrop(onDrop) {
         }
 
         e.preventDefault();
-        this.classList.remove('drag-over');
 
-        if (draggedElement && draggedElement !== this) {
+        const column = e.currentTarget;
+        const taskContainer = column.querySelector('.column-content');
+
+        taskContainer.classList.remove('drag-over');
+
+        if (draggedElement && draggedElement !== column) {
             // Get the new status from the column
-            const newStatus = parseInt(this.getAttribute('data-status'));
+            const newStatus = parseInt(taskContainer.getAttribute('data-status'));
             const taskId = draggedElement.getAttribute('data-task-id');
             const oldStatus = parseInt(draggedElement.getAttribute('data-status'));
 
             // Move the card visually
-            this.appendChild(draggedElement);
+            taskContainer.appendChild(draggedElement);
             draggedElement.setAttribute('data-status', newStatus);
 
             // Update task counts
@@ -123,4 +136,25 @@ export function updateTaskCounts() {
             countBadge.textContent = taskCount;
         }
     });
+}
+
+/**
+ * Toggles the collapsed state of a column
+ * @param {HTMLElement} column - The column element to toggle
+ * @param {string} [forceAction] - Optional action to force ('open' or 'close')
+ */
+function toggleColumnCollapse(column, forceAction) {
+    let forceClose;
+    switch (forceAction) {
+        case 'open':
+            forceClose = false;
+            break;
+        case 'close':
+            forceClose = true;
+            break;
+        default:    
+            forceClose = !column.classList.contains('collapsed');
+    }
+    column.classList.toggle('collapsed', forceClose);
+    column.querySelector('.column-content').classList.toggle('hidden', forceClose);
 }

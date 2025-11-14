@@ -5,14 +5,15 @@
   - columnTitle: string (e.g., "TO DO", "IN PROGRESS")
   - columnId: string (e.g., "todo-column")
   - tasks: array of task objects
-  - householdMembers: array of household members (empty array for personal taskboard)
+  - householdMembers: array of household members (empty array for personal taskboard),
+  - isCollapsible: boolean (optional, to make the column collapsible)
 -->
-<div class="board-column" data-status="<%= columnStatus %>">
+<div class="board-column <%= isCollapsible ? 'collapsible collapsed' : '' %>" data-status="<%= columnStatus %>">
     <div class="column-header">
         <h2><%= columnTitle %></h2>
         <span class="task-count"><%= tasks.filter(t => t.status === columnStatus).length %></span>
     </div>
-    <div class="column-content" id="<%= columnId %>" data-status="<%= columnStatus %>">
+    <div class="column-content <%= isCollapsible ? 'hidden' : '' %>" id="<%= columnId %>" data-status="<%= columnStatus %>">
         <% tasks.filter(task => task.status === columnStatus).forEach(task => { %>
             <%- include('../partials/test-taskcard', { task, householdMembers }) %>
         <% }); %>
