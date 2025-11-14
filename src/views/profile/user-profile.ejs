@@ -3,6 +3,7 @@ user, activeTab }) %>
 <link
     rel="stylesheet"
     href="/css/user-profile.css" />
+<script src="/js/user-profile.js"></script>
 
 <h1>User Profile Page</h1>
 <h1 class="my-profile-inttro">
@@ -14,11 +15,11 @@ user, activeTab }) %>
         *if you are using a google account please click here to make account
         changes* &rarr;
     </a>
-    <a
-        class="google-settings"
-        href="https://myaccount.google.com/">
+    <button
+        class="google-settings-button"
+        onclick="googleProfileButton()">
         Google Account Settings
-    </a>
+    </button>
 </div>
 
 <!--form for user profile-->
@@ -48,8 +49,14 @@ user, activeTab }) %>
             id="email"
             name="email"
             value="<%= user.email %>" />
-        <script src="/js/user-profile.js"></script>
         <%- include('../partials/footer') %>
     </div>
+    <!--possible additoin for household management for admins-->
+
+    <button
+        class="submit-button"
+        type="submit"
+        onclick="">
+        Save Changes
+    </button>
 </div>
-<!--possible additoin for household management for admins-->

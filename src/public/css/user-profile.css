@@ -713,6 +713,14 @@ select.form-control {
     border-color: #3498db;
 }
 
-.google-settings-container,
-.my-profile-intro {
+.submit-button {
+    background-color: #988bb9;
+    padding: 5px;
+    font-family: inherit;
+}
+
+.google-settings-button {
+    background-color: #988bb9;
+    padding: 5px;
+    font-family: inherit;
 }
