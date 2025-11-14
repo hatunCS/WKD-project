@@ -1,18 +1,33 @@
-<!-- Task Card Component -->
+<!-- 
+Required params:
+    - task: {
+        id: String,
+        title: String,
+        description: String,
+        dueDate: String,
+        priority: String,
+        status: String
+    }
+    - householdMembers: Array of {
+        userId: String,
+        name: String,
+        firstName: String
+    }
+-->
 <div class="task-card" data-task-id="<%= task._id %>" data-status="<%= task.status %>" draggable="true">
     <!-- Priority Bar -->
     <div class="priority-bar priority-<%= task.priority %>"></div>
-    
+
     <!-- Card Content -->
     <div class="card-content">
         <!-- Task Title -->
         <h3 class="task-title"><%= task.title %></h3>
-        
+
         <!-- Task Description (if exists) -->
         <% if (task.description && task.description.trim() !== '') { %>
             <p class="task-description"><%= task.description %></p>
         <% } %>
-        
+
         <!-- Task Meta Information -->
         <div class="task-meta">
             <!-- Assigned To -->
