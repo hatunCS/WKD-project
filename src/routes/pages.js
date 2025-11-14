@@ -93,39 +93,93 @@ router.get("/developer", (req, res) => {
     });
 });
 
-//Dev Testing page - not for user view! 
-router.get("/dev-testing", (req, res) => {
-    res.render("dev-testing", {
-        title: "Developer Testing Page",
-        currentPage: "developer testing",
-        message: "For Developer Use Only!",
+// //Dev Testing page - not for user view! 
+// router.get("/dev-testing", (req, res) => {
+//     res.render("dev-testing", {
+//         title: "Developer Testing Page",
+//         currentPage: "developer testing",
+//         message: "For Developer Use Only!",
+//     });
+// });
+
+//Testing taskboard page - not for user view! 
+// router.get("/test-board", async (req, res) => {
+//     try {
+//         const data = await getHouseholdWithTasksAndMembers('household001');
+        
+//         if (!data) {
+//             return res.status(404).render("404", {
+//                 title: "404 - Household Not Found",
+//                 currentPage: "404",
+//                 message: "Test household not found",
+//             });
+//         }
+        
+//         res.render("test-board", {
+//             title: "Testing Taskboard",
+//             currentPage: "developer testing",
+//             message: "For Developer Use Only!",
+//             tasks: data.tasks,
+//             householdMembers: data.members,
+//             household: data.household
+//         });
+//     } catch (error) {
+//         console.error('Error loading test board:', error);
+//         res.status(500).send("Error loading test board");
+//     }
+// });
+
+//User's profile page
+router.get("/profile", async (req, res) => {
+    try {
+        // User is already authenticated; data is in req.user
+        const user = req.user;
+
+        res.render("profile/user-profile", {
+            title: "My Profile",
+            currentPage: "profile",
+            message: "Profile and Settings",
+            user: user,
+            activeTab: "profile"
+        });
+
+    } catch (error) {
+        console.error("Error loading profile page:", error);
+        res.status(500).send("Error loading profile page");
+    }
+});
+
+//System Admin Page (for developers only)
+router.get("/profile/sys-admin", (req, res) => {
+    // REIMPLEMENT THE CODE BELOW AFTER SYS ADMIN PRIVILEGES ARE REINSTATED
+    // if (req.user.role !== "developer") {
+    //     return res.status(403).send("Forbidden");
+    // }
+
+    res.render("profile/sys-admin", {
+        title: "System Admin",
+        currentPage: "sys-admin",
+        message: "For Developers only",
+        user: req.user,
+        activeTab: "sys-admin"
     });
 });
 
-//Testing taskboard page - not for user view! 
-router.get("/test-board", async (req, res) => {
+//User's Prefences & Account Settings
+router.get("/profile/preferences", async (req, res) => {
     try {
-        const data = await getHouseholdWithTasksAndMembers('household001');
-        
-        if (!data) {
-            return res.status(404).render("404", {
-                title: "404 - Household Not Found",
-                currentPage: "404",
-                message: "Test household not found",
-            });
-        }
-        
-        res.render("test-board", {
-            title: "Testing Taskboard",
-            currentPage: "developer testing",
-            message: "For Developer Use Only!",
-            tasks: data.tasks,
-            householdMembers: data.members,
-            household: data.household
+        res.render("profile/preferences", {
+            title: "Preferences",
+            currentPage: "profile",
+            message: "User Preferences",
+            user: req.user,
+            activeTab: "preferences"
         });
     } catch (error) {
-        console.error('Error loading test board:', error);
-        res.status(500).send("Error loading test board");
+        console.error("Error loading preferences page:", error);
+        res.status(500).send("Error loading preferences page");
     }
 });
+
+
 export default router;

@@ -1,0 +1,19 @@
+<ul id="tabs">
+    <li class="<%= activeTab === 'profile' ? 'current' : '' %>">
+        <a href="/profile">My Profile</a>
+    </li>
+    <li class="<%= activeTab === 'preferences' ? 'current' : '' %>">
+        <a href="/profile/preferences">Preferences</a>
+    </li>
+    <li class="<%= activeTab === 'sys-admin' ? 'current' : '' %>">
+        <a href="/profile/sys-admin">System Admin</a>
+    </li>
+
+    <!-- REACTIVATE THIS CODE WHEN ALL 6 TEAMMEMBERS ARE GIVEN ADMIN PRIVILEGES.
+    FOR NOW, USE THE NAV LINK ABOVE     -->
+    <!-- <% if (user.role === 'developer') { %> -->
+    <!-- <li class="<%= activeTab === 'sysadmin' ? 'current' : '' %>">
+        <a href="/profile/sysadmin">System Admin</a>
+    </li> -->
+    <!-- <% } %> -->
+</ul>
