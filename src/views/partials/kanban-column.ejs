@@ -15,7 +15,7 @@
     </div>
     <div class="column-content <%= isCollapsible ? 'hidden' : '' %>" id="<%= columnId %>" data-status="<%= columnStatus %>">
         <% tasks.filter(task => task.status === columnStatus).forEach(task => { %>
-            <%- include('../partials/test-taskcard', { task, householdMembers }) %>
+            <%- include('../' + cardPartial, { task, householdMembers }) %>
         <% }); %>
     </div>
 </div>

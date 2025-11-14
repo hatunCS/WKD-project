@@ -5,6 +5,9 @@ import User from '../models/schemas/user.js';
 
 const router = express.Router();
 
+
+
+
 //console log to show that the router is loaded
 console.log("!! Pages router loaded !!");
 
@@ -47,19 +50,10 @@ router.get("/personal-taskboard", async (req, res) => {
     }
 });
 
-// //admin page
-// router.get("/admin", (req, res) => {
-//     res.render("admin", {
-//         title: "Admin Page",
-//         currentPage: "admin",
-//         message: "Household Admin Page",
-//     });
-// });
-
 //Household Taskboard
 router.get("/household-taskboard", async (req, res) => {
     try {
-        // Use the same helper function as test-board
+        
         const data = await getHouseholdWithTasksAndMembers('household001');
         
         if (!data) {
@@ -84,6 +78,34 @@ router.get("/household-taskboard", async (req, res) => {
     }
 });
 
+// //Household Taskboard
+// router.get("/household-taskboard", async (req, res) => {
+//     try {
+//         const userId = req.user._id;
+
+//         // Household lookup (yours may differ slightly)
+//         const households = await Household.find({ members: userId });
+//         const household = households[0];
+        
+//         const tasks = await Task.find({ householdId: household?._id });
+//         const householdMembers = household?.members || [];
+
+//         res.render("household-taskboard", {
+//             title: "Household Taskboard",
+//             currentPage: "household-taskboard",
+//             message: "Household Tasks",
+//             tasks: tasks,
+//             householdMembers: householdMembers,
+//             user: req.user
+//         });
+
+//     } catch (err) {
+//         console.error("Error loading household taskboard:", err);
+//         res.status(500).send("Error loading household taskboard");
+//     }
+// });
+
+
 //Meet the Developers Page
 router.get("/developer", (req, res) => {
     res.render("developer", {
@@ -93,41 +115,6 @@ router.get("/developer", (req, res) => {
     });
 });
 
-// //Dev Testing page - not for user view! 
-// router.get("/dev-testing", (req, res) => {
-//     res.render("dev-testing", {
-//         title: "Developer Testing Page",
-//         currentPage: "developer testing",
-//         message: "For Developer Use Only!",
-//     });
-// });
-
-//Testing taskboard page - not for user view! 
-// router.get("/test-board", async (req, res) => {
-//     try {
-//         const data = await getHouseholdWithTasksAndMembers('household001');
-        
-//         if (!data) {
-//             return res.status(404).render("404", {
-//                 title: "404 - Household Not Found",
-//                 currentPage: "404",
-//                 message: "Test household not found",
-//             });
-//         }
-        
-//         res.render("test-board", {
-//             title: "Testing Taskboard",
-//             currentPage: "developer testing",
-//             message: "For Developer Use Only!",
-//             tasks: data.tasks,
-//             householdMembers: data.members,
-//             household: data.household
-//         });
-//     } catch (error) {
-//         console.error('Error loading test board:', error);
-//         res.status(500).send("Error loading test board");
-//     }
-// });
 
 //User's profile page
 router.get("/profile", async (req, res) => {
