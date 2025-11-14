@@ -1,12 +1,14 @@
 <%- include('partials/header') %>
-<link rel="stylesheet" href="/css/household-taskboard.css">
+<link rel="stylesheet" href="/css/personal-taskboard.css">
 
 <%- include('partials/board-layout', {
     boardTitle: 'My Taskboard',
     tasks,
     householdMembers: [],
-    modalInclude: 'modals/add-personal-task-modal',
-    scriptSrc: '/js/personal-taskboard.js'
+    modalInclude: ['modals/add-personal-task-modal',
+                    'modals/filter-personal-task-modal'],
+    scriptSrc: '/js/personal-taskboard.js',
+    cardPartial: 'partials/personal-task-card'
 }) %>
 
 <%- include('partials/footer') %>
