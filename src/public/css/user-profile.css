@@ -12,9 +12,10 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, sans-serif;
     background-color: #060407;
-    color: #9BB2B9;
+    color: #9bb2b9;
     line-height: 1.6;
 }
 
@@ -40,7 +41,7 @@ body {
 
 .board-header h1 {
     font-size: 28px;
-    color: #9BB2B9;
+    color: #9bb2b9;
     font-weight: 600;
 }
 
@@ -67,7 +68,7 @@ body {
 
 .btn-primary {
     background-color: #541533;
-    color: #9BB2B9;
+    color: #9bb2b9;
 }
 
 .btn-primary:hover {
@@ -77,12 +78,12 @@ body {
 }
 
 .btn-secondary {
-    background-color: #775E88;
-    color: #9BB2B9;
+    background-color: #775e88;
+    color: #9bb2b9;
 }
 
 .btn-secondary:hover {
-    background-color: #988BB9;
+    background-color: #988bb9;
     transform: translateY(-1px);
 }
 
@@ -108,7 +109,7 @@ body {
 .column-header {
     padding: 16px;
     background: linear-gradient(135deg, #541533 0%, #722548 100%);
-    color: #9BB2B9;
+    color: #9bb2b9;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -123,11 +124,11 @@ body {
 }
 
 .board-column[data-status="3"] .column-header {
-    background: linear-gradient(135deg, #775E88 0%, #988BB9 100%);
+    background: linear-gradient(135deg, #775e88 0%, #988bb9 100%);
 }
 
 .board-column[data-status="4"] .column-header {
-    background: linear-gradient(135deg, #988BB9 0%, #775E88 100%);
+    background: linear-gradient(135deg, #988bb9 0%, #775e88 100%);
 }
 
 .column-header h2 {
@@ -143,7 +144,7 @@ body {
     border-radius: 12px;
     font-size: 12px;
     font-weight: 600;
-    color: #9BB2B9;
+    color: #9bb2b9;
 }
 
 .column-content {
@@ -209,7 +210,7 @@ body {
     padding: 24px;
     border-bottom: 1px solid #541533;
     background: linear-gradient(135deg, #541533 0%, #722548 100%);
-    color: #9BB2B9;
+    color: #9bb2b9;
     border-radius: 12px 12px 0 0;
 }
 
@@ -221,7 +222,7 @@ body {
 .close-modal {
     font-size: 32px;
     font-weight: 300;
-    color: #9BB2B9;
+    color: #9bb2b9;
     cursor: pointer;
     transition: transform 0.2s ease;
     line-height: 1;
@@ -246,7 +247,7 @@ body {
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
-    color: #9BB2B9;
+    color: #9bb2b9;
     font-size: 14px;
 }
 
@@ -257,7 +258,7 @@ body {
 
 .optional {
     font-weight: normal;
-    color: #775E88;
+    color: #775e88;
     font-size: 12px;
 }
 
@@ -270,7 +271,7 @@ body {
     transition: all 0.3s ease;
     font-family: inherit;
     background-color: #221932;
-    color: #9BB2B9;
+    color: #9bb2b9;
 }
 
 .form-control:focus {
@@ -326,12 +327,12 @@ select.form-control {
 
 .btn-remove-subtask:hover {
     background-color: #722548;
-    color: #9BB2B9;
+    color: #9bb2b9;
 }
 
 .btn-subtask {
     background-color: #221932;
-    color: #9BB2B9;
+    color: #9bb2b9;
     padding: 10px 16px;
     border: 2px dashed #541533;
     width: 100%;
@@ -356,7 +357,7 @@ select.form-control {
 
 .btn-cancel {
     background-color: #221932;
-    color: #9BB2B9;
+    color: #9bb2b9;
     border: 1px solid #541533;
 }
 
@@ -365,12 +366,12 @@ select.form-control {
 }
 
 .btn-submit {
-    background-color: #775E88;
-    color: #9BB2B9;
+    background-color: #775e88;
+    color: #9bb2b9;
 }
 
 .btn-submit:hover {
-    background-color: #988BB9;
+    background-color: #988bb9;
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(152, 139, 185, 0.3);
 }
@@ -381,7 +382,7 @@ select.form-control {
 
 @media (max-width: 1400px) {
     .kanban-board {
-        grid-template-columns: repeat(4,1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
@@ -470,11 +471,11 @@ select.form-control {
 }
 
 .priority-bar.priority-0 {
-    background-color: #775E88; /* Undefined - purple */
+    background-color: #775e88; /* Undefined - purple */
 }
 
 .priority-bar.priority-1 {
-    background-color: #988BB9; /* Low - light purple */
+    background-color: #988bb9; /* Low - light purple */
 }
 
 .priority-bar.priority-2 {
@@ -494,14 +495,14 @@ select.form-control {
 .task-title {
     font-size: 16px;
     font-weight: 600;
-    color: #9BB2B9;
+    color: #9bb2b9;
     margin: 0 0 8px 0;
     line-height: 1.4;
 }
 
 .task-description {
     font-size: 13px;
-    color: #775E88;
+    color: #775e88;
     margin: 0 0 10px 0;
     line-height: 1.5;
     display: -webkit-box;
@@ -526,17 +527,17 @@ select.form-control {
 }
 
 .meta-label {
-    color: #775E88;
+    color: #775e88;
     font-weight: 500;
 }
 
 .meta-value {
-    color: #9BB2B9;
+    color: #9bb2b9;
     font-weight: 400;
 }
 
 .unassigned {
-    color: #775E88;
+    color: #775e88;
     font-style: italic;
 }
 
@@ -547,7 +548,7 @@ select.form-control {
 }
 
 .due-date .due-soon {
-    color: #988BB9;
+    color: #988bb9;
     font-weight: 600;
 }
 
@@ -563,12 +564,12 @@ select.form-control {
 
 .priority-label.priority-0 {
     background-color: rgba(119, 94, 136, 0.2);
-    color: #775E88;
+    color: #775e88;
 }
 
 .priority-label.priority-1 {
     background-color: rgba(152, 139, 185, 0.2);
-    color: #988BB9;
+    color: #988bb9;
 }
 
 .priority-label.priority-2 {
@@ -591,7 +592,7 @@ select.form-control {
     background-color: #541533;
     border-radius: 4px;
     font-size: 11px;
-    color: #9BB2B9;
+    color: #9bb2b9;
 }
 
 .appliance-icon {
@@ -601,7 +602,7 @@ select.form-control {
 /* Drag and Drop Styles */
 .column-content.drag-over {
     background-color: rgba(119, 94, 136, 0.2);
-    border: 2px dashed #775E88;
+    border: 2px dashed #775e88;
 }
 
 .task-card.drag-placeholder {
@@ -610,69 +611,108 @@ select.form-control {
 }
 
 #tabs {
-  overflow: hidden;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+    overflow: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 #tabs li {
-  float: left;
-  margin: 0 .5em 0 0;
+    float: left;
+    margin: 0 0.5em 0 0;
 }
 
 #tabs a {
-  position: relative;
-  background: #ddd;
-  background-image: linear-gradient(to bottom, #fff, #ddd);
-  padding: .7em 3.5em;
-  float: left;
-  text-decoration: none;
-  color: #444;
-  text-shadow: 0 1px 0 rgba(255,255,255,.8);
-  border-radius: 5px 0 0 0;
-  box-shadow: 0 2px 2px rgba(0,0,0,.4);
+    position: relative;
+    background: #ddd;
+    background-image: linear-gradient(to bottom, #fff, #ddd);
+    padding: 0.7em 3.5em;
+    float: left;
+    text-decoration: none;
+    color: #444;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    border-radius: 5px 0 0 0;
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.4);
 }
 
 #tabs a:hover,
 #tabs a:hover::after,
 #tabs a:focus,
 #tabs a:focus::after {
-  background: #fff;
+    background: #fff;
 }
 
 #tabs a:focus {
-  outline: 0;
+    outline: 0;
 }
 
 #tabs a::after {
-  content:'';
-  position:absolute;
-  z-index: 1;
-  top: 0;
-  right: -.5em;
-  bottom: 0;
-  width: 1em;
-  background: #ddd;
-  background-image: linear-gradient(to bottom, #fff, #ddd);
-  box-shadow: 2px 2px 2px rgba(0,0,0,.4);
-  transform: skew(10deg);
-  border-radius: 0 5px 0 0;
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: -0.5em;
+    bottom: 0;
+    width: 1em;
+    background: #ddd;
+    background-image: linear-gradient(to bottom, #fff, #ddd);
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.4);
+    transform: skew(10deg);
+    border-radius: 0 5px 0 0;
 }
 
 #tabs #current a,
 #tabs #current a::after {
-  background: #fff;
-  z-index: 3;
+    background: #fff;
+    z-index: 3;
 }
 
 #content {
-  background: #fff;
-  padding: 2em;
-  height: 220px;
-  position: relative;
-  z-index: 2;
-  border-radius: 0 5px 5px 5px;
-  box-shadow: 0 -2px 3px -2px rgba(0, 0, 0, .5);
+    background: #fff;
+    padding: 2em;
+    height: 220px;
+    position: relative;
+    z-index: 2;
+    border-radius: 0 5px 5px 5px;
+    box-shadow: 0 -2px 3px -2px rgba(0, 0, 0, 0.5);
+}
+
+/* css for profile change form */
+.profile-form {
+    width: 30%;
+    margin-left: 800px;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px;
+    color: #988bb9;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #9bb2b9;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.google-settings-container,
+.my-profile-intro {
 }
