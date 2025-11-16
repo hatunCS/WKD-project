@@ -63,6 +63,16 @@ const userSchema = new mongoose.Schema({ //Creation of new Schema for user docum
         default: 'user'
     },
 
+    sysAdmin: {
+        type: Boolean,
+        default: false
+    },
+
+    isBanned: {
+        type: Boolean,
+        default: false
+    },
+
     isActive: {
         type: Boolean,
         default: true

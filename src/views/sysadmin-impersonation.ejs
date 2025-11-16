@@ -1,0 +1,85 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="/css/style.css" />
+
+<div class="container">
+    <h1 class="page-title">User Impersonation</h1>
+
+    <% if (isImpersonating) { %>
+        <div class="card">
+            <h2>You are currently impersonating a user.</h2>
+            <p>All actions you take are on behalf of the user you are impersonating.</p>
+            <a href="/sysadmin/revert-impersonation" class="button">Revert to Admin</a>
+        </div>
+    <% } else { %>
+        <div class="card">
+            <h2>Impersonate a User</h2>
+            <p>Enter the ID of the user you wish to impersonate. You can get the user ID from the User Management page.</p>
+            <form id="impersonate-form">
+                <div class="form-group">
+                    <label for="userId">User ID:</label>
+                    <input type="text" id="userId" name="userId" required>
+                </div>
+                <button type="submit" class="button">Impersonate</button>
+            </form>
+        </div>
+    <% } %>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('impersonate-form');
+        if (form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const userId = document.getElementById('userId').value;
+                if (!userId) {
+                    alert('Please enter a User ID.');
+                    return;
+                }
+                try {
+                    const response = await fetch(`/sysadmin/api/users/${userId}/impersonate`);
+                    const result = await response.json();
+                    if (response.ok && result.success) {
+                        alert(result.message);
+                        window.location.href = '/personal-taskboard'; // Redirect to a user-facing page
+                    } else {
+                        throw new Error(result.error || 'Failed to impersonate user.');
+                    }
+                } catch (error) {
+                    console.error('Impersonation error:', error);
+                    alert(error.message);
+                }
+            });
+        }
+    });
+</script>
+
+<style>
+    .form-group {
+        margin-bottom: 15px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+    }
+    .button {
+        display: inline-block;
+        padding: 10px 15px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+    }
+    .button:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<%- include('partials/footer') %>

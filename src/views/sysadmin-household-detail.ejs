@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="/css/style.css" />
+
+<div class="container">
+    <h1 class="page-title">Household Details</h1>
+
+    <% if (household) { %>
+        <div class="card">
+            <h2><%= household.householdName %></h2>
+            <p><strong>Owner:</strong> <%= household.owner ? household.owner.name : 'N/A' %></p>
+            
+            <h3>Members</h3>
+            <% if (household.members && household.members.length > 0) { %>
+                <ul>
+                    <% household.members.forEach(member => { %>
+                        <li><%= member.name %></li>
+                    <% }); %>
+                </ul>
+            <% } else { %>
+                <p>No members in this household.</p>
+            <% } %>
+        </div>
+    <% } else { %>
+        <div class="card">
+            <h2>Household not found</h2>
+            <p>The requested household could not be found.</p>
+        </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

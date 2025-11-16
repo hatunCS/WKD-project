@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="/css/sysadmin-tables.css" />
+
+<div class="container">
+    <h1 class="page-title">Household Management</h1>
+
+    <div class="card">
+        <div class="table-container">
+            <table id="households-table">
+                <thead>
+                    <tr>
+                        <th>Household Name</th>
+                        <th>Owner</th>
+                        <th>Member Count</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Household data will be populated here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchHouseholds();
+    });
+
+    async function fetchHouseholds() {
+        try {
+            const response = await fetch('/sysadmin/api/households');
+            if (!response.ok) throw new Error('Failed to fetch households');
+            const households = await response.json();
+            populateTable(households);
+        } catch (error) {
+            console.error('Error fetching households:', error);
+            const tbody = document.querySelector('#households-table tbody');
+            tbody.innerHTML = '<tr><td colspan="4">Error loading households.</td></tr>';
+        }
+    }
+
+    function populateTable(households) {
+        const tbody = document.querySelector('#households-table tbody');
+        tbody.innerHTML = ''; // Clear existing rows
+        households.forEach(household => {
+            const row = document.createElement('tr');
+            const ownerName = household.owner ? household.owner.name : 'N/A';
+            const memberCount = household.members ? household.members.length : 0;
+
+            row.innerHTML = `
+                <td>${household.name}</td>
+                <td>${ownerName}</td>
+                <td>${memberCount}</td>
+                <td><a href="/sysadmin/households/${household._id}">View Details</a></td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+</script>
+
+<%- include('partials/footer') %>

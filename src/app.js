@@ -19,6 +19,7 @@ import taskRoutes from "./routes/tasks.js";
 import householdRoutes from "./routes/household.js";
 import developersPage from "./routes/developers.js";
 import usersRoutes from './routes/users.js';
+import sysadminRoutes from "./routes/sysadmin.js";
 
 import { attachUser } from "./middleware/auth.js";
 
@@ -66,6 +67,7 @@ app.use("/api/tasks", taskRoutes); //should include the api part because it diff
 app.use("/api/household", householdRoutes); //should include the api part because it differentiates api calls from regular page routes
 app.use("/api/developers", developersPage); //should include the api part because it differentiates api calls from regular page routes
 app.use("/api/users", usersRoutes); //should include the api part because it differentiates api calls from regular page routes
+app.use("/sysadmin", sysadminRoutes);
 //
 //404 page
 app.use((req, res) => {

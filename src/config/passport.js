@@ -44,6 +44,7 @@ passport.use(
           await user.save();
         } else {
           console.log("✅ Existing user found:", email);
+          await user.updateLastLogin(); // Update login stats
         }
 
         return done(null, user);
