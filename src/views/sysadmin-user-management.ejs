@@ -11,6 +11,7 @@
                 <thead>
                     <tr>
                         <th>Name</th>
+                        <th>User ID</th>
                         <th>Email</th>
                         <th>Status</th>
                         <th>Actions</th>
@@ -38,7 +39,7 @@
         } catch (error) {
             console.error('Error fetching users:', error);
             const tbody = document.querySelector('#users-table tbody');
-            tbody.innerHTML = '<tr><td colspan="4">Error loading users.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="5">Error loading users.</td></tr>';
         }
     }
 
@@ -54,6 +55,7 @@
 
             row.innerHTML = `
                 <td>${user.name}</td>
+                <td>${user._id}</td>
                 <td>${user.email}</td>
                 <td>${status}</td>
                 <td>${actionButton}</td>

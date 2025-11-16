@@ -37,7 +37,13 @@
                     return;
                 }
                 try {
-                    const response = await fetch(`/sysadmin/api/users/${userId}/impersonate`);
+                    const response = await fetch(`/sysadmin/impersonate`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ userId: userId }),
+                    });
                     const result = await response.json();
                     if (response.ok && result.success) {
                         alert(result.message);
