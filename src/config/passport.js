@@ -11,7 +11,7 @@ passport.use(
         {
             clientID: process.env.GOOGLE_CLIENT_ID,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-            callbackURL: "https://you-kan-do-it.com/auth/google/callback",
+            callbackURL: `${process.env.BASE_URL}/auth/google/callback`,
         },
         async (accessToken, refreshToken, profile, done) => {
             console.log("Attempting to authenticate user via Google...");
@@ -57,12 +57,17 @@ passport.use(
 
 passport.serializeUser((user, done) => {
     console.log("Serializing user to session:", user.email);
-    done(null, user);
+    done(null, user.id);
 });
 
-passport.deserializeUser((user, done) => {
-    console.log("Deserializing user from session:", user.email);
-    done(null, user);
+passport.deserializeUser(async (id, done) => {
+    console.log("Deserializing user from session ID:", id);
+    try {
+        const user = await User.findById(id);
+        done(null, user);
+    } catch (error) {
+        done(error, null);
+    }
 });
 
 export default passport;

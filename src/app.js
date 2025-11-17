@@ -118,4 +118,7 @@ if (process.env.NODE_ENV !== "production") {
 
 // Replace console.log with logger
 // console.log('Server started') becomes:
-logger.info("Server started", { port: PORT, environment: NODE_ENV });
+logger.info("Server started", {
+    port: PORT,
+    environment: process.env.NODE_ENV,
+});

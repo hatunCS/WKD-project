@@ -722,6 +722,18 @@ select.form-control {
     display: block;
     margin-bottom: 0.5rem;
     font-weight: 500;
+    font-size: large;
+    color: #9bb2b9;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: #221932;
     color: #9bb2b9;
 }
 
@@ -749,4 +761,19 @@ select.form-control {
     background-color: #988bb9;
     padding: 5px;
     font-family: inherit;
+}
+
+.notification {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    color: #fff;
+    text-align: center;
+}
+
+.notification.success {
+    background-color: #4caf50;
+}
+.notification.error {
+    background-color: #f44336;
 }

@@ -23,7 +23,18 @@ user, activeTab }) %>
 </div>
 
 <!--form for user profile-->
-<div class="profile-form">
+<form
+    class="profile-form"
+    method="POST"
+    action="/api/users/profile/update">
+    <!-- form message -->
+    <% if (typeof success !== 'undefined' && success) { %>
+    <div class="notification success">Profile updated successfully!</div>
+    <% } %> <% if (typeof error !== 'undefined' && error) { %>
+    <div class="notification error">
+        There was an error updating your profile. Please try again.
+    </div>
+    <% } %>
     <div class="form-group">
         <label for="profile-picture">Change Profile Picture</label>
         <input
@@ -34,12 +45,21 @@ user, activeTab }) %>
     </div>
 
     <div class="form-group">
-        <label for="Name">Change Name</label>
+        <label for="firstName">First Name</label>
         <input
             type="text"
-            id="Name"
-            name="Name"
-            value="<%= user.firstName %> <%= user.lastName %>" />
+            id="firstName"
+            name="firstName"
+            value="<%= user.firstName %>" />
+    </div>
+
+    <div class="form-group">
+        <label for="lastName">Last Name</label>
+        <input
+            type="text"
+            id="lastName"
+            name="lastName"
+            value="<%= user.lastName %>" />
     </div>
 
     <div class="form-group">
@@ -49,7 +69,6 @@ user, activeTab }) %>
             id="email"
             name="email"
             value="<%= user.email %>" />
-        <%- include('../partials/footer') %>
     </div>
     <!--possible additoin for household management for admins-->
 
@@ -59,4 +78,5 @@ user, activeTab }) %>
         onclick="">
         Save Changes
     </button>
-</div>
+</form>
+<%- include('../partials/footer') %>
