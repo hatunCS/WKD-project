@@ -1,0 +1,76 @@
+<!-- Edit Task Modal -->
+<div id="editTaskModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Edit Task</h2>
+            <span class="close-modal">&times;</span>
+        </div>
+
+        <form id="editTaskForm" class="task-form">
+            <!-- Hidden Task ID -->
+            <input type="hidden" id="editTaskId" name="taskId">
+
+            <!-- Task Title -->
+            <div class="form-group">
+                <label for="editTaskTitle" class="required">Task Title</label>
+                <input
+                    type="text"
+                    id="editTaskTitle"
+                    name="taskTitle"
+                    class="form-control"
+                    placeholder="Enter task title"
+                    required
+                >
+            </div>
+
+            <!-- Task Description -->
+            <div class="form-group">
+                <label for="editTaskDescription">Task Description <span class="optional">(optional)</span></label>
+                <textarea
+                    id="editTaskDescription"
+                    name="taskDescription"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Enter task description"
+                ></textarea>
+            </div>
+
+            <!-- Task Priority -->
+            <div class="form-group">
+                <label for="editTaskPriority">Task Priority</label>
+                <select id="editTaskPriority" name="taskPriority" class="form-control">
+                    <option value="0">Undefined</option>
+                    <option value="1">Low</option>
+                    <option value="2">Medium</option>
+                    <option value="3">High</option>
+                </select>
+            </div>
+
+            <!-- Due Date -->
+            <div class="form-group">
+                <label for="editDueDate">Due By</label>
+                <input
+                    type="date"
+                    id="editDueDate"
+                    name="dueDate"
+                    class="form-control"
+                >
+            </div>
+
+            <!-- Subtasks Section -->
+            <div class="form-group">
+                <label>Subtasks</label>
+                <div id="editSubtasksList" class="subtasks-container">
+                    <!-- Subtasks will be added here dynamically -->
+                </div>
+                <button type="button" id="editAddSubtaskBtn" class="btn btn-subtask">+ Add Subtask</button>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-cancel" id="cancelEditTaskBtn">Cancel</button>
+                <button type="submit" class="btn btn-submit">Update Task</button>
+            </div>
+        </form>
+    </div>
+</div>
