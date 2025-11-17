@@ -10,6 +10,7 @@ const sessionConfig = {
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
+    proxy: true,
     cookie: {
         secure: process.env.NODE_ENV === "production", // HTTPS only in production
         httpOnly: true, // Prevent XSS attacks
