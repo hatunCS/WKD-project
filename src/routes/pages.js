@@ -33,7 +33,7 @@ router.get("/register", (req, res) => {
 router.get("/personal-taskboard", async (req, res) => {
     try {
         // Assuming user is authenticated and user ID is available in req.user.id
-        const userId = req.user._id;
+        const userId = req.user.id;
 
         const tasks = await Task.find({ assignedTo: userId, householdId: null });
 
@@ -127,7 +127,8 @@ router.get("/profile", async (req, res) => {
             currentPage: "profile",
             message: "Profile and Settings",
             user: user,
-            activeTab: "profile"
+            activeTab: "profile",
+            ...req.query // Pass query params like 'success' or 'error' to the template
         });
 
     } catch (error) {
@@ -160,7 +161,8 @@ router.get("/profile/preferences", async (req, res) => {
             currentPage: "profile",
             message: "User Preferences",
             user: req.user,
-            activeTab: "preferences"
+            activeTab: "preferences",
+            ...req.query // Pass query params like 'success' or 'error' to the template
         });
     } catch (error) {
         console.error("Error loading preferences page:", error);

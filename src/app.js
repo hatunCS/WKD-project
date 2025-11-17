@@ -1,6 +1,7 @@
 import express from "express";
 import path from "path";
 import dotenv from "dotenv";
+import winston from "winston";
 
 // Load environment variables
 dotenv.config({ path: path.resolve(import.meta.dirname, "../.env") });
@@ -8,7 +9,6 @@ dotenv.config({ path: path.resolve(import.meta.dirname, "../.env") });
 // Import authentication
 import passport from "./config/passport.js";
 import sessionConfig from "./config/session.js";
-
 
 //get page routes
 import pageRoutes from "./routes/pages.js";
@@ -18,18 +18,18 @@ import authRoutes from "./routes/auth.js";
 import taskRoutes from "./routes/tasks.js";
 import householdRoutes from "./routes/household.js";
 import developersPage from "./routes/developers.js";
-import usersRoutes from './routes/users.js';
+import usersRoutes from "./routes/users.js";
 
 import { attachUser } from "./middleware/auth.js";
 
 //import MongoDB connection
-import { connectDatabase } from './config/database.js'
+import { connectDatabase } from "./config/database.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 //connect to MongoDB
-await connectDatabase(); 
+await connectDatabase();
 //uncommented without proper config in /data/database.js
 //will crash the app
 
@@ -86,4 +86,39 @@ app.listen(PORT, () => {
             process.env.GOOGLE_CLIENT_ID ? "Configured" : "Not configured"
         }`
     );
+});
+
+//config for vm logs
+// Configure Winston logger for production
+const logger = winston.createLogger({
+    level: "info",
+    format: winston.format.combine(
+        winston.format.timestamp(),
+        winston.format.errors({ stack: true }),
+        winston.format.json()
+    ),
+    defaultMeta: { service: "team-project" },
+    transports: [
+        new winston.transports.File({
+            filename: "logs/error.log",
+            level: "error",
+        }),
+        new winston.transports.File({ filename: "logs/combined.log" }),
+    ],
+});
+
+// Add console logging in development
+if (process.env.NODE_ENV !== "production") {
+    logger.add(
+        new winston.transports.Console({
+            format: winston.format.simple(),
+        })
+    );
+}
+
+// Replace console.log with logger
+// console.log('Server started') becomes:
+logger.info("Server started", {
+    port: PORT,
+    environment: process.env.NODE_ENV,
 });

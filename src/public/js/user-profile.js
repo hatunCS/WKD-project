@@ -8,8 +8,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Hide all content sections
     function hideAll() {
-        contents.forEach(div => div.style.display = "none");
-        document.querySelectorAll("#tabs li").forEach(li => li.removeAttribute("id"));
+        contents.forEach((div) => (div.style.display = "none"));
+        document
+            .querySelectorAll("#tabs li")
+            .forEach((li) => li.removeAttribute("id"));
     }
 
     // Show selected tab content
@@ -21,14 +23,16 @@ document.addEventListener("DOMContentLoaded", () => {
         if (activeContent) activeContent.style.display = "block";
 
         // Add ID=current for CSS highlight on current tab
-        const activeTab = document.querySelector(`#tabs li a[name="${tabName}"]`);
+        const activeTab = document.querySelector(
+            `#tabs li a[name="${tabName}"]`
+        );
         if (activeTab && activeTab.parentElement) {
             activeTab.parentElement.id = "current";
         }
     }
 
     // Attach click events
-    tabs.forEach(a => {
+    tabs.forEach((a) => {
         a.addEventListener("click", (e) => {
             e.preventDefault(); // stops jump
             const tabName = a.getAttribute("name");
@@ -40,3 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const defaultTab = tabs[0].getAttribute("name");
     showTab(defaultTab);
 });
+
+// function to send user to google profile
+function googleProfileButton() {
+    window.location.href = "https://myaccount.google.com/";
+}
