@@ -10,11 +10,11 @@ jobs:
 
         steps:
             - name: Deploy to server
-              uses: appleboy/ssh-action@v0.1.5
+              uses: appleboy/ssh-action@v1.0.3
               with:
                   host: ${{ secrets.HOST }}
                   username: ${{ secrets.USERNAME }}
                   key: ${{ secrets.SSH_KEY }}
                   script: |
-                      cd ~/csc330-team-WKDinc/src
+                      cd ~/csc330-team-WKDinc/.github/workflows
                       ./deploy.sh
