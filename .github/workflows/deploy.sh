@@ -2,9 +2,14 @@
 
 echo "🚀 Starting deployment..."
 
+#change to root directory 
+cs ~/csc330-team-WKDinc || exit
+
 # Pull latest changes
 echo "📥 Pulling latest changes..."
 git pull origin main
+
+cd src || exit
 
 # Install/update dependencies
 echo "📦 Installing dependencies..."
@@ -24,4 +29,4 @@ pm2 restart team-project
 echo "✅ Deployment complete! Application status:"
 pm2 status
 
-echo "🌐 Your application is available at: https://your-domain.com"
+echo "🌐 Your application is available at: https://you-kan-do-it.com"
