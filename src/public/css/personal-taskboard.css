@@ -22,9 +22,11 @@ body {
    BOARD CONTAINER
    ============================================ */
 .board-container {
-    width: 60vw;
+    width: calc(100vw - 40px);
+    max-width: 1600px;
     margin: 0 auto;
     padding: 20px;
+    overflow-x: auto;
 }
 
 .board-header {
@@ -91,8 +93,10 @@ body {
    ============================================ */
 .kanban-board {
     display: flex;
-    gap: 2em;
+    gap: 16px;
     min-height: 600px;
+    align-items: flex-start;
+    justify-content: flex-start;
 }
 
 .board-column {
@@ -102,13 +106,15 @@ body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    flex: auto;
+    flex: 1 1 300px;
+    min-width: 260px;
 }
 
 .board-column.collapsed {
-    transition: width 0.3s ease;
-    flex: 0 0 min-content;
-    width: 5em;
+    transition: all 0.3s ease;
+    flex: 0 0 auto;
+    min-width: 5em;
+    max-width: 5em;
 }
 
 .hidden {
@@ -515,6 +521,8 @@ select.form-control {
 .card-content {
     flex: 1;
     padding: 12px;
+    min-width: 0; /* Prevents flex item from overflowing */
+    overflow: hidden; /* Prevents content from spilling out */
 }
 
 .task-title {
@@ -523,6 +531,8 @@ select.form-control {
     color: #9BB2B9;
     margin: 0 0 8px 0;
     line-height: 1.4;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 .task-description {
@@ -633,4 +643,143 @@ select.form-control {
 .task-card.drag-placeholder {
     opacity: 0.3;
     background: #541533;
+}
+
+/* ============================================
+   TASK CARD ACTION BUTTONS
+   ============================================ */
+.task-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    background: rgba(34, 25, 50, 0.5);
+    border-left: 1px solid rgba(155, 178, 185, 0.1);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Prevents buttons from being squished */
+    min-width: 40px; /* Ensures buttons have minimum space */
+}
+
+.btn-edit-task,
+.btn-delete-task {
+    background: transparent;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9BB2B9;
+}
+
+.btn-edit-task:hover {
+    background-color: rgba(119, 94, 136, 0.3);
+    color: #988BB9;
+    transform: scale(1.1);
+}
+
+.btn-delete-task:hover {
+    background-color: rgba(84, 21, 51, 0.4);
+    color: #ff6b6b;
+    transform: scale(1.1);
+}
+
+.btn-edit-task svg,
+.btn-delete-task svg {
+    pointer-events: none;
+}
+
+/* ============================================
+   DELETE CONFIRMATION MODAL STYLES
+   ============================================ */
+.modal-small {
+    max-width: 450px;
+}
+
+.modal-header-warning {
+    background-color: rgba(84, 21, 51, 0.2);
+    border-bottom: 2px solid #541533;
+}
+
+.modal-body {
+    padding: 30px;
+    text-align: center;
+}
+
+.warning-icon {
+    margin-bottom: 20px;
+    color: #ff6b6b;
+}
+
+.warning-icon svg {
+    filter: drop-shadow(0 2px 4px rgba(255, 107, 107, 0.3));
+}
+
+.delete-message {
+    font-size: 18px;
+    font-weight: 500;
+    color: #9BB2B9;
+    margin-bottom: 15px;
+}
+
+.delete-task-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #988BB9;
+    padding: 12px;
+    background: rgba(119, 94, 136, 0.2);
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.delete-warning {
+    font-size: 14px;
+    color: #775E88;
+    font-style: italic;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px;
+    border-top: 1px solid rgba(155, 178, 185, 0.1);
+}
+
+.btn-danger {
+    background-color: #722548;
+    color: #9BB2B9;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background-color: #541533;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(84, 21, 51, 0.5);
+}
+
+.btn-cancel {
+    background-color: #221932;
+    color: #9BB2B9;
+    padding: 10px 20px;
+    border: 1px solid #775E88;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background-color: #775E88;
+    border-color: #988BB9;
 }
