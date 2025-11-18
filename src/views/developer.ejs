@@ -1,5 +1,7 @@
 <%- include('partials/header') %>
-<link rel="stylesheet" href="/css/developer.css" />
+<link
+    rel="stylesheet"
+    href="/css/developer.css" />
 
 <div class="dev-wrap">
     <h1 class="page-title">Developer Info</h1>
@@ -8,33 +10,45 @@
     <div class="dev-grid-card">
         <h2>Meet your Developers</h2>
         <div class="dev-grid">
-            <button class="dev-card" id="dev1">
-                <img src="">
+            <button
+                class="dev-card"
+                id="dev1">
+                <img src="" />
                 <p class="dev-card-name">Logan</p>
                 <p class="dev-card-role">Database</p>
             </button>
-            <button class="dev-card" id="dev2">
-                <img src="">
+            <button
+                class="dev-card"
+                id="dev2">
+                <img src="" />
                 <p class="dev-card-name">Finian</p>
                 <p class="dev-card-role">Database</p>
             </button>
-            <button class="dev-card" id="dev3">
-                <img src="">
+            <button
+                class="dev-card"
+                id="dev3">
+                <img src="" />
                 <p class="dev-card-name">Devon</p>
                 <p class="dev-card-role">Backend</p>
             </button>
-            <button class="dev-card" id="dev4">
-                <img src="">
+            <button
+                class="dev-card"
+                id="dev4">
+                <img src="" />
                 <p class="dev-card-name">Hatun</p>
                 <p class="dev-card-role">Backend</p>
             </button>
-            <button class="dev-card" id="dev5">
-                <img src="">
+            <button
+                class="dev-card"
+                id="dev5">
+                <img src="" />
                 <p class="dev-card-name">Anas</p>
                 <p class="dev-card-role">Frontend</p>
             </button>
-            <button class="dev-card" id="dev6">
-                <img src="">
+            <button
+                class="dev-card"
+                id="dev6">
+                <img src="" />
                 <p class="dev-card-name">Jack</p>
                 <p class="dev-card-role">Frontend</p>
             </button>
@@ -42,49 +56,71 @@
     </div>
 
     <!-- Lower section -->
-     <div class="dev-lower">
-
+    <div class="dev-lower">
         <!-- Left side: Developer profile -->
         <div class="dev-profile">
             <div class="dev-avatar">
-                <img id="dev-img" src="">
-            </div>
-         
-
-         <div class="dev-info">
-            <h3 id="dev-name">Select a Developer</h3>
-            <p id="dev-role">Role goes here</p>
-
-            <div class="dev-skill">
-                <label>Skill Overview</label>
-                <p id="dev-skill">Skill overview goes here</p>
+                <img
+                    id="dev-img"
+                    src="" />
             </div>
 
-            <div class="dev-bio">
-                <h4>About</h4>
-                <p id="dev-bio">Dev bio goes here</p>
+            <div class="dev-info">
+                <h3 id="dev-name">Select a Developer</h3>
+                <p id="dev-role">Role goes here</p>
+
+                <div class="dev-skill">
+                    <label>Skill Overview</label>
+                    <p id="dev-skill">Skill overview goes here</p>
+                </div>
+
+                <div class="dev-bio">
+                    <h4>About</h4>
+                    <p id="dev-bio">Dev bio goes here</p>
+                </div>
             </div>
-         </div>
         </div>
-     
 
-     <!-- Right side: contact card -->
-      <div class="dev-contact">
-        <h3 id="contact-title">Contact</h3>
+        <!-- Right side: contact card -->
+        <div class="dev-contact">
+            <h3 id="contact-title">Contact</h3>
 
-        <ul class="contact-details">
-            <li><strong>Name:</strong> <p id="contact-name">Name</p></li>
-            <li><strong>Phone:</strong> <p id="contact-phone">Phone</p></li>
-            <li><strong>Email:</strong> <p id="contact-email">Email</p></li>
-        </ul>
+            <ul class="contact-details">
+                <li>
+                    <strong>Name:</strong>
+                    <p id="contact-name">Name</p>
+                </li>
+                <li>
+                    <strong>Phone:</strong>
+                    <p id="contact-phone">Phone</p>
+                </li>
+                <li>
+                    <strong>Email:</strong>
+                    <p id="contact-email">Email</p>
+                </li>
+            </ul>
 
-        <form class="contact-form" onsubmit="">
-            <input type="text" name="name" placeholder="Your Name" />
-            <input type="email" name="email" placeholder="Your Email" />
-            <input type="text" name="subject" placeholder="Message" />
-            <textarea name="message" placeholder="Message"></textarea>
-            <button type="submit">Send Message</button>
-        </form>
-      </div>
+            <form
+                class="contact-form"
+                onsubmit="">
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name" />
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Your Email" />
+                <input
+                    type="text"
+                    name="subject"
+                    placeholder="Message" />
+                <textarea
+                    name="message"
+                    placeholder="Message"></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+    <%- include('partials/footer') %>
 </div>
-<% include('partials/footer.ejs') %>

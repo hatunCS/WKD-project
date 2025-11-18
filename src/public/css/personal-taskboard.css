@@ -1,4 +1,6 @@
-/* test-board.css - Styling for the household task board */
+/* Styling for the household task board 
+    claude used to design and apply new color scheme to taskboard 
+*/
 
 /* ============================================
    GENERAL STYLES
@@ -11,8 +13,8 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: #f5f7fa;
-    color: #333;
+    background-color: #060407;
+    color: #9BB2B9;
     line-height: 1.6;
 }
 
@@ -20,7 +22,7 @@ body {
    BOARD CONTAINER
    ============================================ */
 .board-container {
-    max-width: 1400px;
+    width: 60vw;
     margin: 0 auto;
     padding: 20px;
 }
@@ -31,14 +33,14 @@ body {
     align-items: center;
     margin-bottom: 30px;
     padding: 20px;
-    background: white;
+    background: #221932;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .board-header h1 {
     font-size: 28px;
-    color: #2c3e50;
+    color: #9BB2B9;
     font-weight: 600;
 }
 
@@ -64,23 +66,23 @@ body {
 }
 
 .btn-primary {
-    background-color: #3498db;
-    color: white;
+    background-color: #541533;
+    color: #9BB2B9;
 }
 
 .btn-primary:hover {
-    background-color: #2980b9;
+    background-color: #722548;
     transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+    box-shadow: 0 4px 8px rgba(114, 37, 72, 0.4);
 }
 
 .btn-secondary {
-    background-color: #95a5a6;
-    color: white;
+    background-color: #775E88;
+    color: #9BB2B9;
 }
 
 .btn-secondary:hover {
-    background-color: #7f8c8d;
+    background-color: #988BB9;
     transform: translateY(-1px);
 }
 
@@ -88,44 +90,70 @@ body {
    KANBAN BOARD
    ============================================ */
 .kanban-board {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    display: flex;
+    gap: 2em;
     min-height: 600px;
 }
 
 .board-column {
-    background: white;
+    background: #221932;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    flex: auto;
+}
+
+.board-column.collapsed {
+    transition: width 0.3s ease;
+    flex: 0 0 min-content;
+    width: 5em;
+}
+
+.hidden {
+    display: none;
 }
 
 .column-header {
     padding: 16px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: linear-gradient(135deg, #541533 0%, #722548 100%);
+    color: #9BB2B9;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
+.board-column.collapsible .column-header {
+  cursor: pointer;
+
+}
+.board-column.collapsed .column-header {
+  height: 100%;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2em;
+}
+
+.board-column.collapsed .column-header  h2 {
+    writing-mode: vertical-lr;
+    letter-spacing: 0.5rem;
+}
+
 .board-column[data-status="1"] .column-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #541533 0%, #722548 100%);
 }
 
 .board-column[data-status="2"] .column-header {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    background: linear-gradient(135deg, #722548 0%, #541533 100%);
 }
 
 .board-column[data-status="3"] .column-header {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    background: linear-gradient(135deg, #775E88 0%, #988BB9 100%);
 }
 
 .board-column[data-status="4"] .column-header {
-    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    background: linear-gradient(135deg, #988BB9 0%, #775E88 100%);
 }
 
 .column-header h2 {
@@ -136,11 +164,12 @@ body {
 }
 
 .task-count {
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.3);
     padding: 4px 10px;
     border-radius: 12px;
     font-size: 12px;
     font-weight: 600;
+    color: #9BB2B9;
 }
 
 .column-content {
@@ -176,7 +205,7 @@ body {
 }
 
 .modal-content {
-    background-color: white;
+    background-color: #221932;
     margin: 3% auto;
     padding: 0;
     border-radius: 12px;
@@ -184,7 +213,7 @@ body {
     max-width: 600px;
     max-height: 90vh;
     overflow-y: auto;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
     animation: slideDown 0.3s ease;
 }
 
@@ -204,9 +233,9 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 24px;
-    border-bottom: 1px solid #e0e0e0;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    border-bottom: 1px solid #541533;
+    background: linear-gradient(135deg, #541533 0%, #722548 100%);
+    color: #9BB2B9;
     border-radius: 12px 12px 0 0;
 }
 
@@ -218,7 +247,7 @@ body {
 .close-modal {
     font-size: 32px;
     font-weight: 300;
-    color: white;
+    color: #9BB2B9;
     cursor: pointer;
     transition: transform 0.2s ease;
     line-height: 1;
@@ -243,35 +272,37 @@ body {
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
-    color: #2c3e50;
+    color: #9BB2B9;
     font-size: 14px;
 }
 
 .form-group label.required::after {
     content: " *";
-    color: #e74c3c;
+    color: #722548;
 }
 
 .optional {
     font-weight: normal;
-    color: #95a5a6;
+    color: #775E88;
     font-size: 12px;
 }
 
 .form-control {
     width: 100%;
     padding: 12px;
-    border: 2px solid #e0e0e0;
+    border: 2px solid #541533;
     border-radius: 6px;
     font-size: 14px;
     transition: all 0.3s ease;
     font-family: inherit;
+    background-color: #221932;
+    color: #9BB2B9;
 }
 
 .form-control:focus {
     outline: none;
-    border-color: #3498db;
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    border-color: #722548;
+    box-shadow: 0 0 0 3px rgba(114, 37, 72, 0.2);
 }
 
 textarea.form-control {
@@ -281,7 +312,7 @@ textarea.form-control {
 
 select.form-control {
     cursor: pointer;
-    background-color: white;
+    background-color: #221932;
 }
 
 /* ============================================
@@ -305,9 +336,9 @@ select.form-control {
 .btn-remove-subtask {
     width: 32px;
     height: 38px;
-    border: 2px solid #e74c3c;
-    background-color: white;
-    color: #e74c3c;
+    border: 2px solid #722548;
+    background-color: #221932;
+    color: #722548;
     border-radius: 6px;
     cursor: pointer;
     font-size: 20px;
@@ -320,21 +351,21 @@ select.form-control {
 }
 
 .btn-remove-subtask:hover {
-    background-color: #e74c3c;
-    color: white;
+    background-color: #722548;
+    color: #9BB2B9;
 }
 
 .btn-subtask {
-    background-color: #ecf0f1;
-    color: #2c3e50;
+    background-color: #221932;
+    color: #9BB2B9;
     padding: 10px 16px;
-    border: 2px dashed #bdc3c7;
+    border: 2px dashed #541533;
     width: 100%;
 }
 
 .btn-subtask:hover {
-    background-color: #d5dbdb;
-    border-color: #95a5a6;
+    background-color: #541533;
+    border-color: #722548;
 }
 
 /* ============================================
@@ -346,27 +377,28 @@ select.form-control {
     justify-content: flex-end;
     margin-top: 24px;
     padding-top: 20px;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid #541533;
 }
 
 .btn-cancel {
-    background-color: #ecf0f1;
-    color: #2c3e50;
+    background-color: #221932;
+    color: #9BB2B9;
+    border: 1px solid #541533;
 }
 
 .btn-cancel:hover {
-    background-color: #d5dbdb;
+    background-color: #541533;
 }
 
 .btn-submit {
-    background-color: #27ae60;
-    color: white;
+    background-color: #775E88;
+    color: #9BB2B9;
 }
 
 .btn-submit:hover {
-    background-color: #229954;
+    background-color: #988BB9;
     transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+    box-shadow: 0 4px 8px rgba(152, 139, 185, 0.3);
 }
 
 /* ============================================
@@ -430,11 +462,11 @@ select.form-control {
    TASK CARD STYLES
    ============================================ */
 .task-card {
-    background: white;
+    background: #221932;
     border-radius: 8px;
     padding: 0;
     margin-bottom: 12px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     cursor: grab;
     transition: all 0.2s ease;
     display: flex;
@@ -447,7 +479,7 @@ select.form-control {
 }
 
 .task-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     transform: translateY(-2px);
 }
 
@@ -464,19 +496,19 @@ select.form-control {
 }
 
 .priority-bar.priority-0 {
-    background-color: #95a5a6; /* Undefined - grey */
+    background-color: #775E88; /* Undefined - purple */
 }
 
 .priority-bar.priority-1 {
-    background-color: #27ae60; /* Low - green */
+    background-color: #988BB9; /* Low - light purple */
 }
 
 .priority-bar.priority-2 {
-    background-color: #f39c12; /* Medium - yellow/orange */
+    background-color: #722548; /* Medium - burgundy */
 }
 
 .priority-bar.priority-3 {
-    background-color: #c0392b; /* High - deep red */
+    background-color: #541533; /* High - deep burgundy */
 }
 
 /* Card Content */
@@ -488,14 +520,14 @@ select.form-control {
 .task-title {
     font-size: 16px;
     font-weight: 600;
-    color: #2c3e50;
+    color: #9BB2B9;
     margin: 0 0 8px 0;
     line-height: 1.4;
 }
 
 .task-description {
     font-size: 13px;
-    color: #7f8c8d;
+    color: #775E88;
     margin: 0 0 10px 0;
     line-height: 1.5;
     display: -webkit-box;
@@ -520,28 +552,28 @@ select.form-control {
 }
 
 .meta-label {
-    color: #7f8c8d;
+    color: #775E88;
     font-weight: 500;
 }
 
 .meta-value {
-    color: #2c3e50;
+    color: #9BB2B9;
     font-weight: 400;
 }
 
 .unassigned {
-    color: #95a5a6;
+    color: #775E88;
     font-style: italic;
 }
 
 /* Due Date Styling */
 .due-date .overdue {
-    color: #e74c3c;
+    color: #722548;
     font-weight: 600;
 }
 
 .due-date .due-soon {
-    color: #f39c12;
+    color: #988BB9;
     font-weight: 600;
 }
 
@@ -556,23 +588,23 @@ select.form-control {
 }
 
 .priority-label.priority-0 {
-    background-color: rgba(149, 165, 166, 0.2);
-    color: #7f8c8d;
+    background-color: rgba(119, 94, 136, 0.2);
+    color: #775E88;
 }
 
 .priority-label.priority-1 {
-    background-color: rgba(39, 174, 96, 0.2);
-    color: #27ae60;
+    background-color: rgba(152, 139, 185, 0.2);
+    color: #988BB9;
 }
 
 .priority-label.priority-2 {
-    background-color: rgba(243, 156, 18, 0.2);
-    color: #f39c12;
+    background-color: rgba(114, 37, 72, 0.2);
+    color: #722548;
 }
 
 .priority-label.priority-3 {
-    background-color: rgba(192, 57, 43, 0.2);
-    color: #c0392b;
+    background-color: rgba(84, 21, 51, 0.2);
+    color: #541533;
 }
 
 /* Appliance Badge */
@@ -582,10 +614,10 @@ select.form-control {
     gap: 4px;
     margin-top: 8px;
     padding: 4px 8px;
-    background-color: #ecf0f1;
+    background-color: #541533;
     border-radius: 4px;
     font-size: 11px;
-    color: #34495e;
+    color: #9BB2B9;
 }
 
 .appliance-icon {
@@ -594,12 +626,11 @@ select.form-control {
 
 /* Drag and Drop Styles */
 .column-content.drag-over {
-    background-color: rgba(52, 152, 219, 0.1);
-    border: 2px dashed #3498db;
+    background-color: rgba(119, 94, 136, 0.2);
+    border: 2px dashed #775E88;
 }
 
 .task-card.drag-placeholder {
     opacity: 0.3;
-    background: #ecf0f1;
+    background: #541533;
 }
-

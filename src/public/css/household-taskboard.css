@@ -1,4 +1,4 @@
-/* test-board.css - Styling for the household task board 
+/* Styling for the household task board 
     claude used to design and apply new color scheme to taskboard 
 */
 
@@ -22,7 +22,7 @@ body {
    BOARD CONTAINER
    ============================================ */
 .board-container {
-    max-width: 1400px;
+    width: 60vw;
     margin: 0 auto;
     padding: 20px;
 }
@@ -90,9 +90,8 @@ body {
    KANBAN BOARD
    ============================================ */
 .kanban-board {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    display: flex;
+    gap: 2em;
     min-height: 600px;
 }
 
@@ -103,6 +102,17 @@ body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    flex: auto;
+}
+
+.board-column.collapsed {
+    transition: width 0.3s ease;
+    flex: 0 0 min-content;
+    width: 5em;
+}
+
+.hidden {
+    display: none;
 }
 
 .column-header {
@@ -112,6 +122,22 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.board-column.collapsible .column-header {
+  cursor: pointer;
+
+}
+.board-column.collapsed .column-header {
+  height: 100%;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2em;
+}
+
+.board-column.collapsed .column-header  h2 {
+    writing-mode: vertical-lr;
+    letter-spacing: 0.5rem;
 }
 
 .board-column[data-status="1"] .column-header {

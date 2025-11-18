@@ -4,7 +4,7 @@
   - boardTitle: string (e.g., "Household Task Board" or "My Taskboard")
   - tasks: array of task objects
   - householdMembers: array of household members (empty array for personal taskboard)
-  - modalInclude: string path to modal partial (e.g., 'modals/add-test-task-modal')
+  - modalInclude: string path to modal partial 
   - scriptSrc: string path to JS file (e.g., '/js/household-taskboard.js')
   - userId: optional user ID for data attribute
 -->
@@ -24,7 +24,9 @@
             columnTitle: 'TO DO',
             columnId: 'todo-column',
             tasks,
-            householdMembers
+            householdMembers,
+            isCollapsible: true,
+            cardPartial
         }) %>
 
         <!-- IN PROGRESS Column -->
@@ -33,7 +35,9 @@
             columnTitle: 'IN PROGRESS',
             columnId: 'in-progress-column',
             tasks,
-            householdMembers
+            householdMembers,
+            isCollapsible: false,
+            cardPartial
         }) %>
 
         <!-- IN REVIEW Column -->
@@ -42,7 +46,9 @@
             columnTitle: 'IN REVIEW',
             columnId: 'in-review-column',
             tasks,
-            householdMembers
+            householdMembers,
+            isCollapsible: false,
+            cardPartial
         }) %>
 
         <!-- COMPLETE Column -->
@@ -51,12 +57,21 @@
             columnTitle: 'COMPLETE',
             columnId: 'complete-column',
             tasks,
-            householdMembers
+            householdMembers,
+            isCollapsible: true,
+            cardPartial
         }) %>
     </div>
 </div>
 
-<!-- Include the Add Task Modal -->
-<%- include('../' + modalInclude) %>
+<!-- Include the Add Task Modal and Filter task Modal -->
+<% 
+    // If modalInclude is a single string -> create an array
+    const modalList = Array.isArray(modalInclude) ? modalInclude : [modalInclude];
+%>
+
+<% modalList.forEach(function(modalPath) { %>
+    <%- include('../' + modalPath) %>
+<% }) %>
 
 <script type="module" src="<%= scriptSrc %>"></script>

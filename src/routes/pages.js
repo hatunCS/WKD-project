@@ -6,6 +6,9 @@ import { requireAuth, requireNoAuth, attachUser, requireAdmin } from '../middlew
 
 const router = express.Router();
 
+
+
+
 //console log to show that the router is loaded
 console.log("!! Pages router loaded !!");
 
@@ -31,7 +34,7 @@ router.get("/register", (req, res) => {
 router.get("/personal-taskboard", async (req, res) => {
     try {
         // Assuming user is authenticated and user ID is available in req.user.id
-        const userId = req.user._id;
+        const userId = req.user.id;
 
         const tasks = await Task.find({ assignedTo: userId, householdId: null });
 
@@ -61,7 +64,7 @@ router.get("/admin", requireAdmin, (req, res) => {
 //Household Taskboard
 router.get("/household-taskboard", async (req, res) => {
     try {
-        // Use the same helper function as test-board
+        
         const data = await getHouseholdWithTasksAndMembers('household001');
         
         if (!data) {
@@ -86,6 +89,34 @@ router.get("/household-taskboard", async (req, res) => {
     }
 });
 
+// //Household Taskboard
+// router.get("/household-taskboard", async (req, res) => {
+//     try {
+//         const userId = req.user._id;
+
+//         // Household lookup (yours may differ slightly)
+//         const households = await Household.find({ members: userId });
+//         const household = households[0];
+        
+//         const tasks = await Task.find({ householdId: household?._id });
+//         const householdMembers = household?.members || [];
+
+//         res.render("household-taskboard", {
+//             title: "Household Taskboard",
+//             currentPage: "household-taskboard",
+//             message: "Household Tasks",
+//             tasks: tasks,
+//             householdMembers: householdMembers,
+//             user: req.user
+//         });
+
+//     } catch (err) {
+//         console.error("Error loading household taskboard:", err);
+//         res.status(500).send("Error loading household taskboard");
+//     }
+// });
+
+
 //Meet the Developers Page
 router.get("/developer", (req, res) => {
     res.render("developer", {
@@ -95,39 +126,60 @@ router.get("/developer", (req, res) => {
     });
 });
 
-//Dev Testing page - not for user view! 
-router.get("/dev-testing", (req, res) => {
-    res.render("dev-testing", {
-        title: "Developer Testing Page",
-        currentPage: "developer testing",
-        message: "For Developer Use Only!",
+
+//User's profile page
+router.get("/profile", async (req, res) => {
+    try {
+        // User is already authenticated; data is in req.user
+        const user = req.user;
+
+        res.render("profile/user-profile", {
+            title: "My Profile",
+            currentPage: "profile",
+            message: "Profile and Settings",
+            user: user,
+            activeTab: "profile",
+            ...req.query // Pass query params like 'success' or 'error' to the template
+        });
+
+    } catch (error) {
+        console.error("Error loading profile page:", error);
+        res.status(500).send("Error loading profile page");
+    }
+});
+
+//System Admin Page (for developers only)
+router.get("/profile/sys-admin", (req, res) => {
+    // REIMPLEMENT THE CODE BELOW AFTER SYS ADMIN PRIVILEGES ARE REINSTATED
+    // if (req.user.role !== "developer") {
+    //     return res.status(403).send("Forbidden");
+    // }
+
+    res.render("profile/sys-admin", {
+        title: "System Admin",
+        currentPage: "sys-admin",
+        message: "For Developers only",
+        user: req.user,
+        activeTab: "sys-admin"
     });
 });
 
-//Testing taskboard page - not for user view! 
-router.get("/test-board", async (req, res) => {
+//User's Prefences & Account Settings
+router.get("/profile/preferences", async (req, res) => {
     try {
-        const data = await getHouseholdWithTasksAndMembers('household001');
-        
-        if (!data) {
-            return res.status(404).render("404", {
-                title: "404 - Household Not Found",
-                currentPage: "404",
-                message: "Test household not found",
-            });
-        }
-        
-        res.render("test-board", {
-            title: "Testing Taskboard",
-            currentPage: "developer testing",
-            message: "For Developer Use Only!",
-            tasks: data.tasks,
-            householdMembers: data.members,
-            household: data.household
+        res.render("profile/preferences", {
+            title: "Preferences",
+            currentPage: "profile",
+            message: "User Preferences",
+            user: req.user,
+            activeTab: "preferences",
+            ...req.query // Pass query params like 'success' or 'error' to the template
         });
     } catch (error) {
-        console.error('Error loading test board:', error);
-        res.status(500).send("Error loading test board");
+        console.error("Error loading preferences page:", error);
+        res.status(500).send("Error loading preferences page");
     }
 });
+
+
 export default router;

@@ -1,0 +1,55 @@
+<%- include('../partials/header') %> <%- include('../partials/profile-tabs', {
+user, activeTab }) %>
+<link
+    rel="stylesheet"
+    href="/css/user-profile.css" />
+<script src="/js/user-profile.js"></script>
+
+<h1>User Profile Page</h1>
+<h1 class="my-profile-inttro">
+    please fill out any part of the form below if you wish to edit your profile.
+</h1>
+
+<div class="google-settings-container">
+    <a>
+        *if you are using a google account please click here to make account
+        changes* &rarr;
+    </a>
+    <button
+        class="google-settings-button"
+        onclick="googleProfileButton()">
+        Google Account Settings
+    </button>
+</div>
+
+<!--form for preferences-->
+<form
+    class="profile-form"
+    method="POST"
+    action="/api/users/preferences/update">
+    <!-- form message -->
+    <% if (typeof success !== 'undefined' && success) { %>
+    <div class="notification success">Profile updated successfully!</div>
+    <% } %> <% if (typeof error !== 'undefined' && error) { %>
+    <div class="notification error">
+        There was an error updating your profile. Please try again.
+    </div>
+    <% } %>
+    <div class="form-group">
+        <label for="profile-picture">Choose Color Preference</label>
+        <select
+            id="color-preference"
+            name="theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+        </select>
+    </div>
+
+    <button
+        class="submit-button"
+        type="submit"
+        onclick="">
+        Save Changes
+    </button>
+</form>
+<%- include('../partials/footer') %>
