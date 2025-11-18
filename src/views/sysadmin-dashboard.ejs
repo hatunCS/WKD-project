@@ -1,0 +1,69 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="/css/style.css" />
+
+<div class="container">
+    <h1 class="page-title">System Administrator Dashboard</h1>
+
+    <div class="card">
+        <h2>Dashboard</h2>
+        <p>Welcome to the System Administrator Dashboard.</p>
+        <p>Here you can manage users, view statistics, and perform other administrative tasks.</p>
+    </div>
+
+    <div class="card">
+        <h3>Statistics</h3>
+        <div id="stats-container">
+            <p>Loading stats...</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Admin Tools</h3>                                                                                                                                                            │ 
+        <ul>                                                                                                                                                                            │ 
+            <li><a href="/sysadmin/users">User Management</a></li>                                                                                                                      │ 
+            <li><a href="/sysadmin/households">Household Management</a></li>                                                                                                            │ 
+            <li><a href="/sysadmin/audit">Audit Log</a></li>                                                                                                                            │ 
+            <li><a href="/sysadmin/export">Export Data</a></li>                                                                                                                         │ 
+            <li><a href="/sysadmin/impersonation">User Impersonation</a></li>                                                                                                           │ 
+        </ul>                                                                                                                                                                           │ 
+    </div>                                                                                                                                                                              │                                                                                                                                                                                     │     
+
+    <div class="card">
+        <h3>Users</h3>
+        <div id="users-container">
+            <p>Loading users...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const statsRes = await fetch('/sysadmin/api/stats');
+            const stats = await statsRes.json();
+            const statsContainer = document.getElementById('stats-container');
+            statsContainer.innerHTML = `
+                <p>Total Users: ${stats.totalUsers}</p>
+                <p>Total Households: ${stats.totalHouseholds}</p>
+                <p>Total Tasks: ${stats.totalTasks}</p>
+                <p>Daily Active Users: ${stats.dailyActiveUsers}</p>
+            `;
+
+            const usersRes = await fetch('/sysadmin/api/users');
+            const users = await usersRes.json();
+            const usersContainer = document.getElementById('users-container');
+            let usersHtml = '<ul>';
+            users.forEach(user => {
+                usersHtml += `<li>${user.name} (${user.email})</li>`;
+            });
+            usersHtml += '</ul>';
+            usersContainer.innerHTML = usersHtml;
+        } catch (error) {
+            console.error('Failed to load dashboard data:', error);
+            document.getElementById('stats-container').innerHTML = '<p>Could not load stats.</p>';
+            document.getElementById('users-container').innerHTML = '<p>Could not load users.</p>';
+        }
+    });
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,48 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="/css/style.css" />
+
+<div class="container">
+    <h1 class="page-title">Admin Audit Log</h1>
+
+    <div class="card">
+        <h2>Audit Log</h2>
+        <p>This page displays a log of administrative actions.</p>
+        <div id="audit-log-container">
+            <p>Loading audit log...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const res = await fetch('/sysadmin/api/audit-logs');
+            const logs = await res.json();
+            const container = document.getElementById('audit-log-container');
+            if (logs.length === 0) {
+                container.innerHTML = '<p>No audit logs found.</p>';
+                return;
+            }
+            let logsHtml = '<table>';
+            logsHtml += '<tr><th>Admin</th><th>Action</th><th>Target</th><th>Description</th><th>Timestamp</th></tr>';
+            logs.forEach(log => {
+                logsHtml += `
+                    <tr>
+                        <td>${log.adminUser ? log.adminUser.name : 'N/A'}</td>
+                        <td>${log.action}</td>
+                        <td>${log.targetUser ? log.targetUser.name : 'N/A'}</td>
+                        <td>${log.description}</td>
+                        <td>${new Date(log.timestamp).toLocaleString()}</td>
+                    </tr>
+                `;
+            });
+            logsHtml += '</table>';
+            container.innerHTML = logsHtml;
+        } catch (error) {
+            console.error('Failed to load audit log:', error);
+            document.getElementById('audit-log-container').innerHTML = '<p>Could not load audit log.</p>';
+        }
+    });
+</script>
+
+<%- include('partials/footer') %>

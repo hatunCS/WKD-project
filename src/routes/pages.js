@@ -2,6 +2,7 @@ import express from "express";
 import Task from '../models/schemas/task.js';
 import { getHouseholdWithTasksAndMembers } from '../utils/householdHelpers.js';
 import User from '../models/schemas/user.js';
+import { requireAuth, requireNoAuth, attachUser, requireAdmin } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -48,6 +49,16 @@ router.get("/personal-taskboard", async (req, res) => {
         console.error('Error loading personal taskboard:', error);
         res.status(500).send("Error loading personal taskboard");
     }
+});
+
+// Admin page
+router.get("/admin", requireAdmin, (req, res) => {
+    res.render("developer", { // Using developer.ejs as a placeholder for admin view
+        title: "Admin Page",
+        currentPage: "admin",
+        message: "Household Admin Page",
+        user: req.user // Pass user object to the template
+    });
 });
 
 //Household Taskboard

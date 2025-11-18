@@ -44,6 +44,12 @@ passport.use(
                     await user.save();
                 } else {
                     console.log("✅ Existing user found:", email);
+                    // Check if the user is banned
+                    if (user.isBanned) {
+                        console.log(`❌ Banned user login attempt: ${email}`);
+                        return done(null, false, { message: 'This account has been banned.' });
+                    }
+                    await user.updateLastLogin(); // Update login stats
                 }
 
                 return done(null, user);
