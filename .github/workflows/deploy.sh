@@ -3,7 +3,7 @@
 echo "🚀 Starting deployment..."
 
 #change to root directory 
-cs ~/csc330-team-WKDinc || exit
+cd ~/csc330-team-WKDinc || exit
 
 # Pull latest changes
 echo "📥 Pulling latest changes..."
