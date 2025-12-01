@@ -190,21 +190,20 @@
     resize: vertical;
 }
 
-.contact-form button {
-    background-color: #775E88;
-    color: #9BB2B9;
+.btn {
+    font-size: 24px; /* or 18px, 20px, etc. */
+    color: white; /* text color */
+    background-color: #531048; /* button background color */
+    padding: 12px 24px;
     border: none;
-    padding: 10px;
     border-radius: 5px;
     cursor: pointer;
-    font-weight: 500;
-    transition: all 0.3s ease;
+    font-weight: bold;
+    transition: background-color 0.3s;
 }
 
-.contact-form button:hover {
-    background-color: #988BB9;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(152, 139, 185, 0.3);
+.btn:hover {
+    background-color: #0056b3; /* darker on hover */
 }
 
 /* Responsive design for smaller screens */
