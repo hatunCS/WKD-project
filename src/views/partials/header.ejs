@@ -27,22 +27,12 @@
         <% const isActive=(path)=> currentPage === path ? 'active' : '' ; %>
 
         <nav>
-            <a
-                class="<%= isActive('personal-taskboard') %>"
-                href="/personal-taskboard"
-                >My Taskboard</a
-            >
-            <a
-                class="<%= isActive('household-taskboard') %>"
-                href="/household-taskboard"
-                >Household(s) Taskboard</a
-            >
-            <!-- Make this dropdown to include 1) 'Create a Household' and 2+) Every household user is a part of -->
-            <a
-                class="<%= isActive('developer') %>"
-                href="/developer"
-                >Meet the Developers</a
-            >
+            <a class="<%= isActive('personal-taskboard') %>"href="/personal-taskboard">My Taskboard</a>
+            <a class="<%= isActive('household-taskboard') %>" href="/household-taskboard">Household(s) Taskboard</a> <!-- Make this dropdown to include 1) 'Create a Household' and 2+) Every household user is a part of -->
+            <a class="<%= isActive('developer') %>" href="/developer">Meet the Developers</a>
+            <% if (user && user.sysAdmin === true) { %>
+                <a class="<%= isActive('sysadmin') %>" href="/sysadmin">System Admin</a>
+            <% } %>
             <div class="profile-dropdown">
                 <button
                     class="profile-info"
