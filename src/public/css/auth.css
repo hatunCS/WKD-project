@@ -1,8 +1,12 @@
-/* 
+/*
     Auth pages styling with dark burgundy/purple theme
     ChatGPT used as assistant in styling auth pages
     Claude used to apply new color scheme.
 */
+
+* {
+    box-sizing: border-box;
+}
 
 .auth {
     background: linear-gradient(180deg, rgba(6,4,7,.9), rgba(6,4,7,.95));
@@ -27,12 +31,20 @@
     justify-content: center;
 }
 
+.auth-grid {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
 .auth-card {
     background: var(--bg-secondary);
     border: 1px solid var(--accent-burgundy);
     border-radius: 14px;
-    padding: 32px 26px;
+    padding: 32px 40px;
     box-shadow: 0 8px 30px rgba(0,0,0,.5);
+    width: 100%;
+    max-width: 600px;
 }
 
 .auth-card h1 {
@@ -51,7 +63,14 @@
     gap: 14px;
 }
 
+.row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
 .label {
+    display: block;
     font-size: .95rem;
     color: var(--text-primary);
     margin-bottom: 6px;
@@ -79,9 +98,11 @@
     box-shadow: 0 0 0 3px rgba(114, 37, 72, 0.25);
 }
 
-.btn {
-    display: inline-flex; 
-    justify-content: center; 
+.btn,
+.btn-primary,
+.btn-google {
+    display: inline-flex;
+    justify-content: center;
     align-items: center;
     gap: 8px;
     width: 100%;
@@ -90,7 +111,8 @@
     border: 0;
     cursor: pointer;
     font-weight: 600;
-    transition: transform .05s ease, box-shadow .15s ease, background .15s ease; 
+    transition: transform .05s ease, box-shadow .15s ease, background .15s ease;
+    text-decoration: none;
 }
 
 .btn-primary {
@@ -99,7 +121,7 @@
     box-shadow: 0 8px 18px rgba(114,37,72,.4);
 }
 
-.btn-primary:hover { 
+.btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 22px rgba(114,37,72,.5);
 }
@@ -231,19 +253,24 @@ a.link:hover {
         margin: 30px auto;
         padding: 20px;
     }
-    
+
     .auth-card {
-        padding: 24px 20px;
+        padding: 24px 28px;
     }
-    
+
     .auth-card h1 {
         font-size: 1.5rem;
     }
-    
+
+    /* Stack row-2 columns on mobile */
+    .row-2 {
+        grid-template-columns: 1fr;
+    }
+
     .avatar-grid {
         grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
     }
-    
+
     .avatar-option img {
         width: 60px;
         height: 60px;

@@ -119,6 +119,10 @@ body {
     transition: width 0.3s ease;
     flex: 0 0 min-content;
     width: 5em;
+    min-height: 600px; /* Match .kanban-board min-height */
+    height: 100%; /* Allow column to stretch to full kanban board height */
+    display: flex;
+    flex-direction: column;
 }
 
 .hidden {
@@ -136,10 +140,11 @@ body {
 
 .board-column.collapsible .column-header {
   cursor: pointer;
-
 }
+
 .board-column.collapsed .column-header {
-  height: 100%;
+  flex: 1; /* Take up full height of collapsed column */
+  height: auto;
   flex-direction: column-reverse;
   justify-content: flex-end;
   gap: 2em;
