@@ -449,12 +449,26 @@ select.form-control {
         flex: 1 1 280px;
         min-width: 240px;
     }
+
+    /* Maintain collapsed column width */
+    .board-column.collapsed {
+        flex: 0 0 5em;
+        min-width: 5em;
+        width: 5em;
+    }
 }
 
 @media (max-width: 1000px) {
     .board-column {
         flex: 1 1 260px;
         min-width: 220px;
+    }
+
+    /* Maintain collapsed column width */
+    .board-column.collapsed {
+        flex: 0 0 5em;
+        min-width: 5em;
+        width: 5em;
     }
 
     .board-header h1 {
@@ -514,6 +528,14 @@ select.form-control {
         max-width: 75vw;
         scroll-snap-align: start;
         margin-right: 16px;
+    }
+
+    /* Keep collapsed columns narrow on mobile */
+    .board-column.collapsed {
+        flex: 0 0 60px;
+        min-width: 60px;
+        max-width: 60px;
+        width: 60px;
     }
 
     .board-column:last-child {
@@ -618,6 +640,14 @@ select.form-control {
         flex: 0 0 70vw;
         min-width: 70vw;
         max-width: 70vw;
+    }
+
+    /* Keep collapsed columns narrow on small phones */
+    .board-column.collapsed {
+        flex: 0 0 55px;
+        min-width: 55px;
+        max-width: 55px;
+        width: 55px;
     }
 
     .toolbar .btn {
