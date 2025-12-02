@@ -63,10 +63,6 @@
 .dev-card img {
     width: 216px;
     height: 324px;
-    background-color: #541533;
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
     background-color: var(--accent-burgundy);
     margin-bottom: 10px;
     border: 2px solid var(--accent-burgundy-light);
@@ -88,7 +84,6 @@
 .dev-lower {
     display: none; 
     justify-content: space-between;
-    
     gap: 20px;
     margin-top: 25px;
     margin-bottom: 25px;
@@ -100,23 +95,19 @@
 
 .social-icon {
     font-size: 32px; 
-    color: #ffffff;
+    color: var(--text-primary);
     transition: color 0.3s;
     margin-right: 10px;
 }
 
 .social-icon:hover {
-    color: #9751a0;
+    color: var(--text-secondary);
     font-size: 37px;
 }
 
 .dev-profile {
     display: flex;
     flex: 2;
-    gap: 20px;
-.dev-profile {
-    flex: 2;
-    display: flex;
     gap: 20px;
     background: var(--bg-secondary);
     border: 1px solid var(--accent-burgundy);
@@ -127,9 +118,8 @@
 }
 
 .dev-avatar img {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
+    width: 360px;
+    height: 540px;
     border: 2px solid var(--accent-burgundy-light);
 }
 
@@ -229,9 +219,9 @@
 }
 
 .btn {
-    font-size: 24px; /* or 18px, 20px, etc. */
-    color: white; /* text color */
-    background-color: #531048; /* button background color */
+    font-size: 24px;
+    color: white;
+    background-color: var(--text-tertiary);
     padding: 12px 24px;
     border: none;
     border-radius: 5px;
@@ -241,7 +231,9 @@
 }
 
 .btn:hover {
-    background-color: #0056b3; /* darker on hover */
+    background-color: var(--text-secondary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(152, 139, 185, 0.3)
 }
 
 /* Responsive design for smaller screens */
