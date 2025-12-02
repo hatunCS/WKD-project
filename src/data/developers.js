@@ -12,7 +12,7 @@ export const developers = [
         resume: {
             education: ["BS Computer Science - SCSU"],
             experience: ["Intern at..."],
-            skills: ["Node.js", "MongoDB", "Express"]
+            skills: ["Node.js", "MongoDB", "Express", "C#", "JavaScript", "Mongoose"]
         }
     },
     { 
