@@ -31,61 +31,23 @@ router.get("/register", (req, res) => {
 });
 
 // To the user's personal taskboard page
-// ==================== TEMPORARY CHANGE FOR CSS TESTING ====================
-// TODO: REVERT BEFORE COMMIT - Original code commented below
 router.get("/personal-taskboard", async (req, res) => {
     try {
-        // TEMPORARY: Allow viewing without auth for CSS testing
-        let tasks = [];
-        let user = null;
-
-        if (req.user) {
-            const userId = req.user.id;
-            tasks = await Task.find({ assignedTo: userId, householdId: null });
-            user = req.user;
-        } else {
-            // Dummy user for testing CSS
-            user = {
-                id: "test-user-id",
-                name: "Test User",
-                firstName: "Test",
-                email: "test@example.com"
-            };
-            // Show test tasks when not logged in
-            tasks = await Task.find({ taskId: { $regex: /^TEST-/ } });
-        }
-
+        // Assuming user is authenticated and user ID is available in req.user.id
+        const userId = req.user.id;
+        const tasks = await Task.find({ assignedTo: userId, householdId: null });
         res.render("personal-taskboard", {
             title: "Personal Taskboard",
             currentPage: "personal-taskboard",
             message: "Welcome To Your Taskboard",
             tasks: tasks,
-            user: user
+            user: req.user
         });
     } catch (error) {
         console.error('Error loading personal taskboard:', error);
         res.status(500).send("Error loading personal taskboard");
     }
 });
-// ==================== ORIGINAL CODE (RESTORE THIS) ====================
-// router.get("/personal-taskboard", async (req, res) => {
-//     try {
-//         // Assuming user is authenticated and user ID is available in req.user.id
-//         const userId = req.user.id;
-//         const tasks = await Task.find({ assignedTo: userId, householdId: null });
-//         res.render("personal-taskboard", {
-//             title: "Personal Taskboard",
-//             currentPage: "personal-taskboard",
-//             message: "Welcome To Your Taskboard",
-//             tasks: tasks,
-//             user: req.user
-//         });
-//     } catch (error) {
-//         console.error('Error loading personal taskboard:', error);
-//         res.status(500).send("Error loading personal taskboard");
-//     }
-// });
-// ==================== END TEMPORARY CHANGE ====================
 
 // Admin page
 router.get("/admin", requireAdmin, (req, res) => {
@@ -201,33 +163,13 @@ router.get("/profile/sys-admin", (req, res) => {
 });
 
 //User's Prefences & Account Settings
-// ==================== TEMPORARY CHANGE FOR THEME TESTING ====================
-// TODO: REVERT BEFORE COMMIT - Original code commented below
 router.get("/profile/preferences", async (req, res) => {
     try {
-        let user = req.user;
-
-        // TEMPORARY: Allow viewing without auth for theme testing
-        if (!user) {
-            user = {
-                id: "test-user-id",
-                name: "Test User",
-                firstName: "Test",
-                email: "test@example.com",
-                picture: "https://via.placeholder.com/50",
-                projectData: {
-                    preferences: {
-                        theme: "dark" // Default theme for testing
-                    }
-                }
-            };
-        }
-
         res.render("profile/preferences", {
             title: "Preferences",
             currentPage: "profile",
             message: "User Preferences",
-            user: user,
+            user: req.user,
             activeTab: "preferences",
             ...req.query // Pass query params like 'success' or 'error' to the template
         });
@@ -236,23 +178,6 @@ router.get("/profile/preferences", async (req, res) => {
         res.status(500).send("Error loading preferences page");
     }
 });
-// ==================== ORIGINAL CODE (RESTORE THIS) ====================
-// router.get("/profile/preferences", async (req, res) => {
-//     try {
-//         res.render("profile/preferences", {
-//             title: "Preferences",
-//             currentPage: "profile",
-//             message: "User Preferences",
-//             user: req.user,
-//             activeTab: "preferences",
-//             ...req.query // Pass query params like 'success' or 'error' to the template
-//         });
-//     } catch (error) {
-//         console.error("Error loading preferences page:", error);
-//         res.status(500).send("Error loading preferences page");
-//     }
-// });
-// ==================== END TEMPORARY CHANGE ====================
 
 
 export default router;
