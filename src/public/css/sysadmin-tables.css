@@ -1,4 +1,4 @@
-/* Basic styling for sysadmin tables */
+/* Basic styling for sysadmin tables - Updated to dark theme with accessible colors */
 .table-container {
     width: 100%;
     overflow-x: auto;
@@ -8,26 +8,33 @@
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
+    background-color: var(--bg-secondary);
 }
 
 #users-table th,
 #users-table td {
-    border: 1px solid #ddd;
+    border: 1px solid #5c2642;
     padding: 8px;
     text-align: left;
+    color: var(--text-primary);
 }
 
 #users-table th {
-    background-color: #f2f2f2;
+    background-color: var(--bg-tertiary);
     font-weight: bold;
+    color: var(--text-primary);
 }
 
 #users-table tr:nth-child(even) {
-    background-color: #f9f9f9;
+    background-color: var(--bg-secondary);
+}
+
+#users-table tr:nth-child(odd) {
+    background-color: #221832;
 }
 
 #users-table tr:hover {
-    background-color: #f1f1f1;
+    background-color: var(--bg-tertiary);
 }
 
 #users-table button {
@@ -35,10 +42,16 @@
     border: none;
     border-radius: 4px;
     cursor: pointer;
-    background-color: #007bff;
-    color: white;
+    background-color: var(--accent-burgundy);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
 }
 
 #users-table button:hover {
-    background-color: #0056b3;
+    background-color: var(--accent-burgundy-light);
+}
+
+#users-table button:focus {
+    outline: 3px solid var(--accent-purple-light);
+    outline-offset: 2px;
 }

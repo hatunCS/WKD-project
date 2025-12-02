@@ -9,15 +9,15 @@
     justify-content: center;
     align-items: center;
 
-    --error-color: #dc3545;
-    --success-color: #28a745;
+    --error-color: #eb6b7a;
+    --success-color: #68c9a8;
 }
 
 .modal {
-    background-color: #f9f9f9;
+    background-color: var(--bg-tertiary);
     padding: 1em 2em 2em 2em;
     border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     width: 50%;
     margin: auto;
 }
@@ -40,6 +40,7 @@
     border: none;
     font-size: 1.5em;
     cursor: pointer;
+    color: var(--text-primary);
 }
 
 .close-modal-button:hover {
@@ -47,10 +48,16 @@
     border-radius: 5px;
 }
 
+.close-modal-button:focus {
+    outline: 3px solid var(--accent-purple-light);
+    outline-offset: 2px;
+}
+
 .list-item {
     display: flex;
     align-items: center;
     margin-bottom: 0.5em;
+    color: var(--text-primary);
 }
 
 .modal-content {
@@ -68,7 +75,7 @@
 
 .modal-action-btn {
     background-color: var(--button-bg-color);
-    color: white;
+    color: var(--text-primary);
     border: none;
     padding: 0.5em 1em;
     border-radius: 4px;
@@ -78,6 +85,11 @@
 
 .modal-action-btn:hover {
     background-color: var(--button-hover-bg-color);
+}
+
+.modal-action-btn:focus {
+    outline: 3px solid var(--accent-purple-light);
+    outline-offset: 2px;
 }
 
 /* Form styles */
@@ -96,7 +108,7 @@
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .form-group input,
@@ -104,21 +116,25 @@
 .form-group textarea {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #ddd;
+  border: 2px solid #5c2642;
   border-radius: 5px;
   font-size: 1rem;
   font-family: inherit;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
 .form-group input:focus,
-.form-group textarea:focus {
+.form-group textarea:focus,
+.form-group select:focus {
   outline: none;
-  border-color: var(--button-bg-color);
+  border-color: var(--accent-burgundy-light);
+  box-shadow: 0 0 0 3px rgba(168, 82, 122, 0.2);
 }
 
 .form-btn {
   background-color: var(--button-bg-color);
-  color: white;
+  color: var(--text-primary);
   padding: 0.75rem 2rem;
   border: none;
   border-radius: 5px;
@@ -129,11 +145,17 @@
 .form-btn:hover {
   background-color: var(--button-hover-bg-color);
 }
+.form-btn:focus {
+  outline: 3px solid var(--accent-purple-light);
+  outline-offset: 2px;
+}
 
 .form-message {
   margin: 1rem;
   padding: 1rem;
   border-radius: 5px;
+  color: var(--bg-primary);
+  font-weight: 500;
 }
 .form-message.error {
   background-color: var(--error-color) !important;
