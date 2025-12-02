@@ -21,9 +21,42 @@
         <link
             rel="stylesheet"
             href="/css/style.css" />
+        <script>
+            // Apply theme immediately to prevent flash of wrong theme
+            (function() {
+                // Get theme from user preferences or localStorage
+                <% if (user && user.projectData && user.projectData.preferences && user.projectData.preferences.theme) { %>
+                const userTheme = '<%= user.projectData.preferences.theme %>';
+                <% } else { %>
+                const userTheme = null;
+                <% } %>
+
+                const storedTheme = localStorage.getItem('user-theme-preference');
+                const theme = userTheme || storedTheme || 'dark';
+
+                // Apply to documentElement immediately (runs before body exists)
+                if (theme === 'light') {
+                    document.documentElement.classList.add('light-theme');
+                }
+
+                // Apply to body when it's ready
+                if (theme === 'light') {
+                    if (document.body) {
+                        document.body.classList.add('light-theme');
+                    } else {
+                        document.addEventListener('DOMContentLoaded', function() {
+                            document.body.classList.add('light-theme');
+                        });
+                    }
+                }
+
+                // Save to localStorage for consistency
+                localStorage.setItem('user-theme-preference', theme);
+            })();
+        </script>
     </head>
 
-    <body data-user-id="<%= user.id %>">
+    <body data-user-id="<%= user?.id || 'guest' %>">
         <% const isActive=(path)=> currentPage === path ? 'active' : '' ; %>
 
         <nav>
@@ -48,10 +81,10 @@
                     class="profile-info"
                     onclick="showProfileContent()">
                     <img
-                        src="<%= user.picture %>"
+                        src="<%= user?.picture || 'https://via.placeholder.com/50' %>"
                         alt="Pic"
                         class="profile-picture" />
-                    <span><a> <%= user.firstName %></a></span>
+                    <span><a> <%= user?.firstName || 'User' %></a></span>
                 </button>
                 <div
                     id="profile-content"

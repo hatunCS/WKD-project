@@ -1,21 +1,144 @@
-/* General styles common to all pages, and header/navbar styles 
-  Claude used to apply new color scheme
+/* General styles common to all pages, and header/navbar styles
+  Claude used to apply new color scheme with theme support
 */
 
+/* ============================================
+   DARK THEME (DEFAULT)
+   ============================================ */
 :root {
-    /* define modal/form button variables */
-    --button-bg-color: #541533;
-    --button-hover-bg-color: #722548;
+    /* Backgrounds */
+    --bg-primary: #0a0509;
+    --bg-secondary: #1a1225;
+    --bg-tertiary: #2a1f38;
 
-    /* Color palette variables */
-    --bg-primary: #060407;
-    --bg-secondary: #221932;
-    --accent-burgundy: #541533;
-    --accent-burgundy-light: #722548;
-    --accent-purple: #775e88;
-    --accent-purple-light: #988bb9;
-    --text-primary: #9bb2b9;
-    --text-secondary: #775e88;
+    /* Primary burgundy accents */
+    --accent-burgundy: #8b3a62;
+    --accent-burgundy-light: #a8527a;
+    --accent-burgundy-dark: #5c2642;
+
+    /* Purple accents */
+    --accent-purple: #b8a5cc;
+    --accent-purple-light: #d4c7e3;
+    --accent-purple-dark: #7a6a8e;
+
+    /* Text colors - WCAG AA compliant */
+    --text-primary: #e8f1f4;
+    --text-secondary: #c5b8d4;
+    --text-tertiary: #9d8fad;
+    --text-muted: #776888;
+
+    /* Semantic colors */
+    --color-success: #68c9a8;
+    --color-warning: #f4b860;
+    --color-error: #eb6b7a;
+    --color-info: #7eb3d4;
+
+    /* Focus indicators */
+    --focus-ring: #d4c7e3;
+    --focus-ring-offset: #0a0509;
+
+    /* Legacy button variables (for backwards compatibility) */
+    --button-bg-color: #8b3a62;
+    --button-hover-bg-color: #a8527a;
+}
+
+/* ============================================
+   LIGHT THEME
+   ============================================ */
+body.light-theme {
+    /* Backgrounds - light and airy */
+    --bg-primary: #f8f6fa;
+    --bg-secondary: #ede8f2;
+    --bg-tertiary: #e0d8eb;
+
+    /* Primary burgundy accents - darker for contrast */
+    --accent-burgundy: #6b2447;
+    --accent-burgundy-light: #8b3a62;
+    --accent-burgundy-dark: #4a1830;
+
+    /* Purple accents - darker for readability */
+    --accent-purple: #5a4573;
+    --accent-purple-light: #7a6a8e;
+    --accent-purple-dark: #3d2952;
+
+    /* Text colors - WCAG AA compliant on light backgrounds */
+    --text-primary: #1a0f24;
+    --text-secondary: #3d2952;
+    --text-tertiary: #5a4573;
+    --text-muted: #7a6a8e;
+
+    /* Semantic colors - adjusted for light backgrounds */
+    --color-success: #2d8a6b;
+    --color-warning: #d9940f;
+    --color-error: #c9364a;
+    --color-info: #3b7ba3;
+
+    /* Focus indicators */
+    --focus-ring: #6b2447;
+    --focus-ring-offset: #f8f6fa;
+
+    /* Legacy button variables */
+    --button-bg-color: #6b2447;
+    --button-hover-bg-color: #8b3a62;
+}
+
+/* ============================================
+   LIGHT THEME SPECIFIC OVERRIDES
+   ============================================ */
+body.light-theme .task-count {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .task-actions {
+    background: rgba(0, 0, 0, 0.05);
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .priority-label.priority-0 {
+    background-color: rgba(90, 69, 115, 0.15);
+}
+
+body.light-theme .priority-label.priority-1 {
+    background-color: rgba(122, 106, 142, 0.15);
+}
+
+body.light-theme .priority-label.priority-2 {
+    background-color: rgba(107, 36, 71, 0.15);
+}
+
+body.light-theme .priority-label.priority-3 {
+    background-color: rgba(107, 36, 71, 0.2);
+}
+
+body.light-theme .delete-task-title {
+    background: rgba(90, 69, 115, 0.1);
+}
+
+body.light-theme .btn-edit-task:hover {
+    background-color: rgba(90, 69, 115, 0.15);
+}
+
+body.light-theme .btn-delete-task:hover {
+    background-color: rgba(107, 36, 71, 0.15);
+}
+
+body.light-theme .column-content.drag-over {
+    background-color: rgba(90, 69, 115, 0.1);
+}
+
+body.light-theme .box-shadow,
+body.light-theme .board-header,
+body.light-theme .board-column,
+body.light-theme .task-card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .task-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .modal-content {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
 }
 
 body {
@@ -24,8 +147,8 @@ body {
     justify-content: space-around;
     margin: 0;
     padding: 20px;
-    background-color: #060407;
-    color: #9bb2b9;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     flex-direction: column;
 }
 
@@ -33,7 +156,7 @@ body {
 
 /* Navigation */
 nav {
-    background: #221932;
+    background: var(--bg-secondary);
     padding: 1rem;
     margin-bottom: 2rem;
     border-radius: 5px;
@@ -43,7 +166,7 @@ nav {
 }
 
 nav a {
-    color: #9bb2b9;
+    color: var(--text-primary);
     text-decoration: none;
     margin-right: 1rem;
     padding: 0.5rem 1rem;
@@ -53,8 +176,14 @@ nav a {
 
 nav a:hover,
 nav a.active {
-    background-color: #541533;
-    color: #9bb2b9;
+    background-color: var(--accent-burgundy);
+    color: var(--text-primary);
+}
+
+nav a:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+    background-color: var(--accent-burgundy);
 }
 
 /* Profile Dropdown (css help from gemini refined by me*/
@@ -78,7 +207,12 @@ nav a.active {
 }
 
 .profile-info:hover {
-    background-color: #541533; /* This matches the hover effect of the other tabs */
+    background-color: var(--accent-burgundy);
+}
+
+.profile-info:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
 }
 
 .profile-picture {
@@ -106,5 +240,11 @@ nav a.active {
 }
 
 .dropdown-content a:hover {
+    background-color: var(--accent-burgundy-light);
+}
+
+.dropdown-content a:focus {
+    outline: 3px solid var(--accent-purple-light);
+    outline-offset: -3px;
     background-color: var(--accent-burgundy-light);
 }
