@@ -7,11 +7,22 @@
   - modalInclude: string path to modal partial 
   - scriptSrc: string path to JS file (e.g., '/js/household-taskboard.js')
   - userId: optional user ID for data attribute
+  - userHouseholds: array of household objects the user belongs to
+  - householdId: the ID of the currently active household
 -->
 <div class="board-container">
     <div class="board-header">
         <h1><%= boardTitle %></h1>
         <div class="toolbar">
+            <% if (typeof userHouseholds !== 'undefined' && userHouseholds && userHouseholds.length >= 1) { %>
+                <select id="household-selector" class="form-control">
+                    <% userHouseholds.forEach(house => { %>
+                        <option value="<%= house._id %>" <%= house._id.toString() === householdId.toString() ? 'selected' : '' %>>
+                            <%= house.householdName %>
+                        </option>
+                    <% }); %>
+                </select>
+            <% } %>
             <button id="addTaskBtn" class="btn btn-primary">+ Add Task</button>
             <button id="filterTaskBtn" class="btn btn-secondary">🔍 Filter Tasks</button>
         </div>

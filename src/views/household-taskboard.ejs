@@ -10,8 +10,9 @@
                     'modals/delete-task-confirmation-modal', // Assuming generic delete modal
                     'modals/filter-household-task-modal'],
     scriptSrc: '/js/household-taskboard.js',
-    cardPartial: 'partials/household-task-card'
+    cardPartial: 'partials/household-task-card',
+    ...(typeof userHouseholds !== 'undefined' && { userHouseholds: userHouseholds }), // Pass conditionally
+    ...(typeof householdId !== 'undefined' && { householdId: householdId }) // Pass conditionally
 }) %>
 
 <%- include('partials/footer') %>
-

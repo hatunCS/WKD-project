@@ -12,6 +12,17 @@ document.addEventListener('DOMContentLoaded', function() {
         const householdId = document.body.dataset.householdId;
         const userId = document.body.dataset.userId; // Assuming userId is still needed for assignedTo or createdBy
 
+        // Handle household selector change
+        const householdSelector = document.getElementById('household-selector');
+        if (householdSelector) {
+            householdSelector.addEventListener('change', function(event) {
+                const selectedHouseholdId = event.target.value;
+                if (selectedHouseholdId) {
+                    window.location.href = `/household-taskboard?householdId=${selectedHouseholdId}`;
+                }
+            });
+        }
+
         console.log('Initializing modal for addHouseholdTaskModal');
         // Initialize add task modal with household-specific form submission
         initializeModal({
