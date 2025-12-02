@@ -21,14 +21,15 @@ export const developers = [
         email: "devongay132@gmail.com", 
         photo: "/images/dev2.jpg", 
         title: "Backend Developer",
-        bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+        bio: "Versatile Computer Science major with a strong theoretical foundation and hands-on experience in full-stack development and enterprise system management. Proven ability to design, implement, and optimize scalable backend systems and cloud infrastructure. Proficient in Azure, GCP, Docker, Node.js, and Java, and committed to leveraging technical skills to deliver robust and efficient solutions.",
         socials: {
-            github: 'https://github.com/DevonG8'           
+            github: 'https://github.com/DevonG8',
+            linkedin: 'www.linkedin.com/in/devon-gay-jr-41762a199'           
         },
         resume: {
             education: ["BS Computer Science - SCSU"],
             experience: ["Intern at..."],
-            skills: ["Node.js", "MongoDB", "Express"]
+            skills: ["Node.js", "MongoDB", "Express", "Python", "Python(Flask)", "JavaScript", "C++", "Java", "SQL", "HTML", "CSS", "MongoDB", "Docker", "Linux", "Git/GitHub", "CI/CD", "Azure", "GCP"]
         }
     },
     { 
@@ -46,7 +47,7 @@ export const developers = [
         resume: {
             education: ["BS Computer Science - SCSU"],
             experience: ["Intern at..."],
-            skills: ["Node.js", "MongoDB", "Express"]
+            skills: ["Node.js", "MongoDB", "Express", "Python", "JavaScript", "Java", "SQL", "HTML", "CSS", "MongoDB", "Docker", "Linux", "Git/GitHub", "CI/CD", "GCP", "Kubernetes", "Multipass", "Hadoop", "Ray"]
         }
     },
     { 
