@@ -35,9 +35,7 @@ router.get("/personal-taskboard", async (req, res) => {
     try {
         // Assuming user is authenticated and user ID is available in req.user.id
         const userId = req.user.id;
-
         const tasks = await Task.find({ assignedTo: userId, householdId: null });
-
         res.render("personal-taskboard", {
             title: "Personal Taskboard",
             currentPage: "personal-taskboard",

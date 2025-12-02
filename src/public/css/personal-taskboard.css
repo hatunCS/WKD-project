@@ -13,8 +13,8 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: #060407;
-    color: #9BB2B9;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     line-height: 1.6;
 }
 
@@ -35,14 +35,14 @@ body {
     align-items: center;
     margin-bottom: 30px;
     padding: 20px;
-    background: #221932;
+    background: var(--bg-secondary);
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .board-header h1 {
     font-size: 28px;
-    color: #9BB2B9;
+    color: var(--text-primary);
     font-weight: 600;
 }
 
@@ -68,24 +68,34 @@ body {
 }
 
 .btn-primary {
-    background-color: #541533;
-    color: #9BB2B9;
+    background-color: var(--accent-burgundy);
+    color: var(--text-primary);
 }
 
 .btn-primary:hover {
-    background-color: #722548;
+    background-color: var(--accent-burgundy-light);
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(114, 37, 72, 0.4);
 }
 
+.btn-primary:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
 .btn-secondary {
-    background-color: #775E88;
-    color: #9BB2B9;
+    background-color: var(--accent-purple);
+    color: var(--text-primary);
 }
 
 .btn-secondary:hover {
-    background-color: #988BB9;
+    background-color: var(--accent-purple-light);
     transform: translateY(-1px);
+}
+
+.btn-secondary:focus {
+    outline: 3px solid var(--accent-burgundy-light);
+    outline-offset: 2px;
 }
 
 /* ============================================
@@ -100,7 +110,7 @@ body {
 }
 
 .board-column {
-    background: #221932;
+    background: var(--bg-secondary);
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     display: flex;
@@ -123,8 +133,8 @@ body {
 
 .column-header {
     padding: 16px;
-    background: linear-gradient(135deg, #541533 0%, #722548 100%);
-    color: #9BB2B9;
+    background: linear-gradient(135deg, var(--accent-burgundy) 0%, var(--accent-burgundy-light) 100%);
+    color: var(--text-primary);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -147,19 +157,19 @@ body {
 }
 
 .board-column[data-status="1"] .column-header {
-    background: linear-gradient(135deg, #541533 0%, #722548 100%);
+    background: linear-gradient(135deg, var(--accent-burgundy) 0%, var(--accent-burgundy-light) 100%);
 }
 
 .board-column[data-status="2"] .column-header {
-    background: linear-gradient(135deg, #722548 0%, #541533 100%);
+    background: linear-gradient(135deg, var(--accent-burgundy-light) 0%, var(--accent-burgundy) 100%);
 }
 
 .board-column[data-status="3"] .column-header {
-    background: linear-gradient(135deg, #775E88 0%, #988BB9 100%);
+    background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-purple-light) 100%);
 }
 
 .board-column[data-status="4"] .column-header {
-    background: linear-gradient(135deg, #988BB9 0%, #775E88 100%);
+    background: linear-gradient(135deg, var(--accent-purple-light) 0%, var(--accent-purple) 100%);
 }
 
 .column-header h2 {
@@ -175,7 +185,7 @@ body {
     border-radius: 12px;
     font-size: 12px;
     font-weight: 600;
-    color: #9BB2B9;
+    color: var(--text-primary);
 }
 
 .column-content {
@@ -211,7 +221,7 @@ body {
 }
 
 .modal-content {
-    background-color: #221932;
+    background-color: var(--bg-tertiary);
     margin: 3% auto;
     padding: 0;
     border-radius: 12px;
@@ -239,9 +249,9 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 24px;
-    border-bottom: 1px solid #541533;
-    background: linear-gradient(135deg, #541533 0%, #722548 100%);
-    color: #9BB2B9;
+    border-bottom: 1px solid var(--accent-burgundy);
+    background: linear-gradient(135deg, var(--accent-burgundy) 0%, var(--accent-burgundy-light) 100%);
+    color: var(--text-primary);
     border-radius: 12px 12px 0 0;
 }
 
@@ -253,7 +263,7 @@ body {
 .close-modal {
     font-size: 32px;
     font-weight: 300;
-    color: #9BB2B9;
+    color: var(--text-primary);
     cursor: pointer;
     transition: transform 0.2s ease;
     line-height: 1;
@@ -261,6 +271,12 @@ body {
 
 .close-modal:hover {
     transform: scale(1.2);
+}
+
+.close-modal:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
 }
 
 /* ============================================
@@ -278,36 +294,36 @@ body {
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
-    color: #9BB2B9;
+    color: var(--text-primary);
     font-size: 14px;
 }
 
 .form-group label.required::after {
     content: " *";
-    color: #722548;
+    color: var(--accent-burgundy-light);
 }
 
 .optional {
     font-weight: normal;
-    color: #775E88;
+    color: var(--text-secondary);
     font-size: 12px;
 }
 
 .form-control {
     width: 100%;
     padding: 12px;
-    border: 2px solid #541533;
+    border: 2px solid var(--accent-burgundy);
     border-radius: 6px;
     font-size: 14px;
     transition: all 0.3s ease;
     font-family: inherit;
-    background-color: #221932;
-    color: #9BB2B9;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
 }
 
 .form-control:focus {
     outline: none;
-    border-color: #722548;
+    border-color: var(--accent-burgundy-light);
     box-shadow: 0 0 0 3px rgba(114, 37, 72, 0.2);
 }
 
@@ -318,7 +334,7 @@ textarea.form-control {
 
 select.form-control {
     cursor: pointer;
-    background-color: #221932;
+    background-color: var(--bg-secondary);
 }
 
 /* ============================================
@@ -342,9 +358,9 @@ select.form-control {
 .btn-remove-subtask {
     width: 32px;
     height: 38px;
-    border: 2px solid #722548;
-    background-color: #221932;
-    color: #722548;
+    border: 2px solid var(--accent-burgundy-light);
+    background-color: var(--bg-secondary);
+    color: var(--accent-purple-light);
     border-radius: 6px;
     cursor: pointer;
     font-size: 20px;
@@ -357,21 +373,31 @@ select.form-control {
 }
 
 .btn-remove-subtask:hover {
-    background-color: #722548;
-    color: #9BB2B9;
+    background-color: var(--accent-burgundy-light);
+    color: var(--text-primary);
+}
+
+.btn-remove-subtask:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
 }
 
 .btn-subtask {
-    background-color: #221932;
-    color: #9BB2B9;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
     padding: 10px 16px;
-    border: 2px dashed #541533;
+    border: 2px dashed var(--accent-burgundy-light);
     width: 100%;
 }
 
 .btn-subtask:hover {
-    background-color: #541533;
-    border-color: #722548;
+    background-color: var(--accent-burgundy);
+    border-color: var(--accent-burgundy-light);
+}
+
+.btn-subtask:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
 }
 
 /* ============================================
@@ -383,73 +409,238 @@ select.form-control {
     justify-content: flex-end;
     margin-top: 24px;
     padding-top: 20px;
-    border-top: 1px solid #541533;
+    border-top: 1px solid var(--accent-burgundy);
 }
 
 .btn-cancel {
-    background-color: #221932;
-    color: #9BB2B9;
-    border: 1px solid #541533;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--accent-burgundy-light);
 }
 
 .btn-cancel:hover {
-    background-color: #541533;
+    background-color: var(--accent-burgundy);
+}
+
+.btn-cancel:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
 }
 
 .btn-submit {
-    background-color: #775E88;
-    color: #9BB2B9;
+    background-color: var(--accent-purple);
+    color: var(--text-primary);
 }
 
 .btn-submit:hover {
-    background-color: #988BB9;
+    background-color: var(--accent-purple-light);
     transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(152, 139, 185, 0.3);
+    box-shadow: 0 4px 8px rgba(181, 168, 203, 0.3);
+}
+
+.btn-submit:focus {
+    outline: 3px solid var(--accent-burgundy-light);
+    outline-offset: 2px;
 }
 
 /* ============================================
    RESPONSIVE DESIGN
    ============================================ */
 
+/* ============================================
+   TABLET RESPONSIVENESS (768px - 1400px)
+   ============================================ */
 @media (max-width: 1400px) {
-    .kanban-board {
-        grid-template-columns: repeat(4,1fr);
+    .board-column {
+        flex: 1 1 280px;
+        min-width: 240px;
     }
 }
 
 @media (max-width: 1000px) {
-    .kanban-board {
-        grid-template-columns: repeat(3, 1fr);
+    .board-column {
+        flex: 1 1 260px;
+        min-width: 220px;
+    }
+
+    .board-header h1 {
+        font-size: 24px;
     }
 }
 
+/* ============================================
+   MOBILE RESPONSIVENESS (< 768px)
+   ============================================ */
 @media (max-width: 768px) {
+    /* Container adjustments for mobile */
+    .board-container {
+        width: 100vw;
+        padding: 12px;
+        margin: 0 -20px; /* Offset parent padding */
+    }
+
+    /* Board header - stack vertically */
     .board-header {
         flex-direction: column;
         gap: 16px;
         text-align: center;
+        padding: 16px;
     }
 
+    .board-header h1 {
+        font-size: 22px;
+    }
+
+    /* Toolbar - full width buttons */
     .toolbar {
         width: 100%;
         justify-content: center;
+        flex-wrap: wrap;
     }
 
+    .toolbar .btn {
+        flex: 1 1 auto;
+        min-width: 140px;
+    }
+
+    /* Kanban board - horizontal scroll on mobile */
     .kanban-board {
-        grid-template-columns: 1fr;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        scroll-snap-type: x proximity;
+        padding-bottom: 16px;
     }
 
+    /* Each column is narrower to show adjacent columns (peek effect) */
+    .board-column {
+        flex: 0 0 75vw;
+        min-width: 75vw;
+        max-width: 75vw;
+        scroll-snap-align: start;
+        margin-right: 16px;
+    }
+
+    .board-column:last-child {
+        margin-right: 16px; /* Keep margin to show there's more scrolling */
+        padding-right: 16px;
+    }
+
+    /* Increase touch targets for mobile */
+    .btn {
+        min-height: 44px; /* Apple's recommended minimum touch target */
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 12px 24px;
+    }
+
+    /* Task cards - better spacing for touch */
+    .task-card {
+        margin-bottom: 16px;
+    }
+
+    .task-actions {
+        min-width: 48px; /* Larger touch target */
+    }
+
+    .btn-edit-task,
+    .btn-delete-task {
+        padding: 10px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    /* Modal improvements for mobile */
     .modal-content {
         width: 95%;
-        margin: 5% auto;
+        max-width: 95%;
+        margin: 2% auto;
+        max-height: 96vh;
     }
 
+    .modal-header {
+        padding: 16px;
+    }
+
+    .modal-header h2 {
+        font-size: 20px;
+    }
+
+    .task-form {
+        padding: 16px;
+    }
+
+    /* Form controls - larger for easier mobile input */
+    .form-control {
+        padding: 14px;
+        font-size: 16px; /* Prevents iOS zoom on focus */
+    }
+
+    select.form-control {
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    /* Form actions - stack vertically on mobile */
     .form-actions {
         flex-direction: column;
+        gap: 12px;
     }
 
     .form-actions .btn {
         width: 100%;
+    }
+
+    /* Column header - adjust for mobile */
+    .column-header {
+        padding: 12px;
+    }
+
+    .column-header h2 {
+        font-size: 14px;
+    }
+
+    .task-count {
+        font-size: 11px;
+        padding: 3px 8px;
+    }
+}
+
+/* ============================================
+   SMALL MOBILE PHONES (< 480px)
+   ============================================ */
+@media (max-width: 480px) {
+    .board-header h1 {
+        font-size: 20px;
+    }
+
+    /* Smaller columns on tiny phones for better peek effect */
+    .board-column {
+        flex: 0 0 70vw;
+        min-width: 70vw;
+        max-width: 70vw;
+    }
+
+    .toolbar .btn {
+        min-width: 120px;
+        font-size: 14px;
+    }
+
+    .modal-header h2 {
+        font-size: 18px;
+    }
+
+    .task-title {
+        font-size: 15px;
+    }
+
+    .task-description {
+        font-size: 13px;
     }
 }
 
@@ -468,7 +659,7 @@ select.form-control {
    TASK CARD STYLES
    ============================================ */
 .task-card {
-    background: #221932;
+    background: var(--bg-tertiary);
     border-radius: 8px;
     padding: 0;
     margin-bottom: 12px;
@@ -502,19 +693,37 @@ select.form-control {
 }
 
 .priority-bar.priority-0 {
-    background-color: #775E88; /* Undefined - purple */
+    /* Undefined - solid purple */
+    background-color: var(--accent-purple);
 }
 
 .priority-bar.priority-1 {
-    background-color: #988BB9; /* Low - light purple */
+    /* Low - dotted pattern (light purple) */
+    background-color: var(--accent-purple-light);
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(34, 25, 50, 0.5) 3px,
+        rgba(34, 25, 50, 0.5) 6px
+    );
 }
 
 .priority-bar.priority-2 {
-    background-color: #722548; /* Medium - burgundy */
+    /* Medium - diagonal stripes (burgundy) */
+    background-color: var(--accent-burgundy-light);
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(34, 25, 50, 0.6) 2px,
+        rgba(34, 25, 50, 0.6) 4px
+    );
 }
 
 .priority-bar.priority-3 {
-    background-color: #541533; /* High - deep burgundy */
+    /* High - solid deep burgundy */
+    background-color: var(--accent-burgundy);
 }
 
 /* Card Content */
@@ -528,7 +737,7 @@ select.form-control {
 .task-title {
     font-size: 16px;
     font-weight: 600;
-    color: #9BB2B9;
+    color: var(--text-primary);
     margin: 0 0 8px 0;
     line-height: 1.4;
     word-wrap: break-word;
@@ -537,7 +746,7 @@ select.form-control {
 
 .task-description {
     font-size: 13px;
-    color: #775E88;
+    color: var(--text-secondary);
     margin: 0 0 10px 0;
     line-height: 1.5;
     display: -webkit-box;
@@ -562,28 +771,28 @@ select.form-control {
 }
 
 .meta-label {
-    color: #775E88;
+    color: var(--text-secondary);
     font-weight: 500;
 }
 
 .meta-value {
-    color: #9BB2B9;
+    color: var(--text-primary);
     font-weight: 400;
 }
 
 .unassigned {
-    color: #775E88;
+    color: var(--text-secondary);
     font-style: italic;
 }
 
 /* Due Date Styling */
 .due-date .overdue {
-    color: #722548;
+    color: var(--accent-burgundy-light);
     font-weight: 600;
 }
 
 .due-date .due-soon {
-    color: #988BB9;
+    color: var(--accent-purple-light);
     font-weight: 600;
 }
 
@@ -598,23 +807,23 @@ select.form-control {
 }
 
 .priority-label.priority-0 {
-    background-color: rgba(119, 94, 136, 0.2);
-    color: #775E88;
+    background-color: rgba(155, 138, 174, 0.2);
+    color: var(--accent-purple);
 }
 
 .priority-label.priority-1 {
-    background-color: rgba(152, 139, 185, 0.2);
-    color: #988BB9;
+    background-color: rgba(181, 168, 203, 0.2);
+    color: var(--accent-purple-light);
 }
 
 .priority-label.priority-2 {
     background-color: rgba(114, 37, 72, 0.2);
-    color: #722548;
+    color: var(--accent-burgundy-light);
 }
 
 .priority-label.priority-3 {
     background-color: rgba(84, 21, 51, 0.2);
-    color: #541533;
+    color: var(--accent-burgundy);
 }
 
 /* Appliance Badge */
@@ -624,10 +833,10 @@ select.form-control {
     gap: 4px;
     margin-top: 8px;
     padding: 4px 8px;
-    background-color: #541533;
+    background-color: var(--accent-burgundy);
     border-radius: 4px;
     font-size: 11px;
-    color: #9BB2B9;
+    color: var(--text-primary);
 }
 
 .appliance-icon {
@@ -636,13 +845,13 @@ select.form-control {
 
 /* Drag and Drop Styles */
 .column-content.drag-over {
-    background-color: rgba(119, 94, 136, 0.2);
-    border: 2px dashed #775E88;
+    background-color: rgba(155, 138, 174, 0.2);
+    border: 2px dashed var(--accent-purple);
 }
 
 .task-card.drag-placeholder {
     opacity: 0.3;
-    background: #541533;
+    background: var(--accent-burgundy);
 }
 
 /* ============================================
@@ -672,18 +881,18 @@ select.form-control {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #9BB2B9;
+    color: var(--text-primary);
 }
 
 .btn-edit-task:hover {
     background-color: rgba(119, 94, 136, 0.3);
-    color: #988BB9;
+    color: var(--text-secondary);
     transform: scale(1.1);
 }
 
 .btn-delete-task:hover {
     background-color: rgba(84, 21, 51, 0.4);
-    color: #ff6b6b;
+    color: var(--color-error);
     transform: scale(1.1);
 }
 
@@ -701,7 +910,7 @@ select.form-control {
 
 .modal-header-warning {
     background-color: rgba(84, 21, 51, 0.2);
-    border-bottom: 2px solid #541533;
+    border-bottom: 2px solid var(--accent-burgundy);
 }
 
 .modal-body {
@@ -711,7 +920,7 @@ select.form-control {
 
 .warning-icon {
     margin-bottom: 20px;
-    color: #ff6b6b;
+    color: var(--color-error);
 }
 
 .warning-icon svg {
@@ -721,14 +930,14 @@ select.form-control {
 .delete-message {
     font-size: 18px;
     font-weight: 500;
-    color: #9BB2B9;
+    color: var(--text-primary);
     margin-bottom: 15px;
 }
 
 .delete-task-title {
     font-size: 16px;
     font-weight: 600;
-    color: #988BB9;
+    color: var(--text-secondary);
     padding: 12px;
     background: rgba(119, 94, 136, 0.2);
     border-radius: 6px;
@@ -737,7 +946,7 @@ select.form-control {
 
 .delete-warning {
     font-size: 14px;
-    color: #775E88;
+    color: var(--text-tertiary);
     font-style: italic;
 }
 
@@ -750,8 +959,8 @@ select.form-control {
 }
 
 .btn-danger {
-    background-color: #722548;
-    color: #9BB2B9;
+    background-color: var(--accent-burgundy-light);
+    color: var(--text-primary);
     padding: 10px 20px;
     border: none;
     border-radius: 6px;
@@ -762,16 +971,16 @@ select.form-control {
 }
 
 .btn-danger:hover {
-    background-color: #541533;
+    background-color: var(--accent-burgundy);
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(84, 21, 51, 0.5);
 }
 
 .btn-cancel {
-    background-color: #221932;
-    color: #9BB2B9;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
     padding: 10px 20px;
-    border: 1px solid #775E88;
+    border: 1px solid var(--text-tertiary);
     border-radius: 6px;
     font-size: 14px;
     font-weight: 500;
@@ -780,6 +989,6 @@ select.form-control {
 }
 
 .btn-cancel:hover {
-    background-color: #775E88;
-    border-color: #988BB9;
+    background-color: var(--text-tertiary);
+    border-color: var(--text-secondary);
 }

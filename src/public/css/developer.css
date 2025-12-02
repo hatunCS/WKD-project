@@ -16,12 +16,12 @@
     font-weight: bold;
     margin-bottom: 20px;
     text-align: left;
-    color: #9BB2B9;
+    color: var(--text-primary);
 }
 
 .dev-grid-card {
-    background: #221932;
-    border: 1px solid #541533;
+    background: var(--bg-secondary);
+    border: 1px solid var(--accent-burgundy);
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 25px;
@@ -32,7 +32,7 @@
     margin-top: 0;
     margin-bottom: 15px;
     font-size: 1.5em;
-    color: #9BB2B9;
+    color: var(--text-primary);
 }
 
 .dev-grid {
@@ -42,8 +42,8 @@
 }
 
 .dev-card {
-    background-color: #221932;
-    border: 1px solid #541533;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--accent-burgundy);
     border-radius: 8px;
     padding: 15px;
     cursor: pointer;
@@ -55,7 +55,7 @@
 
 .dev-card:hover {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-    border-color: #722548;
+    border-color: var(--accent-burgundy-light);
     transform: translateY(-2px);
 }
 
@@ -63,19 +63,19 @@
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    background-color: #541533;
+    background-color: var(--accent-burgundy);
     margin-bottom: 10px;
-    border: 2px solid #722548;
+    border: 2px solid var(--accent-burgundy-light);
 }
 
 .dev-card-name {
     font-weight: bold;
     margin: 5px 0 3px;
-    color: #9BB2B9;
+    color: var(--text-primary);
 }
 
 .dev-card-role {
-    color: #775E88;
+    color: var(--text-tertiary);
     margin: 0;
     font-size: 0.95em;
 }
@@ -93,8 +93,8 @@
     flex: 2;
     display: flex;
     gap: 20px;
-    background: #221932;
-    border: 1px solid #541533;
+    background: var(--bg-secondary);
+    border: 1px solid var(--accent-burgundy);
     border-radius: 8px;
     padding: 15px;
     min-width: 420px;
@@ -105,34 +105,34 @@
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    border: 2px solid #722548;
+    border: 2px solid var(--accent-burgundy-light);
 }
 
 .dev-info h3 {
     margin: 0;
     font-size: 1.3em;
-    color: #9BB2B9;
+    color: var(--text-primary);
 }
 
 .dev-info {
-    color: #9BB2B9;
+    color: var(--text-primary);
 }
 
 .dev-skill label {
     font-weight: bold;
-    color: #988BB9;
+    color: var(--text-secondary);
 }
 
 .dev-bio {
     margin-top: 10px;
-    color: #775E88;
+    color: var(--text-tertiary);
     line-height: 1.6;
 }
 
 .dev-contact {
     flex: 1;
-    background: #221932;
-    border: 1px solid #541533;
+    background: var(--bg-secondary);
+    border: 1px solid var(--accent-burgundy);
     border-radius: 8px;
     padding: 15px;
     min-width: 320px;
@@ -142,7 +142,7 @@
 .dev-contact h3 {
     margin-top: 0;
     font-size: 1.2em;
-    color: #9BB2B9;
+    color: var(--text-primary);
 }
 
 .contact-details {
@@ -153,14 +153,14 @@
 }
 
 .contact-details li {
-    color: #9BB2B9;
+    color: var(--text-primary);
     margin-bottom: 8px;
 }
 
 .contact-details li strong {
     width: 70px;
     display: inline-block;
-    color: #988BB9;
+    color: var(--text-secondary);
 }
 
 .contact-form {
@@ -172,24 +172,24 @@
 .contact-form input,
 .contact-form textarea {
     padding: 8px;
-    border: 2px solid #541533;
+    border: 2px solid var(--accent-burgundy);
     border-radius: 6px;
     font-size: 0.95em;
-    background-color: #221932;
-    color: #9BB2B9;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
     transition: all 0.3s ease;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
     outline: none;
-    border-color: #722548;
+    border-color: var(--accent-burgundy-light);
     box-shadow: 0 0 0 3px rgba(114, 37, 72, 0.2);
 }
 
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
-    color: #775E88;
+    color: var(--text-tertiary);
 }
 
 .contact-form textarea {
@@ -198,8 +198,8 @@
 }
 
 .contact-form button {
-    background-color: #775E88;
-    color: #9BB2B9;
+    background-color: var(--text-tertiary);
+    color: var(--text-primary);
     border: none;
     padding: 10px;
     border-radius: 5px;
@@ -209,7 +209,7 @@
 }
 
 .contact-form button:hover {
-    background-color: #988BB9;
+    background-color: var(--text-secondary);
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(152, 139, 185, 0.3);
 }
