@@ -76,9 +76,20 @@ router.get("/household-taskboard", async (req, res) => {
             });
         }
         
-        const tasks = await Task.find({ householdId: household._id });
+        let tasks = await Task.find({ householdId: household._id }).lean();
         const householdMembers = await User.find({ '_id': { $in: household.userIds } });
         const householdName = household.householdName;
+
+        // Manually populate the assignedTo field for each task
+        tasks = tasks.map(task => {
+            if (task.assignedTo) {
+                const assignee = householdMembers.find(member => member._id.toString() === task.assignedTo.toString());
+                if (assignee) {
+                    task.assignedTo = assignee;
+                }
+            }
+            return task;
+        });
 
         res.render("household-taskboard", {
             title: "Household Taskboard",
