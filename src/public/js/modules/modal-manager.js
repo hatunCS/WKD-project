@@ -11,7 +11,7 @@
  * @returns {Object} - Object with modal control functions
  */
 export function initializeModal(config) {
-    const { modalId, openBtnId, formId, cancelBtnId, onSubmit } = config;
+    const { modalId, openBtnId, formId, cancelBtnId, onSubmit, addSubtaskBtnId, subtasksListId, addApplianceBtnId, appliancesListId } = config;
 
     // Modal elements
     const modal = document.getElementById(modalId);
@@ -21,9 +21,14 @@ export function initializeModal(config) {
     const form = document.getElementById(formId);
 
     // Subtask elements
-    const addSubtaskBtn = document.getElementById('addSubtaskBtn');
-    const subtasksList = document.getElementById('subtasksList');
+    const addSubtaskBtn = addSubtaskBtnId ? document.getElementById(addSubtaskBtnId) : null;
+    const subtasksList = subtasksListId ? document.getElementById(subtasksListId) : null;
     let subtaskCounter = 0;
+
+    // Appliance elements
+    const addApplianceBtn = addApplianceBtnId ? document.getElementById(addApplianceBtnId) : null;
+    const appliancesList = appliancesListId ? document.getElementById(appliancesListId) : null;
+    let applianceCounter = 0;
 
     // Open modal
     function openModal() {
@@ -36,8 +41,14 @@ export function initializeModal(config) {
         modal.style.display = 'none';
         document.body.style.overflow = 'auto';
         form.reset();
-        subtasksList.innerHTML = '';
-        subtaskCounter = 0;
+        if (subtasksList) {
+            subtasksList.innerHTML = '';
+            subtaskCounter = 0;
+        }
+        if (appliancesList) {
+            appliancesList.innerHTML = '';
+            applianceCounter = 0;
+        }
     }
 
     // Add subtask
@@ -79,7 +90,8 @@ export function initializeModal(config) {
 
     // Get subtasks from form
     function getSubtasks() {
-        const subtaskItems = document.querySelectorAll('#subtasksList .subtask-item');
+        if (!subtasksList) return [];
+        const subtaskItems = subtasksList.querySelectorAll('.subtask-item');
         const subtasks = [];
         subtaskItems.forEach(item => {
             const subtaskTitle = item.querySelector('.subtask-title');
@@ -92,6 +104,61 @@ export function initializeModal(config) {
             }
         });
         return subtasks;
+    }
+
+    // Add appliance
+    function addAppliance() {
+        applianceCounter++;
+        const applianceId = `appliance-${applianceCounter}`;
+
+        const applianceItem = document.createElement('div');
+        applianceItem.className = 'appliance-item';
+        applianceItem.setAttribute('data-appliance-id', applianceId);
+
+        applianceItem.innerHTML = `
+            <input
+                type="text"
+                name="appliance-name-${applianceId}"
+                class="form-control appliance-name"
+                placeholder="Enter appliance name"
+            >
+            <textarea
+                name="appliance-notes-${applianceId}"
+                class="form-control appliance-notes"
+                placeholder="Enter appliance notes"
+                rows="2"
+            ></textarea>
+            <button type="button" class="btn-remove-appliance" data-appliance-id="${applianceId}">
+                ×
+            </button>
+        `;
+
+        appliancesList.appendChild(applianceItem);
+        applianceItem.querySelector('.appliance-name').focus();
+
+        // Add remove button listener
+        const removeBtn = applianceItem.querySelector('.btn-remove-appliance');
+        removeBtn.addEventListener('click', function() {
+            applianceItem.remove();
+        });
+    }
+
+    // Get appliances from form
+    function getAppliances() {
+        if (!appliancesList) return [];
+        const applianceItems = appliancesList.querySelectorAll('.appliance-item');
+        const appliances = [];
+        applianceItems.forEach(item => {
+            const applianceName = item.querySelector('.appliance-name');
+            const applianceNotes = item.querySelector('.appliance-notes');
+            if (applianceName && applianceName.value.trim() !== '') {
+                appliances.push({
+                    name: applianceName.value.trim(),
+                    notes: applianceNotes ? applianceNotes.value.trim() : ''
+                });
+            }
+        });
+        return appliances;
     }
 
     // Event listeners
@@ -109,18 +176,26 @@ export function initializeModal(config) {
         addSubtaskBtn.addEventListener('click', addSubtask);
     }
 
+    if (addApplianceBtn) {
+        addApplianceBtn.addEventListener('click', addAppliance);
+    }
+
     // Form submission
     form.addEventListener('submit', async function(event) {
         event.preventDefault();
 
-        // Get subtasks
         const subtasks = getSubtasks();
         if (subtasks.length > 0) {
             console.log('Subtasks:', subtasks);
         }
 
+        const appliances = getAppliances();
+        if (appliances.length > 0) {
+            console.log('Appliances:', appliances);
+        }
+
         // Call the provided callback
-        await onSubmit(form, subtasks);
+        await onSubmit(form, subtasks, appliances);
 
         closeModal();
     });
@@ -137,7 +212,9 @@ export function initializeModal(config) {
         open: openModal,
         close: closeModal,
         addSubtask,
-        getSubtasks
+        getSubtasks,
+        addAppliance,
+        getAppliances
     };
 }
 

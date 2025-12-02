@@ -25,7 +25,9 @@ document.addEventListener("DOMContentLoaded", function () {
         openBtnId: "addTaskBtn",
         formId: "addTaskForm",
         cancelBtnId: "cancelTaskBtn",
-        onSubmit: async (form, subtasks) => {
+        addSubtaskBtnId: "addSubtaskBtn", // Added
+        subtasksListId: "subtasksList",   // Added
+        onSubmit: async (form, subtasks, appliances) => { // Modified: Added 'appliances' parameter
             // Step 1: Create the Parent Task
             const parentTaskData = {
                 title: document.getElementById("taskTitle").value,

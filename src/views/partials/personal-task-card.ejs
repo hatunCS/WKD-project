@@ -38,11 +38,11 @@ Required params:
             <div class="meta-item">
                 <span class="meta-label">Assigned to:</span>
                 <span class="meta-value">
-                    <% if (task.assignedTo) { %> <% // Find the assigned user's
-                    name const assignedUser = locals.householdMembers?.find(m =>
-                    m.userId === task.assignedTo); const assignedName =
-                    assignedUser ? assignedUser.firstName || assignedUser.name :
-                    'Unknown'; %> <%= assignedName %> <% } else { %>
+                    <% if (task.assignedTo) { %> <% // Find the assigned user's %>
+                <% var assignedMember = householdMembers.find(member => member._id.toString() === task.assignedTo.toString()); %>
+                <% var assignedName = assignedMember ? assignedMember.firstName || assignedMember.name : 'Unknown'; %>
+                    <%= assignedName %>
+                    <% } else { %>
                     <span class="unassigned">Unassigned</span>
                     <% } %>
                 </span>
