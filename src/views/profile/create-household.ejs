@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="/css/user-profile.css">
+
+<div class="profile-container">
+    <%- include('../partials/profile-tabs', { activeTab: 'create-household' }) %>
+
+    <div class="profile-content">
+        <h1>Create New Household</h1>
+
+        <% if (message) { %>
+            <div class="message <%= messageType %>"><%= message %></div>
+        <% } %>
+
+        <form action="/profile/create-household" method="POST" class="create-household-form">
+            <div class="form-group">
+                <label for="householdName">Household Name</label>
+                <input type="text" id="householdName" name="householdName" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Household</button>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

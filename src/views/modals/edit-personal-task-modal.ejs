@@ -35,6 +35,19 @@
                 ></textarea>
             </div>
 
+            <!-- Assigned To -->
+            <div class="form-group">
+                <label for="editAssignedTo">Assigned To</label>
+                <select id="editAssignedTo" name="assignedTo" class="form-control">
+                    <option value="">Unassigned</option>
+                    <% if (householdMembers && householdMembers.length > 0) { %>
+                        <% householdMembers.forEach(function(member) { %>
+                            <option value="<%= member._id %>" <%= (typeof task !== 'undefined' && task.assignedTo && task.assignedTo.toString() === member._id.toString()) ? 'selected' : '' %>><%= member.name %></option>
+                        <% }); %>
+                    <% } %>
+                </select>
+            </div>
+
             <!-- Task Priority -->
             <div class="form-group">
                 <label for="editTaskPriority">Task Priority</label>

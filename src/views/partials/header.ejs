@@ -56,7 +56,7 @@
         </script>
     </head>
 
-    <body data-user-id="<%= user?.id || 'guest' %>">
+    <body data-user-id="<%= user?.id || 'guest' %>" <% if (typeof householdId !== 'undefined' && householdId) { %>data-household-id="<%= householdId %>"<% } %>>
         <% const isActive=(path)=> currentPage === path ? 'active' : '' ; %>
 
         <nav>

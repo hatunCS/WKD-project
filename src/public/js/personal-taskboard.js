@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
         modalId: 'addTaskModal',
         openBtnId: 'addTaskBtn',
         formId: 'addTaskForm',
+        cancelBtnId: 'cancelTaskBtn',
         onSubmit: async (form, subtasks) => {
             // Get form data
             const formData = {
