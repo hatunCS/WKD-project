@@ -1,47 +1,64 @@
 <!-- Add Household Task Modal -->
-<div id="addHouseholdTaskModal" class="modal">
+<div
+    id="addHouseholdTaskModal"
+    class="modal">
     <div class="modal-content">
         <div class="modal-header">
             <h2>Add A New Household Task</h2>
             <span class="close-modal">&times;</span>
         </div>
-        
-        <form id="addHouseholdTaskForm" class="task-form">
+
+        <form
+            id="addHouseholdTaskForm"
+            class="task-form">
             <!-- Task Title -->
             <div class="form-group">
-                <label for="taskTitle" class="required">Task Title</label>
-                <input 
-                    type="text" 
-                    id="householdTaskTitle" 
-                    name="taskTitle" 
-                    class="form-control" 
-                    placeholder="Enter task title"
-                    required
+                <label
+                    for="taskTitle"
+                    class="required"
+                    >Task Title</label
                 >
+                <input
+                    type="text"
+                    id="householdTaskTitle"
+                    name="taskTitle"
+                    class="form-control"
+                    placeholder="Enter task title"
+                    required />
             </div>
 
             <!-- Task Description -->
             <div class="form-group">
-                <label for="taskDescription">Task Description <span class="optional">(optional)</span></label>
-                <textarea 
-                    id="householdTaskDescription" 
-                    name="taskDescription" 
-                    class="form-control" 
+                <label for="taskDescription"
+                    >Task Description
+                    <span class="optional">(optional)</span></label
+                >
+                <textarea
+                    id="householdTaskDescription"
+                    name="taskDescription"
+                    class="form-control"
                     rows="4"
-                    placeholder="Enter task description"
-                ></textarea>
+                    placeholder="Enter task description"></textarea>
             </div>
 
             <!-- Assigned To -->
             <div class="form-group">
                 <label for="assignedTo">Assigned To</label>
-                <select id="householdAssignedTo" name="assignedTo" class="form-control">
-                    <option value="" selected>Unassigned</option>
+                <select
+                    id="householdAssignedTo"
+                    name="assignedTo"
+                    class="form-control">
+                    <option
+                        value=""
+                        selected>
+                        Unassigned
+                    </option>
                     <% if (householdMembers && householdMembers.length > 0) { %>
-                        <% householdMembers.forEach(function(member) { %>
-                            <option value="<%= member._id %>"><%= member.name %></option>
-                        <% }); %>
-                    <% } %>
+                    <% householdMembers.forEach(function(member) { %>
+                    <option value="<%= member._id %>">
+                        <%= member.name %>
+                    </option>
+                    <% }); %> <% } %>
                 </select>
             </div>
 
@@ -57,8 +74,15 @@
             <!-- Task Priority -->
             <div class="form-group">
                 <label for="taskPriority">Task Priority</label>
-                <select id="householdTaskPriority" name="taskPriority" class="form-control">
-                    <option value="0" selected>Undefined</option>
+                <select
+                    id="householdTaskPriority"
+                    name="taskPriority"
+                    class="form-control">
+                    <option
+                        value="0"
+                        selected>
+                        Undefined
+                    </option>
                     <option value="1">Low</option>
                     <option value="2">Medium</option>
                     <option value="3">High</option>
@@ -68,27 +92,42 @@
             <!-- Due Date -->
             <div class="form-group">
                 <label for="dueDate">Due By</label>
-                <input 
-                    type="date" 
-                    id="householdDueDate" 
-                    name="dueDate" 
-                    class="form-control"
-                >
+                <input
+                    type="date"
+                    id="householdDueDate"
+                    name="dueDate"
+                    class="form-control" />
             </div>
 
             <!-- Subtasks Section -->
             <div class="form-group">
-                <label>Subtasks</label>
-                <div id="householdSubtasksList" class="subtasks-container">
+                <label>Appliances</label>
+                <div
+                    id="householdAppliancesList"
+                    class="subtasks-container">
                     <!-- Subtasks will be added here dynamically -->
                 </div>
-                <button type="button" id="householdAddSubtaskBtn" class="btn btn-subtask">+ Add Subtask</button>
+                <button
+                    type="button"
+                    id="householdAddApplianceBtn"
+                    class="btn btn-subtask">
+                    + Add Appliance
+                </button>
             </div>
 
             <!-- Form Actions -->
             <div class="form-actions">
-                <button type="button" class="btn btn-cancel" id="cancelHouseholdTaskBtn">Cancel</button>
-                <button type="submit" class="btn btn-submit">Create Task</button>
+                <button
+                    type="button"
+                    class="btn btn-cancel"
+                    id="cancelHouseholdTaskBtn">
+                    Cancel
+                </button>
+                <button
+                    type="submit"
+                    class="btn btn-submit">
+                    Create Task
+                </button>
             </div>
         </form>
     </div>

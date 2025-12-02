@@ -159,6 +159,7 @@ router.get("/developer", (req, res) => {
         title: "Developer Page",
         currentPage: "developer",
         message: "Meet the creators of this project",
+        formData: {}
     });
 });
 

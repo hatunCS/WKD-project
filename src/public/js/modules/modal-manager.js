@@ -27,6 +27,11 @@ export function initializeModal(config) {
     const subtasksList = document.getElementById(subtasksListId);
     let subtaskCounter = 0;
 
+    // Appliance elements
+    const addApplianceBtn = addApplianceBtnId ? document.getElementById(addApplianceBtnId) : null;
+    const appliancesList = appliancesListId ? document.getElementById(appliancesListId) : null;
+    let applianceCounter = 0;
+
     // Open modal
     function openModal() {
         modal.style.display = 'block';
@@ -59,11 +64,16 @@ export function initializeModal(config) {
         subtaskItem.innerHTML = `
             <input
                 type="text"
-                id="${subtaskId}"
-                name="subtasks[]"
-                class="form-control subtask-input"
+                name="subtask-title-${subtaskId}"
+                class="form-control subtask-title"
                 placeholder="Enter subtask title"
             >
+            <textarea
+                name="subtask-desc-${subtaskId}"
+                class="form-control subtask-description"
+                placeholder="Enter subtask description"
+                rows="2"
+            ></textarea>
             <button type="button" class="btn-remove-subtask" data-subtask-id="${subtaskId}">
                 ×
             </button>
@@ -86,12 +96,72 @@ export function initializeModal(config) {
         if (!subtasksList) return []; // If no subtasksList, return empty array
         const subtaskInputs = subtasksList.querySelectorAll('.subtask-input');
         const subtasks = [];
-        subtaskInputs.forEach(input => {
-            if (input.value.trim() !== '') {
-                subtasks.push(input.value.trim());
+        subtaskItems.forEach(item => {
+            const subtaskTitle = item.querySelector('.subtask-title');
+            const subtaskDescription = item.querySelector('.subtask-description');
+            if (subtaskTitle && subtaskTitle.value.trim() !== '') {
+                subtasks.push({
+                    title: subtaskTitle.value.trim(),
+                    description: subtaskDescription ? subtaskDescription.value.trim() : ''
+                });
             }
         });
         return subtasks;
+    }
+
+    // Add appliance
+    function addAppliance() {
+        applianceCounter++;
+        const applianceId = `appliance-${applianceCounter}`;
+
+        const applianceItem = document.createElement('div');
+        applianceItem.className = 'appliance-item';
+        applianceItem.setAttribute('data-appliance-id', applianceId);
+
+        applianceItem.innerHTML = `
+            <input
+                type="text"
+                name="appliance-name-${applianceId}"
+                class="form-control appliance-name"
+                placeholder="Enter appliance name"
+            >
+            <textarea
+                name="appliance-notes-${applianceId}"
+                class="form-control appliance-notes"
+                placeholder="Enter appliance notes"
+                rows="2"
+            ></textarea>
+            <button type="button" class="btn-remove-appliance" data-appliance-id="${applianceId}">
+                ×
+            </button>
+        `;
+
+        appliancesList.appendChild(applianceItem);
+        applianceItem.querySelector('.appliance-name').focus();
+
+        // Add remove button listener
+        const removeBtn = applianceItem.querySelector('.btn-remove-appliance');
+        removeBtn.addEventListener('click', function() {
+            applianceItem.remove();
+        });
+    }
+
+    // Get appliances from form
+    function getAppliances() {
+        if (!appliancesList) return [];
+        const applianceItems = appliancesList.querySelectorAll('.appliance-item');
+        const appliances = [];
+        applianceItems.forEach(item => {
+            const applianceName = item.querySelector('.appliance-name');
+            const applianceNotes = item.querySelector('.appliance-notes');
+            if (applianceName && applianceName.value.trim() !== '') {
+                appliances.push({
+                    name: applianceName.value.trim(),
+                    notes: applianceNotes ? applianceNotes.value.trim() : ''
+                });
+            }
+        });
+        return appliances;
     }
 
     // Event listeners
@@ -109,18 +179,26 @@ export function initializeModal(config) {
         addSubtaskBtn.addEventListener('click', addSubtask);
     }
 
+    if (addApplianceBtn) {
+        addApplianceBtn.addEventListener('click', addAppliance);
+    }
+
     // Form submission
     form.addEventListener('submit', async function(event) {
         event.preventDefault();
 
-        // Get subtasks
         const subtasks = getSubtasks();
         if (subtasks.length > 0) {
             console.log('Subtasks:', subtasks);
         }
 
+        const appliances = getAppliances();
+        if (appliances.length > 0) {
+            console.log('Appliances:', appliances);
+        }
+
         // Call the provided callback
-        await onSubmit(form, subtasks);
+        await onSubmit(form, subtasks, appliances);
 
         closeModal();
     });
@@ -137,7 +215,9 @@ export function initializeModal(config) {
         open: openModal,
         close: closeModal,
         addSubtask,
-        getSubtasks
+        getSubtasks,
+        addAppliance,
+        getAppliances
     };
 }
 
@@ -226,11 +306,16 @@ export function initializeEditModal(config) {
         subtaskItem.innerHTML = `
             <input
                 type="text"
-                id="${subtaskId}"
-                name="subtasks[]"
-                class="form-control subtask-input"
+                name="subtask-title-${subtaskId}"
+                class="form-control subtask-title"
                 placeholder="Enter subtask title"
             >
+            <textarea
+                name="subtask-desc-${subtaskId}"
+                class="form-control subtask-description"
+                placeholder="Enter subtask description"
+                rows="2"
+            ></textarea>
             <button type="button" class="btn-remove-subtask" data-subtask-id="${subtaskId}">
                 ×
             </button>
@@ -252,9 +337,14 @@ export function initializeEditModal(config) {
         if (!subtasksList) return []; // If no subtasksList, return empty array
         const subtaskInputs = subtasksList.querySelectorAll('.subtask-input');
         const subtasks = [];
-        subtaskInputs.forEach(input => {
-            if (input.value.trim() !== '') {
-                subtasks.push(input.value.trim());
+        subtaskItems.forEach(item => {
+            const subtaskTitle = item.querySelector('.subtask-title');
+            const subtaskDescription = item.querySelector('.subtask-description');
+            if (subtaskTitle && subtaskTitle.value.trim() !== '') {
+                subtasks.push({
+                    title: subtaskTitle.value.trim(),
+                    description: subtaskDescription ? subtaskDescription.value.trim() : ''
+                });
             }
         });
         return subtasks;
