@@ -51,18 +51,23 @@ export function initializeModal(config) {
         subtaskItem.innerHTML = `
             <input
                 type="text"
-                id="${subtaskId}"
-                name="subtasks[]"
-                class="form-control subtask-input"
+                name="subtask-title-${subtaskId}"
+                class="form-control subtask-title"
                 placeholder="Enter subtask title"
             >
+            <textarea
+                name="subtask-desc-${subtaskId}"
+                class="form-control subtask-description"
+                placeholder="Enter subtask description"
+                rows="2"
+            ></textarea>
             <button type="button" class="btn-remove-subtask" data-subtask-id="${subtaskId}">
                 ×
             </button>
         `;
 
         subtasksList.appendChild(subtaskItem);
-        document.getElementById(subtaskId).focus();
+        subtaskItem.querySelector('.subtask-title').focus();
 
         // Add remove button listener
         const removeBtn = subtaskItem.querySelector('.btn-remove-subtask');
@@ -73,11 +78,16 @@ export function initializeModal(config) {
 
     // Get subtasks from form
     function getSubtasks() {
-        const subtaskInputs = document.querySelectorAll('.subtask-input');
+        const subtaskItems = document.querySelectorAll('#subtasksList .subtask-item');
         const subtasks = [];
-        subtaskInputs.forEach(input => {
-            if (input.value.trim() !== '') {
-                subtasks.push(input.value.trim());
+        subtaskItems.forEach(item => {
+            const subtaskTitle = item.querySelector('.subtask-title');
+            const subtaskDescription = item.querySelector('.subtask-description');
+            if (subtaskTitle && subtaskTitle.value.trim() !== '') {
+                subtasks.push({
+                    title: subtaskTitle.value.trim(),
+                    description: subtaskDescription ? subtaskDescription.value.trim() : ''
+                });
             }
         });
         return subtasks;
@@ -207,18 +217,23 @@ export function initializeEditModal(config) {
         subtaskItem.innerHTML = `
             <input
                 type="text"
-                id="${subtaskId}"
-                name="subtasks[]"
-                class="form-control subtask-input"
+                name="subtask-title-${subtaskId}"
+                class="form-control subtask-title"
                 placeholder="Enter subtask title"
             >
+            <textarea
+                name="subtask-desc-${subtaskId}"
+                class="form-control subtask-description"
+                placeholder="Enter subtask description"
+                rows="2"
+            ></textarea>
             <button type="button" class="btn-remove-subtask" data-subtask-id="${subtaskId}">
                 ×
             </button>
         `;
 
         subtasksList.appendChild(subtaskItem);
-        document.getElementById(subtaskId).focus();
+        subtaskItem.querySelector('.subtask-title').focus();
 
         const removeBtn = subtaskItem.querySelector('.btn-remove-subtask');
         removeBtn.addEventListener('click', function() {
@@ -228,11 +243,16 @@ export function initializeEditModal(config) {
 
     // Get subtasks from form
     function getSubtasks() {
-        const subtaskInputs = subtasksList.querySelectorAll('.subtask-input');
+        const subtaskItems = subtasksList.querySelectorAll('.subtask-item');
         const subtasks = [];
-        subtaskInputs.forEach(input => {
-            if (input.value.trim() !== '') {
-                subtasks.push(input.value.trim());
+        subtaskItems.forEach(item => {
+            const subtaskTitle = item.querySelector('.subtask-title');
+            const subtaskDescription = item.querySelector('.subtask-description');
+            if (subtaskTitle && subtaskTitle.value.trim() !== '') {
+                subtasks.push({
+                    title: subtaskTitle.value.trim(),
+                    description: subtaskDescription ? subtaskDescription.value.trim() : ''
+                });
             }
         });
         return subtasks;
