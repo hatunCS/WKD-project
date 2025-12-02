@@ -1,0 +1,30 @@
+<!-- Add Appliance Modal -->
+<div id="addApplianceModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Add A New Appliance</h2>
+            <span class="close-modal" data-modal-id="addApplianceModal">&times;</span>
+        </div>
+        
+        <form id="addApplianceForm" class="appliance-form">
+            <!-- Appliance Name -->
+            <div class="form-group">
+                <label for="applianceName" class="required">Appliance Name</label>
+                <input 
+                    type="text" 
+                    id="applianceName" 
+                    name="applianceName" 
+                    class="form-control" 
+                    placeholder="e.g., Refrigerator, Washing Machine"
+                    required
+                >
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-cancel" id="cancelApplianceBtn" data-modal-id="addApplianceModal">Cancel</button>
+                <button type="submit" class="btn btn-submit">Add Appliance</button>
+            </div>
+        </form>
+    </div>
+</div>
