@@ -1,12 +1,16 @@
-/* 
+/*
     Auth pages styling with dark burgundy/purple theme
     ChatGPT used as assistant in styling auth pages
     Claude used to apply new color scheme.
 */
 
+* {
+    box-sizing: border-box;
+}
+
 .auth {
     background: linear-gradient(180deg, rgba(6,4,7,.9), rgba(6,4,7,.95));
-    color: #9BB2B9;
+    color: var(--text-primary);
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -15,7 +19,7 @@
 }
 
 .auth { 
-    background-color: #060407 !important; 
+    background-color: var(--bg-primary) !important; 
 }
 
 .auth-wrap {
@@ -27,23 +31,31 @@
     justify-content: center;
 }
 
+.auth-grid {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
 .auth-card {
-    background: #221932;
-    border: 1px solid #541533;
+    background: var(--bg-secondary);
+    border: 1px solid var(--accent-burgundy);
     border-radius: 14px;
-    padding: 32px 26px;
+    padding: 32px 40px;
     box-shadow: 0 8px 30px rgba(0,0,0,.5);
+    width: 100%;
+    max-width: 600px;
 }
 
 .auth-card h1 {
     margin: 0 0 6px;
     font-size: 1.8rem;
-    color: #9BB2B9;
+    color: var(--text-primary);
 }
 
 .auth-card p.welcome-text {
     margin: 0 0 18px;
-    color: #775E88;
+    color: var(--text-tertiary);
 }
 
 .form {
@@ -51,18 +63,25 @@
     gap: 14px;
 }
 
+.row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
 .label {
+    display: block;
     font-size: .95rem;
-    color: #9BB2B9;
+    color: var(--text-primary);
     margin-bottom: 6px;
     font-weight: 500;
 }
 
 .input {
     width: 100%;
-    background: #060407;
-    color: #9BB2B9;
-    border: 2px solid #541533;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 2px solid var(--accent-burgundy);
     border-radius: 10px;
     padding: 12px;
     outline: none;
@@ -71,17 +90,19 @@
 }
 
 .input::placeholder {
-    color: #775E88;
+    color: var(--text-tertiary);
 }
 
 .input:focus {
-    border-color: #722548;
+    border-color: var(--accent-burgundy-light);
     box-shadow: 0 0 0 3px rgba(114, 37, 72, 0.25);
 }
 
-.btn {
-    display: inline-flex; 
-    justify-content: center; 
+.btn,
+.btn-primary,
+.btn-google {
+    display: inline-flex;
+    justify-content: center;
     align-items: center;
     gap: 8px;
     width: 100%;
@@ -90,29 +111,30 @@
     border: 0;
     cursor: pointer;
     font-weight: 600;
-    transition: transform .05s ease, box-shadow .15s ease, background .15s ease; 
+    transition: transform .05s ease, box-shadow .15s ease, background .15s ease;
+    text-decoration: none;
 }
 
 .btn-primary {
-    background: linear-gradient(180deg, #722548, #541533);
-    color: #9BB2B9;
+    background: linear-gradient(180deg, var(--accent-burgundy-light), var(--accent-burgundy));
+    color: var(--text-primary);
     box-shadow: 0 8px 18px rgba(114,37,72,.4);
 }
 
-.btn-primary:hover { 
+.btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 22px rgba(114,37,72,.5);
 }
 
 .btn-google {
-    background: #221932;
-    color: #9BB2B9;
-    border: 2px solid #541533;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 2px solid var(--accent-burgundy);
     transition: all 0.3s ease;
 }
 
 .btn-google:hover {
-    background: #541533;
+    background: var(--accent-burgundy);
     transform: translateY(-1px);
 }
 
@@ -126,7 +148,7 @@
     align-items: center; 
     gap: 10px; 
     margin: 10px 0 6px; 
-    color: #775E88;
+    color: var(--text-tertiary);
 }
 
 .separator:before, 
@@ -138,19 +160,19 @@
 }
 
 .link {
-    color: #988BB9; 
+    color: var(--text-secondary); 
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 a.link:hover { 
     text-decoration: underline;
-    color: #775E88;
+    color: var(--text-tertiary);
 }
 
 .note {
     margin-top: 10px; 
-    color: #775E88; 
+    color: var(--text-tertiary); 
     font-size: .9rem;
 }
 
@@ -188,11 +210,11 @@ a.link:hover {
 
 .avatar-option:hover img {
     transform: scale(1.05);
-    border-color: #775E88;
+    border-color: var(--text-tertiary);
 }
 
 .avatar-option input:checked + img {
-    border-color: #722548;
+    border-color: var(--accent-burgundy-light);
     box-shadow: 0 0 0 3px rgba(114, 37, 72, 0.4);
     transform: scale(1.08);
 }
@@ -200,8 +222,8 @@ a.link:hover {
 /* Error and success messages */
 .error-message {
     background: rgba(114, 37, 72, 0.2);
-    border: 1px solid #722548;
-    color: #988BB9;
+    border: 1px solid var(--accent-burgundy-light);
+    color: var(--text-secondary);
     padding: 10px;
     border-radius: 8px;
     margin-bottom: 14px;
@@ -210,8 +232,8 @@ a.link:hover {
 
 .success-message {
     background: rgba(119, 94, 136, 0.2);
-    border: 1px solid #775E88;
-    color: #9BB2B9;
+    border: 1px solid var(--text-tertiary);
+    color: var(--text-primary);
     padding: 10px;
     border-radius: 8px;
     margin-bottom: 14px;
@@ -231,19 +253,24 @@ a.link:hover {
         margin: 30px auto;
         padding: 20px;
     }
-    
+
     .auth-card {
-        padding: 24px 20px;
+        padding: 24px 28px;
     }
-    
+
     .auth-card h1 {
         font-size: 1.5rem;
     }
-    
+
+    /* Stack row-2 columns on mobile */
+    .row-2 {
+        grid-template-columns: 1fr;
+    }
+
     .avatar-grid {
         grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
     }
-    
+
     .avatar-option img {
         width: 60px;
         height: 60px;

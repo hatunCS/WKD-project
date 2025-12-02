@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0" />
+        <title><%= title %></title>
+        <link
+            rel="stylesheet"
+            href="/css/style.css" />
+        <script>
+            // Apply theme immediately to prevent flash of wrong theme
+            (function() {
+                // For non-authenticated users, use localStorage or default to dark
+                const storedTheme = localStorage.getItem('user-theme-preference');
+                const theme = storedTheme || 'dark';
+
+                // Apply to documentElement immediately (runs before body exists)
+                if (theme === 'light') {
+                    document.documentElement.classList.add('light-theme');
+                }
+
+                // Apply to body when it's ready
+                if (theme === 'light') {
+                    if (document.body) {
+                        document.body.classList.add('light-theme');
+                    } else {
+                        document.addEventListener('DOMContentLoaded', function() {
+                            document.body.classList.add('light-theme');
+                        });
+                    }
+                }
+
+                // Save to localStorage for consistency
+                localStorage.setItem('user-theme-preference', theme);
+            })();
+        </script>
+    </head>
+
+    <body>

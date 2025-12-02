@@ -2,53 +2,54 @@
 <link
     rel="stylesheet"
     href="/css/developer.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <div class="dev-wrap">
-    <h1 class="page-title">Developer Info</h1>
+    <h1 class="page-title">Meet the Developers</h1>
 
     <!-- Grid of buttons -->
     <div class="dev-grid-card">
-        <h2>Meet your Developers</h2>
+        <h2>Click on a Developer to Learn More!</h2>
         <div class="dev-grid">
             <button
                 class="dev-card"
                 id="dev1">
-                <img src="" />
+                <img src="/images/dev1.jpg" />
                 <p class="dev-card-name">Logan</p>
                 <p class="dev-card-role">Database</p>
             </button>
             <button
                 class="dev-card"
                 id="dev2">
-                <img src="" />
+                <img src="/images/dev4.jpg" />
                 <p class="dev-card-name">Finian</p>
                 <p class="dev-card-role">Database</p>
             </button>
             <button
                 class="dev-card"
                 id="dev3">
-                <img src="" />
+                <img src="/images/dev2.jpg" />
                 <p class="dev-card-name">Devon</p>
                 <p class="dev-card-role">Backend</p>
             </button>
             <button
                 class="dev-card"
                 id="dev4">
-                <img src="" />
+                <img src="/images/dev3.jpg" />
                 <p class="dev-card-name">Hatun</p>
                 <p class="dev-card-role">Backend</p>
             </button>
             <button
                 class="dev-card"
                 id="dev5">
-                <img src="" />
+                <img src="/images/dev5.jpg" />
                 <p class="dev-card-name">Anas</p>
                 <p class="dev-card-role">Frontend</p>
             </button>
             <button
                 class="dev-card"
                 id="dev6">
-                <img src="" />
+                <img src="/images/dev6.jpg" />
                 <p class="dev-card-name">Jack</p>
                 <p class="dev-card-role">Frontend</p>
             </button>
@@ -57,7 +58,7 @@
 
     <!-- Lower section -->
     <div class="dev-lower">
-        <!-- Left side: Developer profile -->
+        
         <div class="dev-profile">
             <div class="dev-avatar">
                 <img
@@ -66,61 +67,69 @@
             </div>
 
             <div class="dev-info">
-                <h3 id="dev-name">Select a Developer</h3>
-                <p id="dev-role">Role goes here</p>
+                <h1 id="dev-name"></h1>
+                <p id="dev-role"></p>
 
                 <div class="dev-skill">
-                    <label>Skill Overview</label>
-                    <p id="dev-skill">Skill overview goes here</p>
+                    <h3>Skill Overview</h3>
+                    <p id="dev-skill"></p>
+                </div>
+                <div class="dev-socials">
+                    <h3>Find Me Online</h3>
+                    <div id="social-icons"></div>
                 </div>
 
                 <div class="dev-bio">
-                    <h4>About</h4>
-                    <p id="dev-bio">Dev bio goes here</p>
+                    <h3>About Me: </h3>
+                    <p id="dev-bio"></p>
                 </div>
             </div>
         </div>
 
-        <!-- Right side: contact card -->
         <div class="dev-contact">
-            <h3 id="contact-title">Contact</h3>
+            <h1>Want to connect with <span class="dev-name-display"></span>? Drop a message below!</h1>
+            <form id="contact-form" class="contact-form" method="POST" action="/developers/contact">
+                <input type="hidden" id="developer-id" name="developerId" value="">
+                
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" value="<%= formData.name || '' %>" required>
+                </div>
+            
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" value="<%= formData.email || '' %>" required>
+                    
+                </div>
 
-            <ul class="contact-details">
-                <li>
-                    <strong>Name:</strong>
-                    <p id="contact-name">Name</p>
-                </li>
-                <li>
-                    <strong>Phone:</strong>
-                    <p id="contact-phone">Phone</p>
-                </li>
-                <li>
-                    <strong>Email:</strong>
-                    <p id="contact-email">Email</p>
-                </li>
-            </ul>
+                <div class="form-group">
+                    <label for="tel">Phone Number</label>
+                    <input type="tel" id="tel" name="tel" value="<%= formData.tel || '' %>">
+                    
+                </div>
 
-            <form
-                class="contact-form"
-                onsubmit="">
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name" />
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Your Email" />
-                <input
-                    type="text"
-                    name="subject"
-                    placeholder="Message" />
-                <textarea
-                    name="message"
-                    placeholder="Message"></textarea>
-                <button type="submit">Send Message</button>
+                <div class="form-group">
+                    <label for="subject">Subject: *</label>
+                    <select id="subject" name="subject" required>
+                        <option value="" disabled selected hidden>Select a subject</option> //chatgpt generated line
+                        <option value="General Inquiry" <%= formData.subject === 'General Inquiry' ? 'selected' : '' %>>General Inquiry</option>
+                        <option value="Project Collaboration" <%= formData.subject === 'Project Collaboration' ? 'selected' : '' %>>Project Collaboration</option>
+                        <option value="Job Opportunity" <%= formData.subject === 'Job Opportunity' ? 'selected' : '' %>>Job Opportunity</option>
+                        <option value="Technical Question" <%= formData.subject === 'Technical Question' ? 'selected' : '' %>>Technical Question</option>
+                        <option value="Other" <%= formData.subject === 'Other' ? 'selected' : '' %>>Other</option>
+                    </select>                               
+                </div>
+            
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" rows="5" required><%= formData.message || '' %></textarea>
+                </div>
+            
+                <button type="submit" class="btn">Send Message</button>
             </form>
         </div>
+
     </div>
+    <script src="/js/developers.js"></script>
     <%- include('partials/footer') %>
 </div>
