@@ -30,11 +30,13 @@ document.addEventListener('DOMContentLoaded', function() {
             openBtnId: 'addTaskBtn',
             formId: 'addHouseholdTaskForm',
             cancelBtnId: 'cancelHouseholdTaskBtn',
-            onSubmit: async (form, subtasks) => {
+            addApplianceBtnId: 'householdAddApplianceBtn', // New: Appliance button ID
+            appliancesListId: 'householdAppliancesList',   // New: Appliance list container ID
+            onSubmit: async (form, subtasks, appliances) => {
                 alert('Creating household task...');
                 console.log('Household task form submitted');
-                // Get form data
-                const formData = {
+                // Get form data for the main task
+                const mainTaskData = {
                     title: document.getElementById('householdTaskTitle').value,
                     description: document.getElementById('householdTaskDescription').value,
                     priority: parseInt(document.getElementById('householdTaskPriority').value),
@@ -42,22 +44,54 @@ document.addEventListener('DOMContentLoaded', function() {
                     status: 1, // Default to "To Do"
                     createdBy: userId, // Assuming task creator is the logged-in user
                     assignedTo: document.getElementById('householdAssignedTo').value || null, // Get assignedTo from dropdown
-                    householdId: householdId // Assign to the household
+                    householdId: householdId, // Assign to the household
                 };
 
                 try {
-                    const result = await createTask(formData);
+                    // Step 1: Create the Main Household Task
+                    const mainTaskResult = await createTask(mainTaskData);
 
-                    if (result.success) {
-                        // Reload the page to show new task
+                    if (mainTaskResult.success && mainTaskResult.task._id) {
+                        const mainTaskId = mainTaskResult.task._id;
+
+                        // Step 2: Create Appliance Subtasks if any
+                        if (appliances && appliances.length > 0) {
+                            const appliancePromises = appliances.map(appliance => {
+                                                            const applianceTaskData = {
+                                                                title: appliance.name,
+                                                                description: appliance.notes,
+                                                                linkedResource: appliance.name,
+                                                                applianceRequired: appliance.name,
+                                                                isSubtask: true,
+                                                                parentTaskId: mainTaskId,
+                                                                status: 0, // Default status for appliance subtask
+                                                                category: 0, // Default category for appliance subtask
+                                                                lockedBy: {
+                                                                    taskId: mainTaskId, // Locked by the main task
+                                                                    userId: userId,      // Locked by the user who created it
+                                                                    lockedAt: new Date() // Current timestamp
+                                                                },
+                                                                createdBy: userId,
+                                                                assignedTo: mainTaskData.assignedTo,
+                                                                dueDate: mainTaskData.dueDate,
+                                                                priority: mainTaskData.priority,
+                                                                householdId: householdId
+                                                            };                                return createTask(applianceTaskData);
+                            });
+
+                            // Wait for all appliance subtasks to be created
+                            await Promise.all(appliancePromises);
+                        }
+
+                        // Step 3: All done, reload the page
                         location.reload();
                     }
                     else {
-                        alert('Error creating task: ' + result.message);
+                        alert('Error creating main household task: ' + mainTaskResult.message);
                     }
                 }
                 catch (error) {
-                    alert('Network error: ' + error.message);
+                    alert('An error occurred: ' + error.message);
                 }
             }
         });
