@@ -2,10 +2,12 @@
 <link rel="stylesheet" href="/css/household-taskboard.css">
 
 <%- include('partials/board-layout', {
-    boardTitle: 'Household Task Board',
+    boardTitle: `${householdName} Task Board`,
     tasks,
     householdMembers,
     modalInclude: ['modals/add-household-task-modal',
+                    'modals/edit-personal-task-modal', // Assuming generic edit modal
+                    'modals/delete-task-confirmation-modal', // Assuming generic delete modal
                     'modals/filter-household-task-modal'],
     scriptSrc: '/js/household-taskboard.js',
     cardPartial: 'partials/household-task-card'

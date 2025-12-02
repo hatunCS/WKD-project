@@ -1,18 +1,18 @@
-<!-- Add Task Modal -->
-<div id="addTaskModal" class="modal">
+<!-- Add Household Task Modal -->
+<div id="addHouseholdTaskModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
             <h2>Add A New Household Task</h2>
             <span class="close-modal">&times;</span>
         </div>
         
-        <form id="addTaskForm" class="task-form">
+        <form id="addHouseholdTaskForm" class="task-form">
             <!-- Task Title -->
             <div class="form-group">
                 <label for="taskTitle" class="required">Task Title</label>
                 <input 
                     type="text" 
-                    id="taskTitle" 
+                    id="householdTaskTitle" 
                     name="taskTitle" 
                     class="form-control" 
                     placeholder="Enter task title"
@@ -24,7 +24,7 @@
             <div class="form-group">
                 <label for="taskDescription">Task Description <span class="optional">(optional)</span></label>
                 <textarea 
-                    id="taskDescription" 
+                    id="householdTaskDescription" 
                     name="taskDescription" 
                     class="form-control" 
                     rows="4"
@@ -32,10 +32,23 @@
                 ></textarea>
             </div>
 
+            <!-- Assigned To -->
+            <div class="form-group">
+                <label for="assignedTo">Assigned To</label>
+                <select id="householdAssignedTo" name="assignedTo" class="form-control">
+                    <option value="" selected>Unassigned</option>
+                    <% if (householdMembers && householdMembers.length > 0) { %>
+                        <% householdMembers.forEach(function(member) { %>
+                            <option value="<%= member._id %>"><%= member.name %></option>
+                        <% }); %>
+                    <% } %>
+                </select>
+            </div>
+
             <!-- Task Priority -->
             <div class="form-group">
                 <label for="taskPriority">Task Priority</label>
-                <select id="taskPriority" name="taskPriority" class="form-control">
+                <select id="householdTaskPriority" name="taskPriority" class="form-control">
                     <option value="0" selected>Undefined</option>
                     <option value="1">Low</option>
                     <option value="2">Medium</option>
@@ -48,7 +61,7 @@
                 <label for="dueDate">Due By</label>
                 <input 
                     type="date" 
-                    id="dueDate" 
+                    id="householdDueDate" 
                     name="dueDate" 
                     class="form-control"
                 >
@@ -57,15 +70,15 @@
             <!-- Subtasks Section -->
             <div class="form-group">
                 <label>Subtasks</label>
-                <div id="subtasksList" class="subtasks-container">
+                <div id="householdSubtasksList" class="subtasks-container">
                     <!-- Subtasks will be added here dynamically -->
                 </div>
-                <button type="button" id="addSubtaskBtn" class="btn btn-subtask">+ Add Subtask</button>
+                <button type="button" id="householdAddSubtaskBtn" class="btn btn-subtask">+ Add Subtask</button>
             </div>
 
             <!-- Form Actions -->
             <div class="form-actions">
-                <button type="button" class="btn btn-cancel" id="cancelTaskBtn">Cancel</button>
+                <button type="button" class="btn btn-cancel" id="cancelHouseholdTaskBtn">Cancel</button>
                 <button type="submit" class="btn btn-submit">Create Task</button>
             </div>
         </form>

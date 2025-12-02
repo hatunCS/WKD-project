@@ -1,5 +1,6 @@
 import express from "express";
 import Task from '../models/schemas/task.js';
+import Household from '../models/schemas/household.js'; // Import Household model
 import { getHouseholdWithTasksAndMembers } from '../utils/householdHelpers.js';
 import User from '../models/schemas/user.js';
 import { requireAuth, requireNoAuth, attachUser, requireAdmin } from '../middleware/auth.js';
@@ -62,57 +63,40 @@ router.get("/admin", requireAdmin, (req, res) => {
 //Household Taskboard
 router.get("/household-taskboard", async (req, res) => {
     try {
-        
-        const data = await getHouseholdWithTasksAndMembers('household001');
-        
-        if (!data) {
+        const userId = req.user._id;
+
+        // Find the household the user belongs to
+        const household = await Household.findOne({ userIds: userId });
+
+        if (!household) {
             return res.status(404).render("404", {
                 title: "404 - Household Not Found",
                 currentPage: "404",
-                message: "Household not found",
+                message: "You do not belong to any household.",
             });
         }
         
+        const tasks = await Task.find({ householdId: household._id });
+        const householdMembers = await User.find({ '_id': { $in: household.userIds } });
+        const householdName = household.householdName;
+
         res.render("household-taskboard", {
             title: "Household Taskboard",
             currentPage: "household-taskboard",
-            message: "Household Taskboard Page",
-            tasks: data.tasks,
-            householdMembers: data.members,
-            household: data.household
+            message: "Household Tasks",
+            tasks: tasks,
+            householdMembers: householdMembers,
+            householdName: householdName, // Pass household name to the template
+            user: req.user,
+            householdId: household._id, // Pass household ID to the template
+            userId: req.user._id // Pass userId to the template
         });
+
     } catch (error) {
-        console.error('Error loading household taskboard:', error);
-        res.status(500).send("Error loading household taskboard");
+        console.error("Error loading household taskboard:", error);
+        res.status(500).send("Error loading household taskboard: " + error.message);
     }
 });
-
-// //Household Taskboard
-// router.get("/household-taskboard", async (req, res) => {
-//     try {
-//         const userId = req.user._id;
-
-//         // Household lookup (yours may differ slightly)
-//         const households = await Household.find({ members: userId });
-//         const household = households[0];
-        
-//         const tasks = await Task.find({ householdId: household?._id });
-//         const householdMembers = household?.members || [];
-
-//         res.render("household-taskboard", {
-//             title: "Household Taskboard",
-//             currentPage: "household-taskboard",
-//             message: "Household Tasks",
-//             tasks: tasks,
-//             householdMembers: householdMembers,
-//             user: req.user
-//         });
-
-//     } catch (err) {
-//         console.error("Error loading household taskboard:", err);
-//         res.status(500).send("Error loading household taskboard");
-//     }
-// });
 
 
 //Meet the Developers Page
