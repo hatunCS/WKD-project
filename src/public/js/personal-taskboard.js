@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
         modalId: "addTaskModal",
         openBtnId: "addTaskBtn",
         formId: "addTaskForm",
+        cancelBtnId: "cancelTaskBtn",
         onSubmit: async (form, subtasks) => {
             // Step 1: Create the Parent Task
             const parentTaskData = {

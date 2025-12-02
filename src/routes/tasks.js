@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import Household from '../models/schemas/household.js';
 import Task from '../models/schemas/task.js';
 import User from '../models/schemas/user.js';
@@ -47,6 +48,8 @@ router.get('/:id', async (req, res) => {
 // POST create new task
 router.post('/', async (req, res) => {
     try {
+        console.log('--- CREATE TASK ---');
+        console.log('Request Body:', req.body);
         // Create new task with data from request body
         let newTask
         
@@ -57,7 +60,7 @@ router.post('/', async (req, res) => {
                 _id: taskId,
                 title: req.body.title,
                 status: req.body.status || 1,
-                assignedTo: req.body.assignedTo,
+                assignedTo: req.body.assignedTo || null,
                 createdBy: req.body.createdBy,
                 householdId: req.body.householdId || null,
                 priority: req.body.priority || 0,
@@ -69,7 +72,7 @@ router.post('/', async (req, res) => {
             dummyTasks.push(newTask);
             
             // Update dummy user's taskIds
-            if (req.body.assignedTo) {
+            if (req.body.assignedTo && req.body.assignedTo !== '') {
                 const user = dummyUsers.find(u => u.googleId === req.body.assignedTo);
                 if (user && user.projectData?.taskIds) {
                     user.projectData.taskIds.push(taskId);
@@ -88,7 +91,7 @@ router.post('/', async (req, res) => {
                 taskId: `task-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
                 title: req.body.title,
                 status: req.body.status || 1, // Default to 'To Do'
-                assignedTo: req.body.assignedTo,
+                assignedTo: req.body.assignedTo || null,
                 createdBy: req.body.createdBy,
                 householdId: req.body.householdId || null, // null for personal tasks
                 priority: req.body.priority || 0,
@@ -97,9 +100,10 @@ router.post('/', async (req, res) => {
                 linkedResource: req.body.linkedResource || '',
                 applianceRequired: req.body.applianceRequired || null
             });
+            console.log('New Task Created:', newTask);
             
             // Add task ID to user's taskIds array
-            if (req.body.assignedTo) {
+            if (req.body.assignedTo && req.body.assignedTo !== '') {
                 await User.findByIdAndUpdate(
                     req.body.assignedTo,
                     { $push: { 'projectData.taskIds': newTask._id } }
@@ -108,10 +112,16 @@ router.post('/', async (req, res) => {
             
             // If household task, add to household's taskIds array
             if (req.body.householdId) {
-                await Household.findByIdAndUpdate(
-                    req.body.householdId,
-                    { $push: { taskIds: newTask._id } }
-                );
+                console.log(`Attempting to update household: ${req.body.householdId}`);
+                const household = await Household.findById(req.body.householdId);
+                if (household) {
+                    console.log(`Found household: ${household.householdName}`);
+                    household.taskIds.push(newTask._id);
+                    await household.save();
+                    console.log(`Updated household with new task ID.`);
+                } else {
+                    console.log(`Household not found: ${req.body.householdId}`);
+                }
             }
         }
             
@@ -251,7 +261,7 @@ router.delete('/:id', async (req, res) => {
             
             // Remove task ID from household's taskIds array
             if (task.householdId) {
-                await Household.findByIdAndUpdate(
+                await mongoose.model('household').findByIdAndUpdate(
                     task.householdId,
                     { $pull: { taskIds: task._id } })
             }

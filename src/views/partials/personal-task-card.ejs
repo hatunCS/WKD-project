@@ -14,7 +14,11 @@ Required params:
         firstName: String
     }
 -->
-<div class="task-card" data-task-id="<%= task._id %>" data-status="<%= task.status %>" draggable="true">
+<div
+    class="task-card"
+    data-task-id="<%= task._id %>"
+    data-status="<%= task.status %>"
+    draggable="true">
     <!-- Priority Bar -->
     <div class="priority-bar priority-<%= task.priority %>"></div>
 
@@ -25,7 +29,7 @@ Required params:
 
         <!-- Task Description (if exists) -->
         <% if (task.description && task.description.trim() !== '') { %>
-            <p class="task-description"><%= task.description %></p>
+        <p class="task-description"><%= task.description %></p>
         <% } %>
 
         <!-- Task Meta Information -->
@@ -34,80 +38,105 @@ Required params:
             <div class="meta-item">
                 <span class="meta-label">Assigned to:</span>
                 <span class="meta-value">
-                    <% if (task.assignedTo) { %>
-                        <% if (task.assignedTo.toString() === user._id.toString()) { %>
-                            Me
-                        <% } else { %>
-                            <% 
-                                // Find the assigned user's name
-                                const assignedUser = locals.householdMembers?.find(m => m.userId === task.assignedTo);
-                                const assignedName = assignedUser ? assignedUser.firstName || assignedUser.name : 'Unknown';
-                            %>
-                            <%= assignedName %>
-                        <% } %>
-                    <% } else { %>
-                        <span class="unassigned">Unassigned</span>
+                    <% if (task.assignedTo) { %> <% // Find the assigned user's
+                    name const assignedUser = locals.householdMembers?.find(m =>
+                    m.userId === task.assignedTo); const assignedName =
+                    assignedUser ? assignedUser.firstName || assignedUser.name :
+                    'Unknown'; %> <%= assignedName %> <% } else { %>
+                    <span class="unassigned">Unassigned</span>
                     <% } %>
                 </span>
             </div>
-            
+
             <!-- Due Date (if exists) -->
             <% if (task.dueDate) { %>
-                <div class="meta-item">
-                    <span class="meta-label">Due:</span>
-                    <span class="meta-value due-date">
-                        <% 
-                            const dueDate = new Date(task.dueDate);
-                            const today = new Date();
-                            today.setHours(0, 0, 0, 0);
-                            const due = new Date(dueDate);
-                            due.setHours(0, 0, 0, 0);
-                            const isOverdue = due < today;
-                            const isDueSoon = due >= today && due <= new Date(today.getTime() + 2 * 24 * 60 * 60 * 1000);
-                        %>
-                        <span class="<%= isOverdue ? 'overdue' : isDueSoon ? 'due-soon' : '' %>">
-                            <%= dueDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %>
-                        </span>
+            <div class="meta-item">
+                <span class="meta-label">Due:</span>
+                <span class="meta-value due-date">
+                    <% const dueDate = new Date(task.dueDate); const today = new
+                    Date(); today.setHours(0, 0, 0, 0); const due = new
+                    Date(dueDate); due.setHours(0, 0, 0, 0); const isOverdue =
+                    due < today; const isDueSoon = due >= today && due <= new
+                    Date(today.getTime() + 2 * 24 * 60 * 60 * 1000); %>
+                    <span
+                        class="<%= isOverdue ? 'overdue' : isDueSoon ? 'due-soon' : '' %>">
+                        <%= dueDate.toLocaleDateString('en-US', { month:
+                        'short', day: 'numeric', year: 'numeric' }) %>
                     </span>
-                </div>
+                </span>
+            </div>
             <% } %>
-            
+
             <!-- Priority Label -->
             <div class="meta-item">
                 <span class="meta-label">Priority:</span>
-                <span class="meta-value priority-label priority-<%= task.priority %>">
-                    <% 
-                        const priorityLabels = ['Undefined', 'Low', 'Medium', 'High'];
-                        const priorityLabel = priorityLabels[task.priority] || 'Undefined';
-                    %>
-                    <%= priorityLabel %>
+                <span
+                    class="meta-value priority-label priority-<%= task.priority %>">
+                    <% const priorityLabels = ['Undefined', 'Low', 'Medium',
+                    'High']; const priorityLabel = priorityLabels[task.priority]
+                    || 'Undefined'; %> <%= priorityLabel %>
                 </span>
             </div>
         </div>
-        
+
         <!-- Appliance Required (if exists) -->
         <% if (task.applianceRequired) { %>
-            <div class="task-appliance">
-                <span class="appliance-icon">🔧</span>
-                <span class="appliance-name"><%= task.applianceRequired %></span>
-            </div>
+        <div class="task-appliance">
+            <span class="appliance-icon">🔧</span>
+            <span class="appliance-name"><%= task.applianceRequired %></span>
+        </div>
         <% } %>
     </div>
 
     <!-- Action Buttons (Right Side) -->
     <div class="task-actions">
-        <button class="btn-edit-task" data-task-id="<%= task._id %>" title="Edit Task">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+        <button
+            class="btn-edit-task"
+            data-task-id="<%= task._id %>"
+            title="Edit Task">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                    d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path
+                    d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
             </svg>
         </button>
-        <button class="btn-delete-task" data-task-id="<%= task._id %>" title="Delete Task">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button
+            class="btn-delete-task"
+            data-task-id="<%= task._id %>"
+            title="Delete Task">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
                 <polyline points="3 6 5 6 21 6"></polyline>
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                <line x1="10" y1="11" x2="10" y2="17"></line>
-                <line x1="14" y1="11" x2="14" y2="17"></line>
+                <path
+                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <line
+                    x1="10"
+                    y1="11"
+                    x2="10"
+                    y2="17"></line>
+                <line
+                    x1="14"
+                    y1="11"
+                    x2="14"
+                    y2="17"></line>
             </svg>
         </button>
     </div>

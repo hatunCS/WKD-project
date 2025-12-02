@@ -6,17 +6,18 @@
  * @param {string} config.modalId - ID of the modal element
  * @param {string} config.openBtnId - ID of the button to open modal
  * @param {string} config.formId - ID of the form inside modal
+ * @param {string} config.cancelBtnId - ID of the cancel button inside modal
  * @param {Function} config.onSubmit - Callback when form is submitted, receives formData
  * @returns {Object} - Object with modal control functions
  */
 export function initializeModal(config) {
-    const { modalId, openBtnId, formId, onSubmit } = config;
+    const { modalId, openBtnId, formId, cancelBtnId, onSubmit } = config;
 
     // Modal elements
     const modal = document.getElementById(modalId);
     const openBtn = document.getElementById(openBtnId);
     const closeModalBtn = modal.querySelector('.close-modal');
-    const cancelBtn = modal.querySelector('#cancelTaskBtn');
+    const cancelBtn = document.getElementById(cancelBtnId);
     const form = document.getElementById(formId);
 
     // Subtask elements
