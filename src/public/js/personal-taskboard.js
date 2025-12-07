@@ -137,7 +137,37 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Initialize filter button
-    initializeFilterButton("filterTaskBtn");
+    initializeFilterButton({
+        modalId: "filterTaskModal",
+        formId: "filterTaskForm",
+        openBtnId: "filterTasksBtn",
+        onSubmit: async (form) => {
+            const rawFormData = new FormData(form);
+
+            // custom logic to build query string required because of the multi-select inputs
+            const formData = {
+                ...Object.fromEntries(rawFormData.entries()),
+                taskStatus: rawFormData.getAll("taskStatus"),
+                taskPriority: rawFormData.getAll("taskPriority"),
+            }
+
+            const baseurl = window.location.origin + window.location.pathname;
+            const queryParams = new URLSearchParams();
+
+            for (const [key, value] of Object.entries(formData)) {
+                if (value instanceof Array) {
+                    const values = value.filter(v => v !== "");
+                    if (values.length > 0) {
+                        queryParams.append(key, values.join(","));
+                    }
+                }else if (value) {
+                    queryParams.set(key, value);
+                }
+            }
+
+            window.location.href = baseurl + "?" + queryParams.toString();
+        },
+    });
 
     // Initialize drag and drop with personal-specific drop handler
     initializeDragAndDrop(async (taskId, oldStatus, newStatus) => {

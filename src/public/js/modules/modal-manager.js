@@ -219,17 +219,84 @@ export function initializeModal(config) {
 }
 
 /**
- * Initializes filter button (placeholder functionality)
- * @param {string} btnId - ID of the filter button
- */
-export function initializeFilterButton(btnId) {
-    const filterBtn = document.getElementById(btnId);
-    if (filterBtn) {
-        filterBtn.addEventListener('click', function() {
-            console.log('Filter button clicked - functionality to be implemented');
-            alert('Filter functionality coming soon!');
-        });
+ * Initializes filter button
+ * @param {Object} config - Configuration object
+ * @param {string} config.modalId - ID of the modal element
+ * @param {string} config.formId - ID of the form inside modal
+ * @param {Function} config.onSubmit - Callback when form is submitted
+ * @returns {Object} - Object with modal control functions */
+export function initializeFilterButton(config) {
+    const { modalId, formId, onSubmit, openBtnId } = config;
+
+    const openModalBtn = document.getElementById(openBtnId);
+    const form = document.getElementById(formId);
+    const modal = document.getElementById(modalId);
+    const closeModalBtn = modal.querySelector('.close-modal');
+    const cancelBtn = modal.querySelector('#cancelFilterTasksBtn');
+    const resetBtn = modal.querySelector('#resetFilterTasksBtn');
+
+    // Close modal and reset form
+    function closeModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        form.reset();
     }
+
+    function openModal(){
+        // populate form with current filters in query params
+        // get current query params
+        const urlParams = new URLSearchParams(window.location.search);
+        // set form values based on query params
+        for (const [key, value] of urlParams.entries()) {
+            const formField = form.elements[key]
+            if (!formField) continue;
+            
+            switch(formField.type) {
+                case 'select-multiple':   
+                    const values = value.split(',');
+                    Array.from(formField.options).forEach(option => {
+                        option.selected = values.includes(option.value);
+                    });
+                    break;
+                case 'select':   
+                    formField.value = value;
+                    break;
+                default:
+                    formField.value = value;
+                    break;
+            }
+        }
+
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Event listeners
+    openModalBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+    resetBtn.addEventListener('click', async function(event){
+            event.preventDefault();
+            form.reset();
+            await onSubmit(form);
+            closeModal();
+    });
+    form.addEventListener('submit', async function(event){
+            event.preventDefault();
+            await onSubmit(form);
+            closeModal();
+    });
+
+    window.addEventListener('click', function(event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    return {
+        open: openModal,
+        close: closeModal
+    };
 }
 
 /**

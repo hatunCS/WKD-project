@@ -7,14 +7,14 @@ import { requireAuth, requireNoAuth, attachUser, requireAdmin } from '../middlew
 
 const router = express.Router();
 
-
-
-
 //console log to show that the router is loaded
 console.log("!! Pages router loaded !!");
 
 //login page
 router.get("/", (req, res) => {
+    if (req.isAuthenticated()) {
+        return res.redirect("/personal-taskboard");
+    }
     res.render("login", {
         title: "Login Page",
         currentPage: "login",
@@ -36,7 +36,28 @@ router.get("/personal-taskboard", async (req, res) => {
     try {
         // Assuming user is authenticated and user ID is available in req.user.id
         const userId = req.user.id;
-        const tasks = await Task.find({ assignedTo: userId, householdId: null });
+
+        // get filters from the query params
+        let filters = {};
+        req.query.textSearch && (filters['$text'] = { $search: req.query.textSearch });
+        req.query.dueDateBefore && (filters['dueDate'] = { ...filters['dueDate'], $lte: new Date(req.query.dueDateBefore) });
+        req.query.dueDateAfter && (filters['dueDate'] = { ...filters['dueDate'], $gte: new Date(req.query.dueDateAfter) });
+
+        if(req.query.taskStatus){
+            const statuses = req.query.taskStatus.split(',').map(Number);
+            filters['status'] = { $in: statuses};
+        }
+        if(req.query.taskPriority){
+            const priorities = req.query.taskPriority.split(',').map(Number);
+            filters['priority'] = { $in: priorities};
+        }
+
+        const tasks = await Task.find({ 
+            assignedTo: userId, 
+            householdId: null,
+            ...filters
+        });
+
         res.render("personal-taskboard", {
             title: "Personal Taskboard",
             currentPage: "personal-taskboard",
