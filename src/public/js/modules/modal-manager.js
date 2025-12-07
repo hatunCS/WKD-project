@@ -13,7 +13,7 @@
  * @returns {Object} - Object with modal control functions
  */
 export function initializeModal(config) {
-    const { modalId, openBtnId, formId, cancelBtnId, onSubmit, onOpen, addSubtaskBtnId = 'addSubtaskBtn', subtasksListId = 'subtasksList' } = config;
+    const { modalId, openBtnId, formId, cancelBtnId, onSubmit, onOpen, addSubtaskBtnId = 'addSubtaskBtn', subtasksListId = 'subtasksList', addApplianceBtnId, appliancesListId} = config;
 
     // Modal elements
     const modal = document.getElementById(modalId);
