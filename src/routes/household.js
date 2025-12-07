@@ -213,6 +213,33 @@ router.get('/:id/members', async (req, res) => {
     }
 });
 
+// GET all appliances for a specific household
+router.get('/:id/appliances', async (req, res) => {
+    try {
+        const household = await Household.findById(req.params.id);
+
+        if (!household) {
+            return res.status(404).json({
+                success: false,
+                message: 'Household not found.'
+            });
+        }
+
+        res.json({
+            success: true,
+            appliances: household.appliances || []
+        });
+
+    } catch (error) {
+        console.error('Error fetching appliances:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error fetching appliances.',
+            error: error.message
+        });
+    }
+});
+
 // POST create new household
 router.post('/', (req, res) => {
     // Body would include: { name: "Smith Family", createdBy: userId }
@@ -221,6 +248,83 @@ router.post('/', (req, res) => {
         message: 'Create household - placeholder',
         household: {}
     });
+});
+
+// POST add new appliance to household
+router.post('/:id/appliances', async (req, res) => {
+    try {
+        const { applianceName } = req.body;
+        const householdId = req.params.id;
+
+        if (!applianceName) {
+            return res.status(400).json({
+                success: false,
+                message: 'Appliance name is required.'
+            });
+        }
+
+        if (USE_DUMMY) {
+            // Dummy data implementation for adding appliance
+            const householdIndex = dummyHouseholds.findIndex(h => h.householdId === householdId);
+            if (householdIndex === -1) {
+                return res.status(404).json({ success: false, message: 'Household not found' });
+            }
+
+            const newAppliance = {
+                name: applianceName,
+                status: 4, // Default to 4 (other)
+                category: 4, // Default to 4 (other)
+                lockedBy: {},
+                notes: ''
+            };
+            
+            if (!dummyHouseholds[householdIndex].appliances) {
+                dummyHouseholds[householdIndex].appliances = [];
+            }
+            dummyHouseholds[householdIndex].appliances.push(newAppliance);
+
+            res.status(201).json({
+                success: true,
+                message: 'Appliance added successfully (dummy data)',
+                appliance: newAppliance
+            });
+
+        } else {
+            const household = await Household.findById(householdId);
+
+            if (!household) {
+                return res.status(404).json({
+                    success: false,
+                    message: 'Household not found.'
+                });
+            }
+
+            const newAppliance = {
+                name: applianceName,
+                status: 0, // Default status
+                category: 4, // Default category: Other
+                lockedBy: {}, // Empty object as per schema
+                notes: '' // Empty string as per schema
+            };
+
+            household.appliances.push(newAppliance);
+            await household.save();
+
+            res.status(201).json({
+                success: true,
+                message: 'Appliance added successfully.',
+                appliance: newAppliance
+            });
+        }
+
+    } catch (error) {
+        console.error('Error adding appliance:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error adding appliance.',
+            error: error.message
+        });
+    }
 });
 
 // PUT update household info (name, settings, etc.)

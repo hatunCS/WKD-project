@@ -7,11 +7,13 @@
  * @param {string} config.openBtnId - ID of the button to open modal
  * @param {string} config.formId - ID of the form inside modal
  * @param {string} config.cancelBtnId - ID of the cancel button inside modal
+ * @param {string} [config.addSubtaskBtnId='addSubtaskBtn'] - ID of the add subtask button
+ * @param {string} [config.subtasksListId='subtasksList'] - ID of the subtasks list container
  * @param {Function} config.onSubmit - Callback when form is submitted, receives formData
  * @returns {Object} - Object with modal control functions
  */
 export function initializeModal(config) {
-    const { modalId, openBtnId, formId, cancelBtnId, onSubmit, addSubtaskBtnId, subtasksListId, addApplianceBtnId, appliancesListId } = config;
+    const { modalId, openBtnId, formId, cancelBtnId, onSubmit, onOpen, addSubtaskBtnId = 'addSubtaskBtn', subtasksListId = 'subtasksList' } = config;
 
     // Modal elements
     const modal = document.getElementById(modalId);
@@ -21,8 +23,8 @@ export function initializeModal(config) {
     const form = document.getElementById(formId);
 
     // Subtask elements
-    const addSubtaskBtn = addSubtaskBtnId ? document.getElementById(addSubtaskBtnId) : null;
-    const subtasksList = subtasksListId ? document.getElementById(subtasksListId) : null;
+    const addSubtaskBtn = document.getElementById(addSubtaskBtnId);
+    const subtasksList = document.getElementById(subtasksListId);
     let subtaskCounter = 0;
 
     // Appliance elements
@@ -34,6 +36,9 @@ export function initializeModal(config) {
     function openModal() {
         modal.style.display = 'block';
         document.body.style.overflow = 'hidden';
+        if (onOpen && typeof onOpen === 'function') {
+            onOpen(modal); // Execute onOpen callback, passing the modal element
+        }
     }
 
     // Close modal and reset form
@@ -41,13 +46,9 @@ export function initializeModal(config) {
         modal.style.display = 'none';
         document.body.style.overflow = 'auto';
         form.reset();
-        if (subtasksList) {
+        if (subtasksList) { // Check if subtasksList exists before manipulating
             subtasksList.innerHTML = '';
             subtaskCounter = 0;
-        }
-        if (appliancesList) {
-            appliancesList.innerHTML = '';
-            applianceCounter = 0;
         }
     }
 
@@ -78,20 +79,22 @@ export function initializeModal(config) {
             </button>
         `;
 
-        subtasksList.appendChild(subtaskItem);
-        subtaskItem.querySelector('.subtask-title').focus();
+        if (subtasksList) { // Check if subtasksList exists before appending
+            subtasksList.appendChild(subtaskItem);
+            document.getElementById(subtaskId).focus();
 
-        // Add remove button listener
-        const removeBtn = subtaskItem.querySelector('.btn-remove-subtask');
-        removeBtn.addEventListener('click', function() {
-            subtaskItem.remove();
-        });
+            // Add remove button listener
+            const removeBtn = subtaskItem.querySelector('.btn-remove-subtask');
+            removeBtn.addEventListener('click', function() {
+                subtaskItem.remove();
+            });
+        }
     }
 
     // Get subtasks from form
     function getSubtasks() {
-        if (!subtasksList) return [];
-        const subtaskItems = subtasksList.querySelectorAll('.subtask-item');
+        if (!subtasksList) return []; // If no subtasksList, return empty array
+        const subtaskInputs = subtasksList.querySelectorAll('.subtask-input');
         const subtasks = [];
         subtaskItems.forEach(item => {
             const subtaskTitle = item.querySelector('.subtask-title');
@@ -238,10 +241,13 @@ export function initializeFilterButton(btnId) {
  * @param {string} config.modalId - ID of the modal element
  * @param {string} config.formId - ID of the form inside modal
  * @param {Function} config.onSubmit - Callback when form is submitted
+ * @param {Function} [config.onOpen] - Optional callback function to execute when the modal is opened. Receives the task data and modal element.
+ * @param {string} [config.editAddSubtaskBtnId='editAddSubtaskBtn'] - ID of the add subtask button
+ * @param {string} [config.editSubtasksListId='editSubtasksList'] - ID of the subtasks list container
  * @returns {Object} - Object with modal control functions
  */
 export function initializeEditModal(config) {
-    const { modalId, formId, onSubmit } = config;
+    const { modalId, formId, onSubmit, onOpen, editAddSubtaskBtnId = 'editAddSubtaskBtn', editSubtasksListId = 'editSubtasksList' } = config;
 
     const modal = document.getElementById(modalId);
     const closeModalBtn = modal.querySelector('.close-modal');
@@ -249,8 +255,8 @@ export function initializeEditModal(config) {
     const form = document.getElementById(formId);
 
     // Subtask elements
-    const addSubtaskBtn = document.getElementById('editAddSubtaskBtn');
-    const subtasksList = document.getElementById('editSubtasksList');
+    const addSubtaskBtn = document.getElementById(editAddSubtaskBtnId);
+    const subtasksList = document.getElementById(editSubtasksListId);
     let subtaskCounter = 0;
 
     // Open modal and populate with task data
@@ -272,6 +278,9 @@ export function initializeEditModal(config) {
 
         modal.style.display = 'block';
         document.body.style.overflow = 'hidden';
+        if (onOpen && typeof onOpen === 'function') {
+            onOpen(taskData, modal); // Execute onOpen callback, passing taskData and modal element
+        }
     }
 
     // Close modal and reset form
@@ -279,8 +288,10 @@ export function initializeEditModal(config) {
         modal.style.display = 'none';
         document.body.style.overflow = 'auto';
         form.reset();
-        subtasksList.innerHTML = '';
-        subtaskCounter = 0;
+        if (subtasksList) { // Check if subtasksList exists before manipulating
+            subtasksList.innerHTML = '';
+            subtaskCounter = 0;
+        }
     }
 
     // Add subtask
@@ -310,18 +321,21 @@ export function initializeEditModal(config) {
             </button>
         `;
 
-        subtasksList.appendChild(subtaskItem);
-        subtaskItem.querySelector('.subtask-title').focus();
+        if (subtasksList) { // Check if subtasksList exists before appending
+            subtasksList.appendChild(subtaskItem);
+            document.getElementById(subtaskId).focus();
 
-        const removeBtn = subtaskItem.querySelector('.btn-remove-subtask');
-        removeBtn.addEventListener('click', function() {
-            subtaskItem.remove();
-        });
+            const removeBtn = subtaskItem.querySelector('.btn-remove-subtask');
+            removeBtn.addEventListener('click', function() {
+                subtaskItem.remove();
+            });
+        }
     }
 
     // Get subtasks from form
     function getSubtasks() {
-        const subtaskItems = subtasksList.querySelectorAll('.subtask-item');
+        if (!subtasksList) return []; // If no subtasksList, return empty array
+        const subtaskInputs = subtasksList.querySelectorAll('.subtask-input');
         const subtasks = [];
         subtaskItems.forEach(item => {
             const subtaskTitle = item.querySelector('.subtask-title');

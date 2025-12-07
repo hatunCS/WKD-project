@@ -5,12 +5,60 @@ import { initializeDragAndDrop } from './modules/drag-drop.js';
 import { initializeModal, initializeEditModal, initializeDeleteConfirmationModal, initializeFilterButton } from './modules/modal-manager.js';
 import { createTask, getTask, updateTask, updateTaskStatus, deleteTask } from './modules/task-api.js';
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
     try {
         console.log('Household taskboard script loaded');
         // Get household ID from page data attribute
         const householdId = document.body.dataset.householdId;
         const userId = document.body.dataset.userId; // Assuming userId is still needed for assignedTo or createdBy
+        let householdAppliances = []; // To store fetched appliances
+
+        // Function to fetch appliances
+        async function fetchAppliances(currentHouseholdId) {
+            console.log('Fetching appliances for householdId:', currentHouseholdId);
+            if (!currentHouseholdId) {
+                console.log('No householdId provided, skipping appliance fetch.');
+                return [];
+            }
+            try {
+                const response = await fetch(`/household/${currentHouseholdId}/appliances`);
+                console.log('Appliance fetch response:', response);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                console.log('Appliances fetched data:', data);
+                if (data.success) {
+                    return data.appliances;
+                }
+                return [];
+            } catch (error) {
+                console.error('Error fetching appliances:', error);
+                return [];
+            }
+        }
+
+        // Function to populate appliance dropdowns
+        function populateApplianceDropdown(dropdownElement, appliances, selectedApplianceId = null) {
+            console.log('Populating appliance dropdown with appliances:', appliances, 'and selectedApplianceId:', selectedApplianceId);
+            dropdownElement.innerHTML = '<option value="" selected>No Appliance</option>'; // Default option
+            appliances.forEach(appliance => {
+                const option = document.createElement('option');
+                option.value = appliance._id; // Assuming appliance has an _id
+                option.textContent = appliance.name;
+                if (selectedApplianceId && appliance._id.toString() === selectedApplianceId.toString()) {
+                    option.selected = true;
+                }
+                console.log('Adding appliance option:', appliance.name, 'with value:', appliance._id);
+                dropdownElement.appendChild(option);
+            });
+        }
+
+        // Fetch appliances on page load
+        if (householdId) {
+            householdAppliances = await fetchAppliances(householdId);
+            console.log('Household Appliances after fetch:', householdAppliances);
+        }
 
         // Handle household selector change
         const householdSelector = document.getElementById('household-selector');
@@ -30,9 +78,19 @@ document.addEventListener('DOMContentLoaded', function() {
             openBtnId: 'addTaskBtn',
             formId: 'addHouseholdTaskForm',
             cancelBtnId: 'cancelHouseholdTaskBtn',
-            addApplianceBtnId: 'householdAddApplianceBtn', // New: Appliance button ID
-            appliancesListId: 'householdAppliancesList',   // New: Appliance list container ID
-            onSubmit: async (form, subtasks, appliances) => {
+            subtasksListId: 'householdSubtasksList', // Specify correct ID for subtasks list
+            addSubtaskBtnId: 'householdAddSubtaskBtn', // Specify correct ID for add subtask button
+            onOpen: (modal) => {
+                console.log('onOpen for addHouseholdTaskModal called. Modal element:', modal);
+                const applianceDropdown = modal.querySelector('#applianceSelect');
+                console.log('Result of querySelector for #applianceSelect:', applianceDropdown);
+                if (applianceDropdown) {
+                    populateApplianceDropdown(applianceDropdown, householdAppliances);
+                } else {
+                    console.warn('Appliance dropdown (#applianceSelect) not found in addHouseholdTaskModal.');
+                }
+            },
+            onSubmit: async (form, subtasks) => {
                 alert('Creating household task...');
                 console.log('Household task form submitted');
                 // Get form data for the main task
@@ -45,6 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     createdBy: userId, // Assuming task creator is the logged-in user
                     assignedTo: document.getElementById('householdAssignedTo').value || null, // Get assignedTo from dropdown
                     householdId: householdId, // Assign to the household
+                    applianceId: document.getElementById('applianceSelect').value || null // Get selected appliance
                 };
 
                 try {
@@ -96,10 +155,65 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
+        // Initialize add appliance modal
+        initializeModal({
+            modalId: 'addApplianceModal',
+            openBtnId: 'addApplianceBtn',
+            formId: 'addApplianceForm',
+            cancelBtnId: 'cancelApplianceBtn',
+            onSubmit: async (form) => {
+                console.log('Add Appliance form submitted');
+                const applianceName = document.getElementById('applianceName').value;
+
+                if (!applianceName) {
+                    alert('Appliance name cannot be empty.');
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`/household/${householdId}/appliances`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ applianceName }),
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        alert('Appliance added successfully!');
+                        location.reload(); // Reload to see the new appliance
+                    } else {
+                        alert('Error adding appliance: ' + result.message);
+                    }
+                } catch (error) {
+                    alert('Network error: ' + error.message);
+                }
+            }
+        });
+
+
         // Initialize edit task modal
         const editModal = initializeEditModal({
             modalId: 'editTaskModal',
             formId: 'editTaskForm',
+            onOpen: (task, modal) => {
+                // Set assignedTo dropdown for edit modal
+                const editAssignedToSelect = modal.querySelector('#editAssignedTo');
+                if (editAssignedToSelect && task.assignedTo) {
+                    editAssignedToSelect.value = task.assignedTo;
+                }
+                else if (editAssignedToSelect) {
+                    editAssignedToSelect.value = ''; // Set to unassigned if no assignee
+                }
+
+                // Populate and pre-select appliance dropdown
+                const applianceDropdown = modal.querySelector('#editApplianceSelect');
+                if (applianceDropdown) {
+                    populateApplianceDropdown(applianceDropdown, householdAppliances, task.applianceLockId);
+                }
+            },
             onSubmit: async (form, subtasks) => {
                 const taskId = document.getElementById('editTaskId').value;
                 const updateData = {
@@ -107,7 +221,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     description: document.getElementById('editTaskDescription').value,
                     priority: parseInt(document.getElementById('editTaskPriority').value),
                     dueDate: document.getElementById('editDueDate').value || null,
-                    assignedTo: document.getElementById('editAssignedTo').value || null // Get assignedTo from dropdown
+                    assignedTo: document.getElementById('editAssignedTo').value || null, // Get assignedTo from dropdown
+                    applianceId: document.getElementById('editApplianceSelect').value || null // Get selected appliance
                 };
 
                 try {
@@ -122,16 +237,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 catch (error) {
                     alert('Network error: ' + error.message);
-                }
-            },
-            onOpen: (task) => {
-                // Set assignedTo dropdown for edit modal
-                const editAssignedToSelect = document.getElementById('editAssignedTo');
-                if (editAssignedToSelect && task.assignedTo) {
-                    editAssignedToSelect.value = task.assignedTo;
-                }
-                else if (editAssignedToSelect) {
-                    editAssignedToSelect.value = ''; // Set to unassigned if no assignee
                 }
             }
         });
@@ -197,7 +302,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         }
                     }
                     catch (error) {
-                        alert('Network error: ' + error.message);
+                            alert('Network error: ' + error.message);
                     }
                 });
             });
