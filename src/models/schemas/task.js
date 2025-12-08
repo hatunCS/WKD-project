@@ -79,9 +79,6 @@ taskSchema.virtual('priorityText').get(function(){
     };
     return priorityMap[this.priority];
 });
-
-taskSchema.index({title: 'text', description: 'text'});
-
 const task = mongoose.model('task', taskSchema);
 
 export default task;
