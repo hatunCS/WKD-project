@@ -18,8 +18,8 @@ export function initializeModal(config) {
     // Modal elements
     const modal = document.getElementById(modalId);
     const openBtn = document.getElementById(openBtnId);
-    const closeModalBtn = modal.querySelector('.close-modal');
-    const cancelBtn = document.getElementById(cancelBtnId);
+    const closeModalBtn = modal.querySelector(".close-modal");
+    const cancelBtn = modal.querySelector(`#${cancelBtnId}`);
     const form = document.getElementById(formId);
 
     // Subtask elements
@@ -28,8 +28,12 @@ export function initializeModal(config) {
     let subtaskCounter = 0;
 
     // Appliance elements
-    const addApplianceBtn = addApplianceBtnId ? document.getElementById(addApplianceBtnId) : null;
-    const appliancesList = appliancesListId ? document.getElementById(appliancesListId) : null;
+    const addApplianceBtn = addApplianceBtnId
+        ? document.getElementById(addApplianceBtnId)
+        : null;
+    const appliancesList = appliancesListId
+        ? document.getElementById(appliancesListId)
+        : null;
     let applianceCounter = 0;
 
     // Open modal
@@ -43,8 +47,8 @@ export function initializeModal(config) {
 
     // Close modal and reset form
     function closeModal() {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
         form.reset();
         if (subtasksList) { // Check if subtasksList exists before manipulating
             subtasksList.innerHTML = '';
@@ -57,9 +61,9 @@ export function initializeModal(config) {
         subtaskCounter++;
         const subtaskId = `subtask-${subtaskCounter}`;
 
-        const subtaskItem = document.createElement('div');
-        subtaskItem.className = 'subtask-item';
-        subtaskItem.setAttribute('data-subtask-id', subtaskId);
+        const subtaskItem = document.createElement("div");
+        subtaskItem.className = "subtask-item";
+        subtaskItem.setAttribute("data-subtask-id", subtaskId);
 
         subtaskItem.innerHTML = `
             <input
@@ -96,13 +100,17 @@ export function initializeModal(config) {
         if (!subtasksList) return []; // If no subtasksList, return empty array
         const subtaskInputs = subtasksList.querySelectorAll('.subtask-input');
         const subtasks = [];
-        subtaskItems.forEach(item => {
-            const subtaskTitle = item.querySelector('.subtask-title');
-            const subtaskDescription = item.querySelector('.subtask-description');
-            if (subtaskTitle && subtaskTitle.value.trim() !== '') {
+        subtaskItems.forEach((item) => {
+            const subtaskTitle = item.querySelector(".subtask-title");
+            const subtaskDescription = item.querySelector(
+                ".subtask-description"
+            );
+            if (subtaskTitle && subtaskTitle.value.trim() !== "") {
                 subtasks.push({
                     title: subtaskTitle.value.trim(),
-                    description: subtaskDescription ? subtaskDescription.value.trim() : ''
+                    description: subtaskDescription
+                        ? subtaskDescription.value.trim()
+                        : "",
                 });
             }
         });
@@ -114,9 +122,9 @@ export function initializeModal(config) {
         applianceCounter++;
         const applianceId = `appliance-${applianceCounter}`;
 
-        const applianceItem = document.createElement('div');
-        applianceItem.className = 'appliance-item';
-        applianceItem.setAttribute('data-appliance-id', applianceId);
+        const applianceItem = document.createElement("div");
+        applianceItem.className = "appliance-item";
+        applianceItem.setAttribute("data-appliance-id", applianceId);
 
         applianceItem.innerHTML = `
             <input
@@ -137,11 +145,11 @@ export function initializeModal(config) {
         `;
 
         appliancesList.appendChild(applianceItem);
-        applianceItem.querySelector('.appliance-name').focus();
+        applianceItem.querySelector(".appliance-name").focus();
 
         // Add remove button listener
-        const removeBtn = applianceItem.querySelector('.btn-remove-appliance');
-        removeBtn.addEventListener('click', function() {
+        const removeBtn = applianceItem.querySelector(".btn-remove-appliance");
+        removeBtn.addEventListener("click", function () {
             applianceItem.remove();
         });
     }
@@ -149,15 +157,16 @@ export function initializeModal(config) {
     // Get appliances from form
     function getAppliances() {
         if (!appliancesList) return [];
-        const applianceItems = appliancesList.querySelectorAll('.appliance-item');
+        const applianceItems =
+            appliancesList.querySelectorAll(".appliance-item");
         const appliances = [];
-        applianceItems.forEach(item => {
-            const applianceName = item.querySelector('.appliance-name');
-            const applianceNotes = item.querySelector('.appliance-notes');
-            if (applianceName && applianceName.value.trim() !== '') {
+        applianceItems.forEach((item) => {
+            const applianceName = item.querySelector(".appliance-name");
+            const applianceNotes = item.querySelector(".appliance-notes");
+            if (applianceName && applianceName.value.trim() !== "") {
                 appliances.push({
                     name: applianceName.value.trim(),
-                    notes: applianceNotes ? applianceNotes.value.trim() : ''
+                    notes: applianceNotes ? applianceNotes.value.trim() : "",
                 });
             }
         });
@@ -165,36 +174,36 @@ export function initializeModal(config) {
     }
 
     // Event listeners
-    openBtn.addEventListener('click', openModal);
-    closeModalBtn.addEventListener('click', closeModal);
-    cancelBtn.addEventListener('click', closeModal);
+    openBtn.addEventListener("click", openModal);
+    closeModalBtn.addEventListener("click", closeModal);
+    cancelBtn.addEventListener("click", closeModal);
 
-    window.addEventListener('click', function(event) {
+    window.addEventListener("click", function (event) {
         if (event.target === modal) {
             closeModal();
         }
     });
 
     if (addSubtaskBtn) {
-        addSubtaskBtn.addEventListener('click', addSubtask);
+        addSubtaskBtn.addEventListener("click", addSubtask);
     }
 
     if (addApplianceBtn) {
-        addApplianceBtn.addEventListener('click', addAppliance);
+        addApplianceBtn.addEventListener("click", addAppliance);
     }
 
     // Form submission
-    form.addEventListener('submit', async function(event) {
+    form.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const subtasks = getSubtasks();
         if (subtasks.length > 0) {
-            console.log('Subtasks:', subtasks);
+            console.log("Subtasks:", subtasks);
         }
 
         const appliances = getAppliances();
         if (appliances.length > 0) {
-            console.log('Appliances:', appliances);
+            console.log("Appliances:", appliances);
         }
 
         // Call the provided callback
@@ -204,10 +213,10 @@ export function initializeModal(config) {
     });
 
     // Set minimum date for due date picker to today
-    const dueDateInput = document.getElementById('dueDate');
+    const dueDateInput = document.getElementById("dueDate");
     if (dueDateInput) {
-        const today = new Date().toISOString().split('T')[0];
-        dueDateInput.setAttribute('min', today);
+        const today = new Date().toISOString().split("T")[0];
+        dueDateInput.setAttribute("min", today);
     }
 
     // Return control functions
@@ -217,7 +226,7 @@ export function initializeModal(config) {
         addSubtask,
         getSubtasks,
         addAppliance,
-        getAppliances
+        getAppliances,
     };
 }
 
@@ -317,8 +326,8 @@ export function initializeEditModal(config) {
     const { modalId, formId, onSubmit, onOpen, editAddSubtaskBtnId = 'editAddSubtaskBtn', editSubtasksListId = 'editSubtasksList' } = config;
 
     const modal = document.getElementById(modalId);
-    const closeModalBtn = modal.querySelector('.close-modal');
-    const cancelBtn = modal.querySelector('#cancelEditTaskBtn');
+    const closeModalBtn = modal.querySelector(".close-modal");
+    const cancelBtn = modal.querySelector("#cancelEditTaskBtn");
     const form = document.getElementById(formId);
 
     // Subtask elements
@@ -329,18 +338,20 @@ export function initializeEditModal(config) {
     // Open modal and populate with task data
     function openModal(taskData) {
         // Populate form fields
-        document.getElementById('editTaskId').value = taskData._id;
-        document.getElementById('editTaskTitle').value = taskData.title || '';
-        document.getElementById('editTaskDescription').value = taskData.description || '';
-        document.getElementById('editTaskPriority').value = taskData.priority || 0;
+        document.getElementById("editTaskId").value = taskData._id;
+        document.getElementById("editTaskTitle").value = taskData.title || "";
+        document.getElementById("editTaskDescription").value =
+            taskData.description || "";
+        document.getElementById("editTaskPriority").value =
+            taskData.priority || 0;
 
         // Format date for input[type="date"]
         if (taskData.dueDate) {
             const date = new Date(taskData.dueDate);
-            const formattedDate = date.toISOString().split('T')[0];
-            document.getElementById('editDueDate').value = formattedDate;
+            const formattedDate = date.toISOString().split("T")[0];
+            document.getElementById("editDueDate").value = formattedDate;
         } else {
-            document.getElementById('editDueDate').value = '';
+            document.getElementById("editDueDate").value = "";
         }
 
         modal.style.display = 'block';
@@ -352,8 +363,8 @@ export function initializeEditModal(config) {
 
     // Close modal and reset form
     function closeModal() {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
         form.reset();
         if (subtasksList) { // Check if subtasksList exists before manipulating
             subtasksList.innerHTML = '';
@@ -366,9 +377,9 @@ export function initializeEditModal(config) {
         subtaskCounter++;
         const subtaskId = `edit-subtask-${subtaskCounter}`;
 
-        const subtaskItem = document.createElement('div');
-        subtaskItem.className = 'subtask-item';
-        subtaskItem.setAttribute('data-subtask-id', subtaskId);
+        const subtaskItem = document.createElement("div");
+        subtaskItem.className = "subtask-item";
+        subtaskItem.setAttribute("data-subtask-id", subtaskId);
 
         subtaskItem.innerHTML = `
             <input
@@ -404,13 +415,17 @@ export function initializeEditModal(config) {
         if (!subtasksList) return []; // If no subtasksList, return empty array
         const subtaskInputs = subtasksList.querySelectorAll('.subtask-input');
         const subtasks = [];
-        subtaskItems.forEach(item => {
-            const subtaskTitle = item.querySelector('.subtask-title');
-            const subtaskDescription = item.querySelector('.subtask-description');
-            if (subtaskTitle && subtaskTitle.value.trim() !== '') {
+        subtaskItems.forEach((item) => {
+            const subtaskTitle = item.querySelector(".subtask-title");
+            const subtaskDescription = item.querySelector(
+                ".subtask-description"
+            );
+            if (subtaskTitle && subtaskTitle.value.trim() !== "") {
                 subtasks.push({
                     title: subtaskTitle.value.trim(),
-                    description: subtaskDescription ? subtaskDescription.value.trim() : ''
+                    description: subtaskDescription
+                        ? subtaskDescription.value.trim()
+                        : "",
                 });
             }
         });
@@ -418,26 +433,26 @@ export function initializeEditModal(config) {
     }
 
     // Event listeners
-    closeModalBtn.addEventListener('click', closeModal);
-    cancelBtn.addEventListener('click', closeModal);
+    closeModalBtn.addEventListener("click", closeModal);
+    cancelBtn.addEventListener("click", closeModal);
 
-    window.addEventListener('click', function(event) {
+    window.addEventListener("click", function (event) {
         if (event.target === modal) {
             closeModal();
         }
     });
 
     if (addSubtaskBtn) {
-        addSubtaskBtn.addEventListener('click', addSubtask);
+        addSubtaskBtn.addEventListener("click", addSubtask);
     }
 
     // Form submission
-    form.addEventListener('submit', async function(event) {
+    form.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const subtasks = getSubtasks();
         if (subtasks.length > 0) {
-            console.log('Subtasks:', subtasks);
+            console.log("Subtasks:", subtasks);
         }
 
         await onSubmit(form, subtasks);
@@ -445,15 +460,15 @@ export function initializeEditModal(config) {
     });
 
     // Set minimum date for due date picker to today
-    const dueDateInput = document.getElementById('editDueDate');
+    const dueDateInput = document.getElementById("editDueDate");
     if (dueDateInput) {
-        const today = new Date().toISOString().split('T')[0];
-        dueDateInput.setAttribute('min', today);
+        const today = new Date().toISOString().split("T")[0];
+        dueDateInput.setAttribute("min", today);
     }
 
     return {
         open: openModal,
-        close: closeModal
+        close: closeModal,
     };
 }
 
@@ -468,10 +483,10 @@ export function initializeDeleteConfirmationModal(config) {
     const { modalId, onConfirm } = config;
 
     const modal = document.getElementById(modalId);
-    const closeModalBtn = modal.querySelector('.close-modal');
-    const cancelBtn = document.getElementById('cancelDeleteBtn');
-    const confirmBtn = document.getElementById('confirmDeleteBtn');
-    const taskTitleElement = document.getElementById('deleteTaskTitle');
+    const closeModalBtn = modal.querySelector(".close-modal");
+    const cancelBtn = document.getElementById("cancelDeleteBtn");
+    const confirmBtn = document.getElementById("confirmDeleteBtn");
+    const taskTitleElement = document.getElementById("deleteTaskTitle");
 
     let currentTaskId = null;
 
@@ -479,30 +494,30 @@ export function initializeDeleteConfirmationModal(config) {
     function openModal(taskId, taskTitle) {
         currentTaskId = taskId;
         taskTitleElement.textContent = `"${taskTitle}"`;
-        modal.style.display = 'block';
-        document.body.style.overflow = 'hidden';
+        modal.style.display = "block";
+        document.body.style.overflow = "hidden";
     }
 
     // Close modal
     function closeModal() {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
         currentTaskId = null;
-        taskTitleElement.textContent = '';
+        taskTitleElement.textContent = "";
     }
 
     // Event listeners
-    closeModalBtn.addEventListener('click', closeModal);
-    cancelBtn.addEventListener('click', closeModal);
+    closeModalBtn.addEventListener("click", closeModal);
+    cancelBtn.addEventListener("click", closeModal);
 
-    confirmBtn.addEventListener('click', async function() {
+    confirmBtn.addEventListener("click", async function () {
         if (currentTaskId) {
             await onConfirm(currentTaskId);
             closeModal();
         }
     });
 
-    window.addEventListener('click', function(event) {
+    window.addEventListener("click", function (event) {
         if (event.target === modal) {
             closeModal();
         }
@@ -510,6 +525,6 @@ export function initializeDeleteConfirmationModal(config) {
 
     return {
         open: openModal,
-        close: closeModal
+        close: closeModal,
     };
 }
