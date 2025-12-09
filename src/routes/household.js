@@ -688,7 +688,7 @@ router.delete('/:id/members/:userId', async (req, res) => {
             }
             
             // Step 3: Check if user is an admin
-            const isAdmin = household.adminIds.some(id => id.equals(req.params.userId));
+            const isAdmin = household.adminIds.some(adminId => adminId.toString() === userId.toString());
             
             // Step 4: If removing an admin, check if they're are the only
             if (isAdmin && household.adminIds.length === 1) {
@@ -816,7 +816,7 @@ router.delete('/:id', async (req, res) => {
             }
             
             // Step 2: Verify user is an admin of this household
-            const isAdmin = household.adminIds.some(adminId => adminId.equals(userId));
+            const isAdmin = household.adminIds.some(adminId => adminId.toString() === userId.toString());
             
             if (!isAdmin) {
                 return res.status(403).json({

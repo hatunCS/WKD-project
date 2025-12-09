@@ -16,6 +16,17 @@ const householdSchema = new mongoose.Schema({
         trim: true
     },
 
+    inviteCode: {//5-character invite code for joining household
+        type: String,
+        required: false,  // backwards compatibility with existing households
+        unique: true,     
+        sparse: true,     // Allows multiple null values (for old households without codes)
+        uppercase: true,  
+        trim: true,
+        minlength: 5,
+        maxlength: 5
+    },
+
     taskIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'task' }],//An array of IDs referencing tasks in the task collection
 
     userIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'user' }], //an array of IDs referencing users in the user collection
