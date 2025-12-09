@@ -65,6 +65,8 @@ router.get("/household-taskboard", async (req, res) => {
     try {
         const userId = req.user._id;
         const requestedHouseholdId = req.query.householdId;
+        const message = req.query.message; 
+        const messageType = req.query.messageType;
 
         console.log('--- HOUSEHOLD TASKBOARD ROUTE ---');
         console.log('Current User ID:', userId);
@@ -76,10 +78,13 @@ router.get("/household-taskboard", async (req, res) => {
 
 
         if (userHouseholds.length === 0) {
-            return res.render("404", { // or redirect to profile to create one
-                title: "404 - No Household",
-                currentPage: "404",
-                message: "You do not belong to any household. Please create one.",
+            return res.render("household-taskboard", {
+                title: "Household Taskboard",
+                currentPage: "household-taskboard",
+                message: message || "Create or Join a Household",
+                messageType: messageType || undefined,
+                user: req.user,
+                isPartOfHousehold: false
             });
         }
 
@@ -127,14 +132,16 @@ router.get("/household-taskboard", async (req, res) => {
             res.render("household-taskboard", {
                 title: "Household Taskboard",
                 currentPage: "household-taskboard",
-                message: "Household Tasks",
+                message: message || "Household Tasks",
+                messageType: messageType || undefined,
                 tasks: tasks,
                 householdMembers: householdMembers,
                 householdName: householdName,
                 user: req.user,
                 householdId: currentHousehold._id,
                 userId: req.user._id,
-                userHouseholds: userHouseholds
+                userHouseholds: userHouseholds,
+                isPartOfHousehold: true
             });
         } else {
             // This case should ideally be caught by the 404 renders above,
@@ -219,15 +226,35 @@ router.get("/profile/preferences", async (req, res) => {
 });
 
 // Create Household Page
-router.get("/profile/create-household", (req, res) => {
-    res.render("profile/create-household", {
-        title: "Create Household",
-        currentPage: "profile", // Or 'create-household' if you want a specific highlight
-        message: req.query.message,
-        messageType: req.query.messageType,
-        user: req.user,
-        activeTab: "create-household"
-    });
+router.get("/profile/create-household", async (req, res) => {
+    try {
+        const userId = req.user._id;
+        
+        // Fetch households where user is an admin
+        const adminHouseholds = await Household.find({ adminIds: userId });
+        
+        res.render("profile/create-household", {
+            title: "Create Household",
+            currentPage: "profile",
+            message: req.query.message,
+            messageType: req.query.messageType,
+            inviteCode: req.query.inviteCode,
+            user: req.user,
+            activeTab: "create-household",
+            adminHouseholds: adminHouseholds
+        });
+    } catch (error) {
+        console.error("Error loading create household page:", error);
+        res.render("profile/create-household", {
+            title: "Create Household",
+            currentPage: "profile",
+            message: "Error loading page. Please try again.",
+            messageType: "error",
+            user: req.user,
+            activeTab: "create-household",
+            adminHouseholds: []
+        });
+    }
 });
 
 // Handle Create Household Form Submission
@@ -247,12 +274,16 @@ router.post("/profile/create-household", async (req, res) => {
             });
         }
 
+        // Generate random 5 character invite code (alphanumeric, uppercase)
+        const inviteCode = Math.random().toString(36).substring(2, 7).toUpperCase();
+
         // Create new household
         const newHousehold = new Household({
             householdId: `h-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
             householdName: householdName.trim(),
             userIds: [userId],
-            adminIds: [userId]
+            adminIds: [userId],
+            inviteCode: inviteCode
         });
 
         await newHousehold.save();
@@ -262,7 +293,7 @@ router.post("/profile/create-household", async (req, res) => {
         await req.user.save();
 
         // Redirect with success message
-        res.redirect("/profile/create-household?message=Household created successfully!&messageType=success");
+        res.redirect(`/profile/create-household?message=Household created successfully!&messageType=success&inviteCode=${inviteCode}`);
 
     } catch (error) {
         console.error("Error creating household:", error);
@@ -277,4 +308,74 @@ router.post("/profile/create-household", async (req, res) => {
     }
 });
 
+// Handle Join Household via Invite Code
+router.post("/household-taskboard/join", async (req, res) => {
+    try {
+        const { inviteCode } = req.body;
+        const userId = req.user._id;
+
+        if (!inviteCode || inviteCode.trim() === "") {
+            return res.render("household-taskboard", {
+                title: "Household Taskboard",
+                currentPage: "household-taskboard",
+                message: "Invite code cannot be empty.",
+                messageType: "error",
+                user: req.user,
+                isPartOfHousehold: false
+            });
+        }
+
+        // Find household by invite code (case-insensitive)
+        const household = await Household.findOne({ 
+            inviteCode: inviteCode.trim().toUpperCase() 
+        });
+
+        if (!household) {
+            return res.render("household-taskboard", {
+                title: "Household Taskboard",
+                currentPage: "household-taskboard",
+                message: "Invalid invite code. Please check and try again.",
+                messageType: "error",
+                user: req.user,
+                isPartOfHousehold: false
+            });
+        }
+
+        // Check if user is already a member
+        const isAlreadyMember = household.userIds.some(id => id.equals(userId));
+        
+        if (isAlreadyMember) {
+            return res.render("household-taskboard", {
+                title: "Household Taskboard",
+                currentPage: "household-taskboard",
+                message: "You are already a member of this household!",
+                messageType: "error",
+                user: req.user,
+                isPartOfHousehold: false
+            });
+        }
+
+        // Add user to household as a regular member (not admin)
+        household.userIds.push(userId);
+        await household.save();
+
+        // Add household to user's householdIds
+        req.user.projectData.householdIds.push(household._id);
+        await req.user.save();
+
+        // Redirect to household taskboard with success message
+        res.redirect(`/household-taskboard?householdId=${household._id}&message=Successfully joined ${household.householdName}!&messageType=success`);
+
+    } catch (error) {
+        console.error("Error joining household:", error);
+        res.render("household-taskboard", {
+            title: "Household Taskboard",
+            currentPage: "household-taskboard",
+            message: "Error joining household. Please try again.",
+            messageType: "error",
+            user: req.user,
+            isPartOfHousehold: false
+        });
+    }
+});
 export default router;

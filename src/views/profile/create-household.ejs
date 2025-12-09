@@ -1,3 +1,5 @@
+create-household.ejs
+
 <%- include('../partials/header') %>
 <link rel="stylesheet" href="/css/user-profile.css">
 
@@ -5,10 +7,58 @@
     <%- include('../partials/profile-tabs', { activeTab: 'create-household' }) %>
 
     <div class="profile-content">
+
+        <!-- Admin Households Section -->
+         <h1>Households You Control</h1>
+        <% if (adminHouseholds && adminHouseholds.length > 0) { %>
+            <div class="admin-households-section">
+                <table class="household-table">
+                    <thead>
+                        <tr>
+                            <th>Household Name</th>
+                            <th>Invite Code</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% adminHouseholds.forEach(household => { %>
+                            <tr>
+                                <td class="household-name"><%= household.householdName %></td>
+                                <td class="household-invite-code">
+                                    <span class="invite-code-cell"><%= household.inviteCode || 'N/A' %></span>
+                                </td>
+                                <td class="household-actions-cell">
+                                    <button 
+                                        class="btn-delete-household" 
+                                        data-household-id="<%= household._id %>"
+                                        data-household-name="<%= household.householdName %>"
+                                        title="Delete Household"
+                                    >
+                                        🗑️
+                                    </button>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <div class="admin-households-section">
+                <p class="no-households-message">You are not an admin of any households yet.</p>
+            </div>
+        <% } %>
+
         <h1>Create New Household</h1>
 
         <% if (message) { %>
-            <div class="message <%= messageType %>"><%= message %></div>
+            <div class="message <%= messageType %>">
+                <%= message %>
+                <% if (inviteCode) { %>
+                    <div class="invite-code-display">
+                        <strong>Invite Code:</strong> <span class="invite-code"><%= inviteCode %></span>
+                    </div>
+                <% } %>
+            </div>
         <% } %>
 
         <form action="/profile/create-household" method="POST" class="create-household-form">
@@ -20,5 +70,95 @@
         </form>
     </div>
 </div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteHouseholdModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Delete Household</h2>
+            <span class="close-modal" id="closeDeleteModal">&times;</span>
+        </div>
+        <div class="modal-body">
+            <p class="delete-warning">
+                Are you sure you want to delete "<span id="householdNameToDelete"></span>"?
+            </p>
+            <p class="delete-warning-details">
+                This action cannot be undone. All tasks, members, and appliances associated with this household will be removed.
+            </p>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-cancel" id="cancelDelete">Cancel</button>
+            <button type="button" class="btn btn-delete" id="confirmDelete">Delete Household</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Delete household functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const modal = document.getElementById('deleteHouseholdModal');
+        const closeModal = document.getElementById('closeDeleteModal');
+        const cancelBtn = document.getElementById('cancelDelete');
+        const confirmBtn = document.getElementById('confirmDelete');
+        const householdNameSpan = document.getElementById('householdNameToDelete');
+        let householdIdToDelete = null;
+
+        // Open modal when delete button is clicked
+        document.querySelectorAll('.btn-delete-household').forEach(button => {
+            button.addEventListener('click', function() {
+                householdIdToDelete = this.getAttribute('data-household-id');
+                const householdName = this.getAttribute('data-household-name');
+                householdNameSpan.textContent = householdName;
+                modal.style.display = 'block';
+            });
+        });
+
+        // Close modal functions
+        function closeDeleteModal() {
+            modal.style.display = 'none';
+            householdIdToDelete = null;
+        }
+
+        closeModal.addEventListener('click', closeDeleteModal);
+        cancelBtn.addEventListener('click', closeDeleteModal);
+
+        // Close modal when clicking outside of it
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeDeleteModal();
+            }
+        });
+
+        // Confirm delete
+        confirmBtn.addEventListener('click', async function() {
+            if (!householdIdToDelete) return;
+
+            try {
+                const response = await fetch(`/api/household/${householdIdToDelete}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        userId: '<%= user._id %>' // Pass user ID for authorization
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Redirect with success message
+                    window.location.href = '/profile/create-household?message=Household deleted successfully&messageType=success';
+                } else {
+                    alert('Error deleting household: ' + result.message);
+                    closeDeleteModal();
+                }
+            } catch (error) {
+                alert('Network error: ' + error.message);
+                closeDeleteModal();
+            }
+        });
+    });
+</script>
 
 <%- include('../partials/footer') %>

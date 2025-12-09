@@ -1,19 +1,49 @@
 <%- include('partials/header') %>
 <link rel="stylesheet" href="/css/household-taskboard.css">
 
-<%- include('partials/board-layout', {
-    boardTitle: `${householdName} Task Board`,
-    tasks,
-    householdMembers,
-    modalInclude: ['modals/add-household-task-modal',
-                    'modals/edit-personal-task-modal', // Assuming generic edit modal
-                    'modals/delete-task-confirmation-modal', // Assuming generic delete modal
-                    'modals/filter-household-task-modal',
-                    'modals/add-appliance-modal'],
-    scriptSrc: '/js/household-taskboard.js',
-    cardPartial: 'partials/household-task-card',
-    ...(typeof userHouseholds !== 'undefined' && { userHouseholds: userHouseholds }), // Pass conditionally
-    ...(typeof householdId !== 'undefined' && { householdId: householdId }) // Pass conditionally
-}) %>
+<% if (typeof isPartOfHousehold !== 'undefined' && !isPartOfHousehold) { %>
+    <div class="no-household-container">
+        <div class="no-household-message">
+            <h2>Looks like you're not part of a household yet!</h2>
+            <p>Do you want to:</p>
+            <div class="household-actions">
+                <a href="/profile/create-household" class="btn btn-primary">Create a New Household</a>
+                
+                <form action="/household-taskboard/join" method="POST" class="join-household-form">
+                    <label for="inviteCodeInput">Or enter an invite code:</label>
+                    <div class="invite-code-input-group">
+                        <input 
+                            type="text" 
+                            id="inviteCodeInput" 
+                            name="inviteCode" 
+                            class="form-control invite-code-input" 
+                            placeholder="ABCDE"
+                            maxlength="5"
+                            pattern="[A-Za-z0-9]{5}"
+                            required
+                        >
+                        <button type="submit" class="btn btn-primary">Join Household</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <%- include('partials/footer') %>
+<% } else { %>
 
+    <%- include('partials/board-layout', {
+        boardTitle: `${householdName} Task Board`,
+        tasks,
+        householdMembers,
+        modalInclude: ['modals/add-household-task-modal',
+                        'modals/edit-personal-task-modal', // Assuming generic edit modal
+                        'modals/delete-task-confirmation-modal', // Assuming generic delete modal
+                        'modals/filter-household-task-modal',
+                        'modals/add-appliance-modal'],
+        scriptSrc: '/js/household-taskboard.js',
+        cardPartial: 'partials/household-task-card',
+        ...(typeof userHouseholds !== 'undefined' && { userHouseholds: userHouseholds }), // Pass conditionally
+        ...(typeof householdId !== 'undefined' && { householdId: householdId }) // Pass conditionally
+    }) %>
+<% } %>
 <%- include('partials/footer') %>
