@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', async function() {
                     console.warn('Appliance dropdown (#applianceSelect) not found in addHouseholdTaskModal.');
                 }
             },
-            onSubmit: async (form, subtasks) => {
+            onSubmit: async (form, subtasks, appliances) => {
                 alert('Creating household task...');
                 console.log('Household task form submitted');
                 // Get form data for the main task

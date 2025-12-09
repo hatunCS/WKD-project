@@ -13,7 +13,7 @@
  * @returns {Object} - Object with modal control functions
  */
 export function initializeModal(config) {
-    const { modalId, openBtnId, formId, cancelBtnId, onSubmit, onOpen, addSubtaskBtnId = 'addSubtaskBtn', subtasksListId = 'subtasksList' } = config;
+    const { modalId, openBtnId, formId, cancelBtnId, onSubmit, onOpen, addSubtaskBtnId = 'addSubtaskBtn', subtasksListId = 'subtasksList', addApplianceBtnId, appliancesListId } = config;
 
     // Modal elements
     const modal = document.getElementById(modalId);
@@ -94,7 +94,7 @@ export function initializeModal(config) {
     // Get subtasks from form
     function getSubtasks() {
         if (!subtasksList) return []; // If no subtasksList, return empty array
-        const subtaskInputs = subtasksList.querySelectorAll('.subtask-input');
+        const subtaskItems = subtasksList.querySelectorAll('.subtask-item');
         const subtasks = [];
         subtaskItems.forEach(item => {
             const subtaskTitle = item.querySelector('.subtask-title');
@@ -335,7 +335,7 @@ export function initializeEditModal(config) {
     // Get subtasks from form
     function getSubtasks() {
         if (!subtasksList) return []; // If no subtasksList, return empty array
-        const subtaskInputs = subtasksList.querySelectorAll('.subtask-input');
+        const subtaskItems = subtasksList.querySelectorAll('.subtask-item');
         const subtasks = [];
         subtaskItems.forEach(item => {
             const subtaskTitle = item.querySelector('.subtask-title');
