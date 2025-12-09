@@ -126,6 +126,64 @@ body.light-theme .column-content.drag-over {
     background-color: rgba(90, 69, 115, 0.1);
 }
 
+/* Force light text on dark purple/burgundy backgrounds in light mode */
+body.light-theme .column-header,
+body.light-theme .column-header h2,
+body.light-theme .column-header .task-count {
+    color: #e8f1f4 !important; /* Light text for dark backgrounds */
+}
+
+body.light-theme .btn-primary,
+body.light-theme .btn-secondary,
+body.light-theme .btn-primary:hover,
+body.light-theme .btn-secondary:hover,
+body.light-theme .btn-primary:active,
+body.light-theme .btn-secondary:active,
+body.light-theme .btn-primary:focus,
+body.light-theme .btn-secondary:focus {
+    color: #e8f1f4 !important; /* Light text for dark button backgrounds in all states */
+}
+
+/* System admin table buttons and general buttons with burgundy/purple backgrounds */
+body.light-theme #users-table button,
+body.light-theme #users-table button:hover,
+body.light-theme #users-table button:focus,
+body.light-theme #users-table button:active,
+body.light-theme button[style*="background"],
+body.light-theme .btn[style*="background"] {
+    color: #e8f1f4 !important; /* Light text for dark button backgrounds */
+}
+
+/* Modal header and other elements with gradient backgrounds */
+body.light-theme .modal-header,
+body.light-theme .modal-header h2,
+body.light-theme .close-modal {
+    color: #e8f1f4 !important;
+}
+
+/* Submit buttons with burgundy/purple backgrounds */
+body.light-theme .btn-submit,
+body.light-theme .btn-submit:hover,
+body.light-theme .btn-submit:active,
+body.light-theme .btn-submit:focus,
+body.light-theme button[type="submit"] {
+    color: #e8f1f4 !important;
+}
+
+/* Navigation links with burgundy background in active/hover states */
+body.light-theme nav a:hover,
+body.light-theme nav a.active,
+body.light-theme nav a:focus {
+    color: #e8f1f4 !important; /* Light text on dark burgundy background */
+}
+
+/* User profile buttons with dark backgrounds */
+body.light-theme .google-settings-button,
+body.light-theme .submit-button,
+body.light-theme .google-settings-container a {
+    color: #e8f1f4 !important; /* Light text on dark purple background */
+}
+
 body.light-theme .box-shadow,
 body.light-theme .board-header,
 body.light-theme .board-column,
