@@ -7,7 +7,6 @@
   - [Hatun Mullins] - [HatunCS]
   - [Logan Caraballo] - [JunyiiBlvd]
   - [Devon Gay] - [DevonG8]
-  - [Finian McEnerney] - [mcenerney]
   - [Jack Mulcunry] - [JackMulcunry]
   - [Anas Albezreh] - [anos203]
 
@@ -17,8 +16,10 @@
 
 ## Repository Structure
 
-### IMPORTANT FORMATTING NOTICE! 
-### File names are: kebab-cased 
+### IMPORTANT FORMATTING NOTICE!
+
+### File names are: kebab-cased
+
 ### Variables and Properties are: camelCased
 
 ```
